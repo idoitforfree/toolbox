@@ -392,7 +392,7 @@ footer p {
         <div class="top-section">
 
             <div class="heading">
-                <h1 id="page-heading">All Tools</h1>
+                <h2 id="page-heading">100% Free Tools</h2>
                 <p>Simple, useful tools for everyday tasks.</p>
             </div>
 
@@ -584,6 +584,123 @@ footer p {
     </section>
 
 </main>
+
+<!-- PRIVACY PROMISE -->
+<style>
+.privacy-promise {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 27px 30px;
+    background: #ffffff;
+    border: 1px solid #dce9df;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(30, 70, 45, 0.035);
+}
+
+.privacy-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf8ef;
+    color: #16a34a;
+    border-radius: 12px;
+}
+
+.privacy-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.privacy-content h2 {
+    margin: 2px 0 9px;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -.4px;
+    color: #172033;
+}
+
+.privacy-content p {
+    margin: 0 0 13px;
+    color: #697586;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.privacy-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.privacy-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+@media (max-width: 480px) {
+    .privacy-promise {
+        padding: 20px;
+        gap: 13px;
+    }
+
+    .privacy-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .privacy-content h2 {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .privacy-content p {
+        font-size: 12px;
+    }
+
+    .privacy-tag {
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+<section class="privacy-promise">
+    <div class="privacy-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+        </svg>
+    </div>
+
+    <div class="privacy-content">
+        <h2>Your Data Never Leaves Your Computer — Guaranteed.</h2>
+
+        <p>
+            Your privacy matters. Our tools are designed to process your
+            files directly on your device. Your files are not uploaded to
+            our servers, stored by us, or shared with third parties.
+            You stay in complete control of your data.
+        </p>
+
+        <span class="privacy-tag">
+            <span class="privacy-dot"></span>
+            100% Local Processing · Your Data, Your Control
+        </span>
+    </div>
+</section>
 
 <footer>
     <div class="footer-inner">
