@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b63">
+<title>Photo Tools — idoitforfree.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --accent: #245b91;
+    --accent-soft: #eaf1f8;
+    --ink: #172536;
+    --muted: #667487;
+    --line: #e5eaf0;
+    --canvas: #f3f6fa;
+    --font: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.5;
+}
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: .75rem; }
+.brand-mark {
+    width: 2.375rem; height: 2.375rem; border-radius: .75rem;
+    background: var(--accent); color: white;
+    display: grid; place-items: center; font-weight: 800; font-size: 1.125rem;
+}
+.brand h1 { font-size: 1.0625rem; margin: 0; }
+.brand p { font-size: .75rem; color: var(--muted); margin: 1px 0 0; }
+.top-actions { display: flex; gap: 9px; }
+.container {
+    max-width: 1500px; margin: 1.625rem auto; padding: 0 1.375rem;
+    display: grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 1.5rem; align-items: start;
+}
+.panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+    box-shadow: 0 8px 28px rgba(24,44,68,.055);
+}
+.form-panel { padding: 1.375rem; }
+.panel-heading { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.panel-heading h2 { font-size: 1.0625rem; margin: 0; }
+.panel-heading p { font-size: .75rem; color: var(--muted); margin: 4px 0 0; }
+.section { border-top: 1px solid var(--line); padding-top: 1.0625rem; margin-top: 1.125rem; }
+.section h3 {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--accent); margin: 0 0 .625rem; font-weight: 800;
+}
+label { display: block; font-size: .75rem; font-weight: 700; color: #526174; margin: .625rem 0 .3rem; }
+input, select {
+    width: 100%; border: 1px solid #dce3eb; border-radius: 9px; background: #fff;
+    padding: .625rem .7rem; font: inherit; font-size: .8125rem; color: var(--ink);
+    outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(36,91,145,.13); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button {
+    border: 0; border-radius: 9px; padding: .625rem .875rem; font: inherit;
+    font-size: .8125rem; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: white;
+}
+button:hover { filter: brightness(.94); }
+button.secondary { background: #edf1f5; color: #26364a; }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid #d8e2ed; }
+.small-btn { padding: .5rem .7rem; font-size: .75rem; }
+.crop-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.crop-presets button { background: #edf1f5; color: #26364a; padding: .45rem .7rem; font-size: .75rem; }
+.crop-presets button.active { background: var(--accent); color: white; }
+.range-row { display: flex; align-items: center; gap: 10px; }
+.range-row input[type=range] { flex: 1; }
+.range-val { font-size: .75rem; color: var(--muted); min-width: 40px; text-align: right; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.actions button { flex: 1; }
+.preview-panel { padding: 22px; background: #e9eef4; }
+.preview-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0 auto 14px; color: var(--muted); font-size: 12px;
+}
+.preview-toolbar strong { color: var(--ink); }
+.crop-container {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: inline-block;
+    max-width: 100%;
+    user-select: none;
+}
+.crop-container img {
+    display: block;
+    max-width: 100%;
+    max-height: 560px;
+    width: auto;
+    height: auto;
+}
+.crop-box {
+    position: absolute;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 9999px rgba(0,0,0,0.45);
+    cursor: move;
+    box-sizing: border-box;
+}
+.crop-box::before, .crop-box::after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,0.4);
+}
+.crop-box::before { left: 33%; top: 0; bottom: 0; width: 1px; }
+.crop-box::after { top: 33%; left: 0; right: 0; height: 1px; }
+.handle {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: #fff;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+}
+.handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+.handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+.handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+.handle.n { top: -6px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.handle.s { bottom: -6px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.handle.w { left: -6px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
+.handle.e { right: -6px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
+.drop-zone {
+    border: 2px dashed var(--line); border-radius: 12px; padding: 40px 20px;
+    text-align: center; color: var(--muted); cursor: pointer;
+}
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+.info-bar { margin-top: 12px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1050px) { .container { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+            <h1>Photo Tools</h1>
+            <p>Resize, crop, convert & compress — privately in your browser</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <button class="secondary small-btn" type="button" onclick="downloadImage()">Download</button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="panel form-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Photo editor</h2>
+                <p>Drag the crop box to select your area.</p>
+            </div>
+            <span style="font-size:11px;color:#8290a0">● Local</span>
+        </div>
+
+        <div class="section" style="border-top:0;padding-top:0;margin-top:0">
+            <h3>Upload image</h3>
+            <div class="drop-zone" id="dropZone">
+                <strong>Drop an image here</strong><br>or click to browse
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+
+        <div class="section">
+            <h3>Crop</h3>
+            <div class="crop-presets" id="cropPresets">
+                <button type="button" data-ratio="free" class="active">Free crop</button>
+                <button type="button" data-ratio="1">1:1</button>
+                <button type="button" data-ratio="1.777">16:9</button>
+                <button type="button" data-ratio="0.5625">9:16</button>
+                <button type="button" data-ratio="1.333">4:3</button>
+                <button type="button" data-ratio="0.75">3:4</button>
+                <button type="button" data-ratio="1.5">3:2</button>
+                <button type="button" data-ratio="1.91">1.91:1</button>
+            </div>
+            <div class="crop-presets" style="margin-top:8px">
+                <button type="button" data-ratio="0.5625" data-w="1080" data-h="1920">Reels (9:16)</button>
+                <button type="button" data-ratio="1.777" data-w="1280" data-h="720">YouTube Thumbnail</button>
+                <button type="button" data-ratio="0.4615" data-w="1170" data-h="2532">iPhone Screen</button>
+                <button type="button" data-ratio="0.4615" data-w="1179" data-h="2556">iPhone Screenshot</button>
+            </div>
+            <p style="font-size:11px;color:var(--muted);margin-top:8px">Drag the box to move. Drag the corners/edges to resize. Free crop lets you choose any size.</p>
+        </div>
+
+        <div class="section">
+            <h3>Portrait / ID photo sizes</h3>
+            <div class="crop-presets" id="portraitPresets">
+                <button type="button" data-w="35" data-h="45" data-unit="mm">35×45 mm (Passport)</button>
+                <button type="button" data-w="51" data-h="51" data-unit="mm">51×51 mm (US Passport)</button>
+                <button type="button" data-w="2" data-h="2" data-unit="in">2×2 in (US ID)</button>
+                <button type="button" data-w="3.5" data-h="4.5" data-unit="cm">3.5×4.5 cm</button>
+                <button type="button" data-w="1.5" data-h="2" data-unit="in">1.5×2 in</button>
+                <button type="button" data-w="5" data-h="5" data-unit="cm">5×5 cm (Square)</button>
+                <button type="button" data-w="25" data-h="35" data-unit="mm">25×35 mm</button>
+                <button type="button" data-w="30" data-h="40" data-unit="mm">30×40 mm</button>
+            </div>
+            <div class="grid2" style="margin-top:12px">
+                <div>
+                    <label for="dpi">Print DPI</label>
+                    <select id="dpi">
+                        <option value="300" selected>300 DPI (Print)</option>
+                        <option value="150">150 DPI</option>
+                        <option value="72">72 DPI (Screen)</option>
+                        <option value="600">600 DPI (High)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>&nbsp;</label>
+                    <button type="button" class="secondary small-btn" onclick="applyPortraitSize()" style="width:100%">Apply size</button>
+                </div>
+            </div>
+            <p style="font-size:11px;color:var(--muted);margin-top:8px">These set a fixed crop ratio and a print-ready pixel size based on the selected DPI.</p>
+        </div>
+
+        <div class="section">
+            <h3>Output size</h3>
+            <div class="grid2">
+                <div>
+                    <label for="outWidth">Width (px)</label>
+                    <input type="number" id="outWidth" min="1" placeholder="Auto">
+                </div>
+                <div>
+                    <label for="outHeight">Height (px)</label>
+                    <input type="number" id="outHeight" min="1" placeholder="Auto">
+                </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:500">
+                <input type="checkbox" id="useCropSize" checked style="width:auto"> Use crop box size
+            </label>
+        </div>
+
+        <div class="section">
+            <h3>Format & quality</h3>
+            <div class="grid2">
+                <div>
+                    <label for="format">Output format</label>
+                    <select id="format">
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Quality</label>
+                    <div class="range-row">
+                        <input type="range" id="quality" min="10" max="100" value="85">
+                        <span class="range-val" id="qualityVal">85%</span>
+                    </div>
+                    <div id="sizeEstimate" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right">Est. size: —</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" onclick="downloadImage()">Download Image</button>
+            <button type="button" class="secondary" onclick="resetAll()">Reset</button>
+        </div>
+    </section>
+
+    <section class="panel preview-panel">
+        <div class="preview-toolbar">
+            <strong>Drag to crop</strong>
+            <span id="sizeInfo">No image loaded</span>
+        </div>
+        <div id="cropWrap" style="text-align:center">
+            <div style="color:var(--muted);padding:60px">Upload an image to start cropping</div>
+        </div>
+        <div class="info-bar" id="infoBar" hidden>
+            <span id="originalInfo"></span>
+            <span id="outputInfo"></span>
+        </div>
+    </section>
+</main>
+
+<script>
+let originalImage = null;
+let originalFile = null;
+let currentRatio = null; // null = free
+let crop = { x: 0, y: 0, w: 100, h: 100 }; // in image pixel coords
+let dragging = null;
+let startMouse = { x: 0, y: 0 };
+let startCrop = {};
+
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const cropWrap = document.getElementById('cropWrap');
+const sizeInfo = document.getElementById('sizeInfo');
+const infoBar = document.getElementById('infoBar');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) handleFile(fileInput.files[0]);
+});
+
+function handleFile(file) {
+    if (!file.type.startsWith('image/')) return;
+    originalFile = file;
+    const reader = new FileReader();
+    reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+            originalImage = img;
+            crop = { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+            renderCropUI();
+            updateInfo();
+        };
+        img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function renderCropUI() {
+    if (!originalImage) return;
+    const maxW = 700;
+    const scale = Math.min(1, maxW / originalImage.naturalWidth);
+    const displayW = originalImage.naturalWidth * scale;
+    const displayH = originalImage.naturalHeight * scale;
+
+    cropWrap.innerHTML = `
+        <div class="crop-container" id="cropContainer" style="width:${displayW}px;height:${displayH}px">
+            <img src="${originalImage.src}" style="width:${displayW}px;height:${displayH}px">
+            <div class="crop-box" id="cropBox">
+                <div class="handle nw" data-handle="nw"></div>
+                <div class="handle ne" data-handle="ne"></div>
+                <div class="handle sw" data-handle="sw"></div>
+                <div class="handle se" data-handle="se"></div>
+                <div class="handle n" data-handle="n"></div>
+                <div class="handle s" data-handle="s"></div>
+                <div class="handle w" data-handle="w"></div>
+                <div class="handle e" data-handle="e"></div>
+            </div>
+        </div>
+    `;
+
+    const box = document.getElementById('cropBox');
+    const container = document.getElementById('cropContainer');
+
+    function updateBoxPosition() {
+        const s = displayW / originalImage.naturalWidth;
+        box.style.left = (crop.x * s) + 'px';
+        box.style.top = (crop.y * s) + 'px';
+        box.style.width = (crop.w * s) + 'px';
+        box.style.height = (crop.h * s) + 'px';
+    }
+    updateBoxPosition();
+
+    function getMousePos(e) {
+        const rect = container.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    box.addEventListener('mousedown', e => {
+        if (e.target.classList.contains('handle')) {
+            dragging = e.target.dataset.handle;
+        } else {
+            dragging = 'move';
+        }
+        startMouse = getMousePos(e);
+        startCrop = { ...crop };
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const pos = getMousePos(e);
+        const dx = (pos.x - startMouse.x) / (displayW / originalImage.naturalWidth);
+        const dy = (pos.y - startMouse.y) / (displayH / originalImage.naturalHeight);
+
+        let newCrop = { ...startCrop };
+
+        if (dragging === 'move') {
+            newCrop.x = Math.max(0, Math.min(originalImage.naturalWidth - newCrop.w, startCrop.x + dx));
+            newCrop.y = Math.max(0, Math.min(originalImage.naturalHeight - newCrop.h, startCrop.y + dy));
+        } else {
+            if (dragging.includes('e')) newCrop.w = Math.max(20, startCrop.w + dx);
+            if (dragging.includes('s')) newCrop.h = Math.max(20, startCrop.h + dy);
+            if (dragging.includes('w')) {
+                newCrop.w = Math.max(20, startCrop.w - dx);
+                newCrop.x = startCrop.x + (startCrop.w - newCrop.w);
+            }
+            if (dragging.includes('n')) {
+                newCrop.h = Math.max(20, startCrop.h - dy);
+                newCrop.y = startCrop.y + (startCrop.h - newCrop.h);
+            }
+            // clamp
+            newCrop.x = Math.max(0, newCrop.x);
+            newCrop.y = Math.max(0, newCrop.y);
+            newCrop.w = Math.min(newCrop.w, originalImage.naturalWidth - newCrop.x);
+            newCrop.h = Math.min(newCrop.h, originalImage.naturalHeight - newCrop.y);
+        }
+
+        if (currentRatio) {
+            if (dragging.includes('e') || dragging.includes('w')) {
+                newCrop.h = newCrop.w / currentRatio;
+            } else {
+                newCrop.w = newCrop.h * currentRatio;
+            }
+        }
+
+        crop = newCrop;
+        updateBoxPosition();
+        updateInfo();
+    });
+
+    document.addEventListener('mouseup', () => { dragging = null; });
+}
+
+function updateInfo() {
+    if (!originalImage) return;
+    sizeInfo.textContent = `Crop: ${Math.round(crop.w)} × ${Math.round(crop.h)}`;
+    document.getElementById('originalInfo').textContent = `Original: ${originalImage.naturalWidth}×${originalImage.naturalHeight}`;
+    document.getElementById('outputInfo').textContent = `Crop: ${Math.round(crop.w)}×${Math.round(crop.h)}`;
+    infoBar.hidden = false;
+
+    if (document.getElementById('useCropSize').checked) {
+        document.getElementById('outWidth').value = Math.round(crop.w);
+        document.getElementById('outHeight').value = Math.round(crop.h);
+    }
+    updateSizeEstimate();
+}
+
+document.querySelectorAll('#portraitPresets button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#portraitPresets button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#cropPresets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const w = Number(btn.dataset.w);
+        const h = Number(btn.dataset.h);
+        const unit = btn.dataset.unit;
+        const dpi = Number(document.getElementById('dpi').value) || 300;
+
+        let pxW, pxH;
+        if (unit === 'mm') {
+            pxW = Math.round(w * dpi / 25.4);
+            pxH = Math.round(h * dpi / 25.4);
+        } else if (unit === 'cm') {
+            pxW = Math.round(w * 10 * dpi / 25.4);
+            pxH = Math.round(h * 10 * dpi / 25.4);
+        } else {
+            pxW = Math.round(w * dpi);
+            pxH = Math.round(h * dpi);
+        }
+
+        currentRatio = pxW / pxH;
+        document.getElementById('outWidth').value = pxW;
+        document.getElementById('outHeight').value = pxH;
+        document.getElementById('useCropSize').checked = false;
+
+        if (originalImage) {
+            const r = currentRatio;
+            let cw = Math.min(originalImage.naturalWidth, originalImage.naturalHeight * r);
+            let ch = cw / r;
+            if (ch > originalImage.naturalHeight) {
+                ch = originalImage.naturalHeight;
+                cw = ch * r;
+            }
+            crop.w = cw;
+            crop.h = ch;
+            crop.x = (originalImage.naturalWidth - cw) / 2;
+            crop.y = (originalImage.naturalHeight - ch) / 2;
+            renderCropUI();
+            updateInfo();
+        }
+    });
+});
+
+function applyPortraitSize() {
+    const active = document.querySelector('#portraitPresets button.active');
+    if (active) active.click();
+}
+
+document.querySelectorAll('#cropPresets button, .crop-presets button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.crop-presets button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#portraitPresets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRatio = btn.dataset.ratio === 'free' ? null : Number(btn.dataset.ratio);
+
+        if (btn.dataset.w && btn.dataset.h) {
+            document.getElementById('outWidth').value = btn.dataset.w;
+            document.getElementById('outHeight').value = btn.dataset.h;
+            document.getElementById('useCropSize').checked = false;
+        }
+
+        if (currentRatio && originalImage) {
+            const r = currentRatio;
+            let w = crop.w, h = crop.h;
+            if (w / h > r) w = h * r;
+            else h = w / r;
+            crop.w = Math.min(w, originalImage.naturalWidth);
+            crop.h = Math.min(h, originalImage.naturalHeight);
+            crop.x = Math.max(0, (originalImage.naturalWidth - crop.w) / 2);
+            crop.y = Math.max(0, (originalImage.naturalHeight - crop.h) / 2);
+            renderCropUI();
+            updateInfo();
+        }
+    });
+});
+
+document.getElementById('quality').addEventListener('input', function() {
+    document.getElementById('qualityVal').textContent = this.value + '%';
+    updateSizeEstimate();
+});
+
+function updateSizeEstimate() {
+    if (!originalImage) {
+        document.getElementById('sizeEstimate').textContent = 'Est. size: —';
+        return;
+    }
+    const outW = Number(document.getElementById('outWidth').value) || Math.round(crop.w);
+    const outH = Number(document.getElementById('outHeight').value) || Math.round(crop.h);
+    const format = document.getElementById('format').value;
+    const quality = Number(document.getElementById('quality').value) / 100;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, outW);
+    canvas.height = Math.max(1, outH);
+    const ctx = canvas.getContext('2d');
+    if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(originalImage, crop.x, crop.y, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob(blob => {
+        if (!blob) return;
+        const kb = (blob.size / 1024).toFixed(1);
+        const mb = (blob.size / 1024 / 1024).toFixed(2);
+        const display = blob.size > 1024 * 1024 ? mb + ' MB' : kb + ' KB';
+        document.getElementById('sizeEstimate').textContent = 'Est. size: ' + display;
+    }, format, quality);
+}
+
+// Also update estimate when other settings change
+['outWidth', 'outHeight', 'format'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateSizeEstimate);
+    document.getElementById(id).addEventListener('change', updateSizeEstimate);
+});
+document.getElementById('useCropSize').addEventListener('change', updateSizeEstimate);
+
+function downloadImage() {
+    if (!originalImage) return;
+
+    let outW = Number(document.getElementById('outWidth').value) || Math.round(crop.w);
+    let outH = Number(document.getElementById('outHeight').value) || Math.round(crop.h);
+    const format = document.getElementById('format').value;
+    const quality = Number(document.getElementById('quality').value) / 100;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+
+    if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+    }
+
+    ctx.drawImage(
+        originalImage,
+        crop.x, crop.y, crop.w, crop.h,
+        0, 0, outW, outH
+    );
+
+    canvas.toBlob(blob => {
+        const a = document.createElement('a');
+        const ext = format === 'image/jpeg' ? 'jpg' : format.split('/')[1];
+        a.href = URL.createObjectURL(blob);
+        a.download = `cropped.${ext}`;
+        a.click();
+    }, format, quality);
+}
+
+function resetAll() {
+    if (confirm('Reset everything?')) location.reload();
+}
+</script>
+</body>
+</html>
