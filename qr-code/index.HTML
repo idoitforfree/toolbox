@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b63">
+<title>10 Category QR Code Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+:root {
+    --accent: #245b91;
+    --accent-soft: #eaf1f8;
+    --ink: #172536;
+    --muted: #667487;
+    --line: #e5eaf0;
+    --canvas: #f3f6fa;
+    --font: 'DM Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.5;
+}
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.brand-mark {
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: .75rem;
+    background: var(--accent);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.125rem;
+}
+
+.brand h1 {
+    font-size: 1.0625rem;
+    margin: 0;
+}
+
+.brand p {
+    font-size: .75rem;
+    color: var(--muted);
+    margin: 1px 0 0;
+}
+
+.local {
+    font-size: 11px;
+    color: #8290a0;
+}
+
+.container {
+    max-width: 1500px;
+    margin: 1.625rem auto;
+    padding: 0 1.375rem;
+    display: grid;
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 8px 28px rgba(24,44,68,.055);
+}
+
+.form-panel {
+    padding: 1.375rem;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.panel-heading h2 {
+    font-size: 1.0625rem;
+    margin: 0;
+}
+
+.panel-heading p {
+    font-size: .75rem;
+    color: var(--muted);
+    margin: 4px 0 0;
+}
+
+.section {
+    border-top: 1px solid var(--line);
+    padding-top: 1.0625rem;
+    margin-top: 1.125rem;
+}
+
+.first-section {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.section h3 {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    margin: 0 0 .625rem;
+    font-weight: 800;
+}
+
+label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #526174;
+    margin: .625rem 0 .3rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+    background: #fff;
+    padding: .625rem .7rem;
+    font: inherit;
+    font-size: .8125rem;
+    color: var(--ink);
+    outline: none;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(36,91,145,.13);
+}
+
+input[type="color"] {
+    height: 42px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: .625rem .875rem;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(.94);
+}
+
+button.secondary {
+    background: #edf1f5;
+    color: #26364a;
+}
+
+button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid #d8e2ed;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.actions button {
+    flex: 1;
+}
+
+.preview-panel {
+    padding: 22px;
+    background: #e9eef4;
+    min-height: 520px;
+}
+
+.preview-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.preview-toolbar strong {
+    color: var(--ink);
+}
+
+.qr-stage {
+   
+.qr-stage {
+    background: #fff;
+    border-radius: 12px;
+    min-height: 410px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+}
+
+.qr-preview-heading {
+    text-align: center;
+}
+
+.qr-preview-heading span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #245b91;
+    background: #eaf1f8;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.qr-preview-heading h2 {
+    font-size: 22px;
+    color: #173b63;
+    margin: 10px 0 4px;
+}
+
+.qr-preview-heading p {
+    font-size: 12px;
+    color: #667487;
+    margin: 0;
+}
+
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.placeholder {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 15px;
+}
+
+.placeholder-icon {
+    font-size: 65px;
+    color: #c4d0dc;
+    margin-bottom: 10px;
+}
+
+.placeholder strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.placeholder p {
+    font-size: 12px;
+}
+
+.info-bar {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.field-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+@media (max-width: 1050px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .topbar {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .form-panel, .preview-panel {
+        padding: 16px;
+    }
+
+    .actions button {
+        flex: 1 1 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+            <h1>QR Code Tools</h1>
+            <p>Create, customize & download QR codes</p>
+        </div>
+    </div>
+    <span class="local">● Local Generator</span>
+</header>
+
+<main class="container">
+
+    <section class="panel form-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>QR Code Generator</h2>
+                <p>Select a category and enter your details.</p>
+            </div>
+        </div>
+
+        <div class="section first-section">
+            <h3>QR Code Category</h3>
+            <label for="category">Select QR Code Type</label>
+            <select id="category">
+                <option value="url">1. Website URL</option>
+                <option value="text">2. Plain Text</option>
+                <option value="email">3. Email</option>
+                <option value="phone">4. Phone Number</option>
+                <option value="sms">5. SMS Message</option>
+                <option value="wifi">6. Wi-Fi Connection</option>
+                <option value="whatsapp">7. WhatsApp</option>
+                <option value="contact">8. Contact Card</option>
+                <option value="location">9. Location / Google Maps</option>
+                <option value="event">10. Event / Calendar</option>
+            </select>
+        </div>
+
+        <div class="section">
+            <h3>QR Code Information</h3>
+            <div id="dynamicFields"></div>
+        </div>
+
+        <div class="section">
+            <h3>QR Code Appearance</h3>
+
+            <label for="qrSize">QR Code Size (pixels)</label>
+            <input type="number" id="qrSize" value="300" min="100" max="1000">
+
+            <div class="grid2">
+                <div>
+                    <label for="qrColor">QR Color</label>
+                    <input type="color" id="qrColor" value="#173b63">
+                </div>
+                <div>
+                    <label for="bgColor">Background</label>
+                    <input type="color" id="bgColor" value="#ffffff">
+                </div>
+            </div>
+
+            <label for="errorLevel">Error Correction</label>
+            <select id="errorLevel">
+                <option value="L">Low (7%)</option>
+                <option value="M" selected>Medium (15%)</option>
+                <option value="Q">Quartile (25%)</option>
+                <option value="H">High (30%)</option>
+            </select>
+
+            <label for="fileName">Download File Name</label>
+            <input type="text" id="fileName" value="my-qrcode">
+        </div>
+
+        <div class="actions">
+            <button onclick="generateQR()">Generate QR Code</button>
+            <button class="secondary" onclick="downloadQR()">Download PNG</button>
+            <button class="ghost" onclick="resetAll()">Reset</button>
+        </div>
+    </section>
+
+    <section class="panel preview-panel">
+        <div class="preview-toolbar">
+            <strong>QR Code Preview</strong>
+            <span id="sizeInfo">300 × 300 px</span>
+        </div>
+
+        <div class="qr-stage">
+         
+<div class="qr-stage">
+    <div class="qr-preview-heading">
+        <span>QR CODE TYPE</span>
+        <h2 id="qrTypeTitle">Website URL QR Code</h2>
+        <p id="qrTypeDescription">
+            Scan to open a website
+        </p>
+    </div>
+
+    <div id="qrcode">
+        <div class="placeholder">
+            <div class="placeholder-icon">▦</div>
+            <strong>Your QR code will appear here</strong>
+            <p>Select a category and click Generate.</p>
+        </div>
+    </div>
+</div>
+
+        </div>
+
+        <div class="info-bar">
+            <span id="status">Waiting for input</span>
+            <span>PNG Format</span>
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+const category = document.getElementById("category");
+const fields = document.getElementById("dynamicFields");
+const qrContainer = document.getElementById("qrcode");
+
+const qrDescriptions = {
+    url: ["Website URL QR Code", "Scan to open a website"],
+    text: ["Text QR Code", "Scan to read text information"],
+    email: ["Email QR Code", "Scan to send an email"],
+    phone: ["Phone QR Code", "Scan to call a phone number"],
+    sms: ["SMS QR Code", "Scan to send a text message"],
+    wifi: ["Wi-Fi QR Code", "Scan to connect to a wireless network"],
+    whatsapp: ["WhatsApp QR Code", "Scan to open a WhatsApp chat"],
+    contact: ["Contact Card QR Code", "Scan to save contact information"],
+    location: ["Location QR Code", "Scan to view a location on Google Maps"],
+    event: ["Event QR Code", "Scan to view event and calendar details"]
+};
+
+function updateQRPreviewTitle() {
+    const selectedType = category.value;
+    const details = qrDescriptions[selectedType];
+
+    document.getElementById("qrTypeTitle").textContent =
+        details[0];
+
+    document.getElementById("qrTypeDescription").textContent =
+        details[1];
+}
+
+
+let qrCode = null;
+
+const fieldConfig = {
+    url: [
+        ["Website URL", "url", "url", "https://example.com"]
+    ],
+    text: [
+        ["Enter Your Text", "message", "textarea", "Enter your text here"]
+    ],
+    email: [
+        ["Email Address", "email", "email", "example@email.com"],
+        ["Subject", "subject", "text", "Email subject"],
+        ["Message", "message", "textarea", "Your message"]
+    ],
+    phone: [
+        ["Phone Number", "phone", "tel", "+1234567890"]
+    ],
+    sms: [
+        ["Phone Number", "phone", "tel", "+1234567890"],
+        ["SMS Message", "message", "textarea", "Your message"]
+    ],
+    wifi: [
+        ["Wi-Fi Network Name (SSID)", "ssid", "text", "Network name"],
+        ["Wi-Fi Password", "password", "text", "Password"],
+        ["Security Type", "security", "select", "WPA"],
+        ["Hidden Network?", "hidden", "select", "false"]
+    ],
+    whatsapp: [
+        ["WhatsApp Number (with country code)", "phone", "tel", "1234567890"],
+        ["Message", "message", "textarea", "Hello!"]
+    ],
+    contact: [
+        ["Full Name", "name", "text", "John Smith"],
+        ["Phone Number", "phone", "tel", "+1234567890"],
+        ["Email Address", "email", "email", "john@email.com"],
+        ["Company", "company", "text", "Company Name"],
+        ["Website", "website", "url", "https://example.com"]
+    ],
+    location: [
+        ["Location / Address", "location", "text", "New York, USA"]
+    ],
+    event: [
+        ["Event Name", "name", "text", "My Event"],
+        ["Event Location", "location", "text", "Event Address"],
+        ["Start Date & Time", "start", "datetime-local", ""],
+        ["End Date & Time", "end", "datetime-local", ""],
+        ["Event Description", "description", "textarea", "Event details"]
+    ]
+};
+
+function addField(labelText, id, type, placeholder) {
+    const wrapper = document.createElement("div");
+
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = labelText;
+    wrapper.appendChild(label);
+
+    let input;
+
+    if (type === "textarea") {
+        input = document.createElement("textarea");
+    } else if (type === "select") {
+        input = document.createElement("select");
+
+        const options = id === "security"
+            ? ["WPA", "WEP", "nopass"]
+            : ["false", "true"];
+
+        options.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = id === "security"
+                ? (value === "nopass" ? "No Password" : value)
+                : (value === "true" ? "Yes" : "No");
+
+            input.appendChild(option);
+        });
+    } else {
+        input = document.createElement("input");
+        input.type = type;
+    }
+
+    input.id = id;
+    input.placeholder = placeholder || "";
+    input.dataset.field = id;
+
+    wrapper.appendChild(input);
+    fields.appendChild(wrapper);
+}
+
+function renderFields() {
+
+    fields.innerHTML = "";
+
+    const selected = category.value;
+
+    fieldConfig[selected].forEach(field => {
+        addField(...field);
+    });
+
+    document.getElementById("status").textContent =
+        "Enter your " + category.options[category.selectedIndex].text +
+        " information";
+updateQRPreviewTitle();
+}
+
+category.addEventListener("change", () => {
+    renderFields();
+    clearQR();
+});
+
+function getValue(id) {
+    const element = document.getElementById(id);
+    return element ? element.value.trim() : "";
+}
+
+function escapeVCard(value) {
+    return value.replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+}
+
+function escapeWiFi(value) {
+    return value.replace(/([\\;,:"])/g, "\\$1");
+}
+
+function formatDate(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    const pad = number => String(number).padStart(2, "0");
+
+    return date.getFullYear() +
+        pad(date.getMonth() + 1) +
+        pad(date.getDate()) + "T" +
+        pad(date.getHours()) +
+        pad(date.getMinutes()) +
+        pad(date.getSeconds());
+}
+
+function buildQRContent() {
+    let content = "";
+
+    switch (category.value) {
+
+        // 1. WEBSITE URL
+        case "url": {
+            content = getValue("url");
+
+            if (!content) {
+                throw new Error("Please enter a website URL.");
+            }
+
+            if (!/^https?:\/\//i.test(content)) {
+                content = "https://" + content;
+            }
+
+            try {
+                new URL(content);
+            } catch {
+                throw new Error("Please enter a valid website URL.");
+            }
+            break;
+        }
+
+        // 2. PLAIN TEXT
+        case "text":
+            content = getValue("message");
+            break;
+
+        // 3. EMAIL
+        case "email": {
+            const email = getValue("email");
+
+            if (!email) throw new Error("Enter an email address.");
+
+            const params = new URLSearchParams();
+
+            if (getValue("subject")) {
+                params.set("subject", getValue("subject"));
+            }
+
+            if (getValue("message")) {
+                params.set("body", getValue("message"));
+            }
+
+            content = "mailto:" + email +
+                (params.toString() ? "?" + params.toString() : "");
+            break;
+        }
+
+        // 4. PHONE NUMBER
+        case "phone": {
+            const phone = getValue("phone");
+
+            if (!phone) throw new Error("Enter a phone number.");
+
+            content = "tel:" + phone;
+            break;
+        }
+
+        // 5. SMS MESSAGE
+        case "sms": {
+            const phone = getValue("phone");
+
+            if (!phone) throw new Error("Enter a phone number.");
+
+            content = "SMSTO:" + phone + ":" + getValue("message");
+            break;
+        }
+
+        // 6. WIFI CONNECTION
+        case "wifi": {
+            const ssid = getValue("ssid");
+            const password = getValue("password");
+            const security = getValue("security");
+            const hidden = getValue("hidden");
+
+            if (!ssid) throw new Error("Enter your Wi-Fi network name.");
+
+            content = "WIFI:T:" + security +
+                ";S:" + escapeWiFi(ssid) +
+                ";P:" + escapeWiFi(password) +
+                ";H:" + hidden + ";;";
+            break;
+        }
+
+        // 7. WHATSAPP
+        case "whatsapp": {
+            const phone = getValue("phone").replace(/\D/g, "");
+
+            if (!phone) throw new Error("Enter a WhatsApp number.");
+
+            content = "https://wa.me/" + phone;
+
+            if (getValue("message")) {
+                content += "?text=" +
+                    encodeURIComponent(getValue("message"));
+            }
+            break;
+        }
+
+        // 8. CONTACT CARD
+        case "contact": {
+            const name = getValue("name");
+            const phone = getValue("phone");
+            const email = getValue("email");
+            const company = getValue("company");
+            const website = getValue("website");
+
+            if (!name) throw new Error("Enter the contact name.");
+
+            content = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:" + escapeVCard(name),
+                phone ? "TEL;TYPE=CELL:" + escapeVCard(phone) : "",
+                email ? "EMAIL:" + escapeVCard(email) : "",
+                company ? "ORG:" + escapeVCard(company) : "",
+                website ? "URL:" + escapeVCard(website) : "",
+                "END:VCARD"
+            ].filter(Boolean).join("\n");
+
+            break;
+        }
+
+        // 9. LOCATION / GOOGLE MAPS
+        case "location": {
+            const location = getValue("location");
+
+            if (!location) throw new Error("Enter a location.");
+
+            content = "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(location);
+            break;
+        }
+
+        // 10. EVENT / CALENDAR
+        case "event": {
+            const name = getValue("name");
+            const location = getValue("location");
+            const start = formatDate(getValue("start"));
+            const end = formatDate(getValue("end"));
+            const description = getValue("description");
+
+            if (!name) throw new Error("Enter an event name.");
+            if (!start || !end) {
+                throw new Error("Enter valid event start and end dates.");
+            }
+
+            if (new Date(getValue("end")) <= new Date(getValue("start"))) {
+                throw new Error("Event end must be after its start.");
+            }
+
+            const escapeEvent = value =>
+                value.replace(/\\/g, "\\\\")
+                    .replace(/\n/g, "\\n")
+                    .replace(/,/g, "\\,")
+                    .replace(/;/g, "\\;");
+
+            content = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//QR Tools//Event//EN",
+                "BEGIN:VEVENT",
+                "SUMMARY:" + escapeEvent(name),
+                "DTSTART:" + start,
+                "DTEND:" + end,
+                location ? "LOCATION:" + escapeEvent(location) : "",
+                description ? "DESCRIPTION:" + escapeEvent(description) : "",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].filter(Boolean).join("\r\n");
+
+            break;
+        }
+    }
+
+    if (!content) {
+        throw new Error("Please enter the required information.");
+    }
+
+    return content;
+}
+
+function generateQR() {
+    try {
+        if (typeof QRCode === "undefined") {
+            throw new Error("QR library failed to load. Check your internet connection.");
+        }
+
+        const content = buildQRContent();
+
+        const size = Math.max(
+            100,
+            Math.min(1000, Number(document.getElementById("qrSize").value) || 300)
+        );
+
+        document.getElementById("qrSize").value = size;
+
+        const levels = {
+            L: QRCode.CorrectLevel.L,
+            M: QRCode.CorrectLevel.M,
+            Q: QRCode.CorrectLevel.Q,
+            H: QRCode.CorrectLevel.H
+        };
+
+        qrContainer.innerHTML = "";
+
+        qrCode = new QRCode(qrContainer, {
+            text: content,
+            width: size,
+            height: size,
+            colorDark: document.getElementById("qrColor").value,
+            colorLight: document.getElementById("bgColor").value,
+            correctLevel: levels[
+                document.getElementById("errorLevel").value
+            ]
+        });
+
+        document.getElementById("sizeInfo").textContent =
+            size + " × " + size + " px";
+
+        document.getElementById("status").textContent =
+            "QR Code generated successfully";
+
+    } catch (error) {
+        clearQR();
+        document.getElementById("status").textContent = "Generation failed";
+        alert(error.message);
+    }
+}
+
+function downloadQR() {
+    const canvas = qrContainer.querySelector("canvas");
+    const img = qrContainer.querySelector("img");
+
+    if (!canvas && !img) {
+        alert("Please generate a QR code first.");
+        return;
+    }
+
+    let dataURL;
+
+    if (canvas) {
+        dataURL = canvas.toDataURL("image/png");
+    } else {
+        dataURL = img.src;
+    }
+
+    const link = document.createElement("a");
+
+    let name = document.getElementById("fileName").value.trim()
+        || "my-qrcode";
+
+    name = name.replace(/[\\/:*?"<>|]/g, "_");
+
+    link.download = name + ".png";
+    link.href = dataURL;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+function clearQR() {
+    qrContainer.innerHTML = `
+        <div class="placeholder">
+            <div class="placeholder-icon">▦</div>
+            <strong>Your QR code will appear here</strong>
+            <p>Select a category and click Generate.</p>
+        </div>
+    `;
+
+    qrCode = null;
+
+    document.getElementById("status").textContent =
+        "Waiting for input";
+}
+
+function resetAll() {
+    category.value = "url";
+
+    document.getElementById("qrSize").value = 300;
+    document.getElementById("qrColor").value = "#173b63";
+    document.getElementById("bgColor").value = "#ffffff";
+    document.getElementById("errorLevel").value = "M";
+    document.getElementById("fileName").value = "my-qrcode";
+
+    document.getElementById("sizeInfo").textContent =
+        "300 × 300 px";
+
+    renderFields();
+    clearQR();
+}
+
+// Initialize generator
+renderFields();
+
+</script>
+
+</body>
+</html>
