@@ -3,372 +3,285 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b63">
+<title>idoitforfree.com</title>
+<meta name="description" content="Free editing tools for images, PDFs, invoices, resumes and QR codes.">
 
-<!-- SEO -->
-<title>Free Online Tools | Invoice Generator, Image to PDF & PDF to Image</title>
-
-<meta name="description" content="Use free online tools at idoitforfree.com. Create professional invoices, convert images to PDF and turn PDF pages into images. Simple tools for everyday tasks.">
-
-<meta name="robots" content="index, follow">
-<meta name="author" content="idoitforfree.com">
-<meta name="theme-color" content="#f8fafc">
-
-<link rel="canonical" href="https://idoitforfree.com/">
-
-<!-- Social Media SEO -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="idoitforfree.com | Free Online Tools">
-<meta property="og:description" content="Create invoices and convert images and PDFs using simple, free online tools.">
-<meta property="og:url" content="https://idoitforfree.com/">
-<meta property="og:image" content="https://idoitforfree.com/logo.jpg">
-<meta property="og:site_name" content="idoitforfree.com">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Online Tools | idoitforfree.com">
-<meta name="twitter:description" content="Simple and free online tools for invoices, images and PDFs.">
-<meta name="twitter:image" content="https://idoitforfree.com/logo.jpg">
-
-<link rel="icon" href="./logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "idoitforfree.com",
-  "url": "https://idoitforfree.com/",
-  "description": "Free online tools for creating invoices and converting images and PDF files.",
-  "inLanguage": "en"
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --background: #f8fafc;
-    --white: #ffffff;
-    --text: #172033;
-    --muted: #697586;
-    --blue: #2563eb;
-    --border: #e8edf3;
-    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --accent: #123b79;
+    --ink: #252525;
+    --muted: #667085;
+    --line: #e9e9e9;
+    --canvas: #f8f8f8;
+    --font: 'DM Sans', sans-serif;
 }
 
 * {
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
+    background: var(--canvas);
+    color: var(--ink);
     font-family: var(--font);
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
 
-/* HEADER */
-
-header {
-    background: rgba(255,255,255,.94);
-    border-bottom: 1px solid var(--border);
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(15px);
 }
 
-.nav {
-    max-width: 1150px;
-    height: 68px;
-    padding: 0 24px;
-    margin: auto;
+.brand {
     display: flex;
     align-items: center;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+    gap: .75rem;
     text-decoration: none;
-    color: var(--text);
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -.7px;
+    color: inherit;
 }
 
-.logo img {
-    width: 38px;
-    height: 38px;
+.brand-logo {
+    width: 45px;
+    height: 45px;
     object-fit: contain;
-    border-radius: 8px;
 }
 
-/* MAIN CONTENT */
-
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 45px 24px 85px;
+.brand h1 {
+    font-size: 1.06rem;
 }
 
-.top-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 27px;
-}
-
-.heading h1 {
-    font-size: 29px;
-    letter-spacing: -1px;
-    margin: 0 0 6px;
-    font-weight: 750;
-}
-
-.heading p {
-    margin: 0;
-    font-size: 14px;
+.brand p {
+    font-size: .75rem;
     color: var(--muted);
 }
 
-/* SEARCH */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.search-wrap {
+    max-width: 680px;
+    margin: 2rem auto 2.5rem;
+    padding: 0 1.5rem;
+}
 
 .search {
-    width: 340px;
-    height: 46px;
     position: relative;
-    flex-shrink: 0;
 }
 
 .search input {
     width: 100%;
-    height: 100%;
-    border: 1px solid #dfe5ed;
-    border-radius: 10px;
-    padding: 0 15px 0 43px;
+    height: 50px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 16px 0 48px;
     outline: none;
-    background: white;
+    background: #fff;
     font-family: inherit;
-    font-size: 13px;
-    transition: .2s;
+    font-size: 15px;
 }
 
 .search input:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(18,59,121,.1);
 }
 
 .search-icon {
     position: absolute;
-    left: 15px;
-    top: 13px;
-    width: 18px;
-    height: 18px;
-    color: #8994a5;
-    pointer-events: none;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 19px;
+    height: 19px;
+    color: var(--muted);
 }
 
-/* TOOL GRID */
+.container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
 
 .tool-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3rem 2rem;
 }
 
 .tool-card {
     display: block;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 17px;
     text-decoration: none;
     color: inherit;
-    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    text-align: center;
+    background: transparent;
+    transition: transform .25s ease;
+    min-width: 0;
 }
 
 .tool-card:hover {
-    transform: translateY(-4px);
-    border-color: #cbd9f5;
-    box-shadow: 0 12px 30px rgba(30,50,90,.08);
-}
-
-.tool-card:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
+    transform: translateY(-5px);
 }
 
 .tool-visual {
-    height: 175px;
-    border-radius: 11px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 245px;
+    margin: 0 auto 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 17px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 28px;
+    box-shadow: 0 3px 7px rgba(0,0,0,.13);
+}
+
+.tool-card:hover .tool-visual {
+    box-shadow: 0 8px 22px rgba(18,59,121,.12);
 }
 
 .tool-visual svg {
-    width: 125px;
-    height: 125px;
-}
-
-.invoice-bg {
-    background: #eaf1ff;
-}
-
-.image-bg {
-    background: #e8f8ef;
-}
-
-.pdf-bg {
-    background: #f2eaff;
+    width: 67%;
+    height: 67%;
+    max-width: 155px;
+    max-height: 155px;
 }
 
 .tool-card h2 {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 7px;
-    letter-spacing: -.3px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
 }
 
-.tool-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.65;
-    min-height: 43px;
-    margin: 0 0 16px;
-}
-
+.tool-card p,
 .tool-action {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
+    display: none;
 }
-
-.arrow {
-    font-size: 18px;
-    transition: transform .2s;
-}
-
-.tool-card:hover .arrow {
-    transform: translateX(4px);
-}
-
-/* EMPTY SEARCH */
 
 .no-results {
     display: none;
     text-align: center;
-    padding: 55px 20px;
+    padding: 4rem 1rem;
     color: var(--muted);
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
 }
 
-.no-results h2 {
-    font-size: 19px;
-    color: var(--text);
+.privacy {
+    max-width: 1100px;
+    margin: 1rem auto 3rem;
+    padding: 0 1.5rem;
 }
 
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    background: white;
-    padding: 25px 24px;
+.privacy-inner {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
 }
 
-.footer-inner {
-    max-width: 1150px;
-    margin: auto;
+.privacy-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    background: #f0fdf4;
+    color: #16a34a;
+    border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 15px;
+    justify-content: center;
 }
 
-footer p {
-    margin: 0;
-    font-size: 12px;
+.privacy h2 {
+    font-size: 1.1rem;
+    margin-bottom: .4rem;
+}
+
+.privacy p {
     color: var(--muted);
+    font-size: .8rem;
 }
 
-/* RESPONSIVE */
+footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: .75rem;
+    color: var(--muted);
+    background: #fff;
+}
 
-@media (max-width: 750px) {
-    main {
-        padding-top: 35px;
+@media (max-width: 1000px) {
+    .tool-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: .9rem 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .container {
+        padding: 0 1rem 3rem;
     }
 
     .tool-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .top-section {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .search {
-        width: 100%;
-    }
-}
-
-@media (max-width: 480px) {
-    .nav {
-        height: 62px;
-        padding: 0 17px;
-    }
-
-    .logo {
-        font-size: 17px;
-    }
-
-    main {
-        padding: 30px 16px 60px;
-    }
-
-    .heading h1 {
-        font-size: 25px;
-    }
-
-    .tool-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 2rem 1rem;
     }
 
     .tool-visual {
-        height: 165px;
+        border-radius: 22px;
+        margin-bottom: .75rem;
     }
 
-    .tool-card p {
-        min-height: auto;
+    .tool-card h2 {
+        font-size: .95rem;
     }
 
-    .footer-inner {
+    .privacy-inner {
         flex-direction: column;
-        text-align: center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        align-items: flex-start;
     }
 }
 </style>
@@ -376,340 +289,196 @@ footer p {
 
 <body>
 
-<header>
-    <nav class="nav" aria-label="Main navigation">
-        <a href="/" class="logo">
-            <img src="./logo.jpg" alt="idoitforfree.com logo">
-            <span>idoitforfree.com</span>
-        </a>
+<header class="topbar">
+    <a href="/" class="brand">
+        <img src="logo.jpg" alt="idoitforfree logo" class="brand-logo">
+        <div>
+            <h1>idoitforfree.com</h1>
+            
+        </div>
+    </a>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="./img-to-pdf/">Image to PDF</a></li>
+            <li><a href="./pdf-to-img/">PDF to Image</a></li>
+            <li><a href="./photo-tools/">Photo Tools</a></li>
+            <li><a href="./invoice-generator/">Invoice</a></li>
+            <li><a href="./resume-maker/">Resume</a></li>
+            <li><a href="./qr-code/">QR Code</a></li>
+        </ul>
     </nav>
 </header>
 
-<main>
-
-    <section aria-labelledby="page-heading">
-
-        <div class="top-section">
-
-            <div class="heading">
-                <h2 id="page-heading">100% Free Tools</h2>
-                <p>Simple, useful tools for everyday tasks.</p>
-            </div>
-
-            <div class="search">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <path d="m16 16 4 4"></path>
-                </svg>
-
-                <input
-                    type="search"
-                    id="toolSearch"
-                    placeholder="Search for a tool..."
-                    aria-label="Search available tools"
-                >
-            </div>
-
-        </div>
-
-        <div class="tool-grid" id="toolGrid">
-
-            <!-- INVOICE GENERATOR -->
-
-            <a href="./invoice-generator/"
-               class="tool-card"
-               data-search="invoice generator invoice bill business create document">
-
-                <div class="tool-visual invoice-bg">
-
-                    <svg viewBox="0 0 140 140" fill="none"
-                         role="img" aria-labelledby="invoice-icon-title">
-
-                        <title id="invoice-icon-title">Invoice document with dollar symbol</title>
-
-                        <rect x="30" y="13" width="78" height="112"
-                              rx="8" fill="white" stroke="#2563eb" stroke-width="3"/>
-
-                        <rect x="43" y="28" width="42" height="7"
-                              rx="3" fill="#2563eb"/>
-
-                        <path d="M44 48H92M44 59H92M44 70H78"
-                              stroke="#A5BFF7" stroke-width="4"
-                              stroke-linecap="round"/>
-
-                        <rect x="44" y="84" width="48" height="22"
-                              rx="5" fill="#2563eb"/>
-
-                        <path d="M57 95H79"
-                              stroke="white" stroke-width="3"
-                              stroke-linecap="round"/>
-
-                        <circle cx="101" cy="37" r="19"
-                                fill="#FBBF24" stroke="white" stroke-width="3"/>
-
-                        <path d="M101 26V48M96 30H105C113 30 113 37 104 37H98C90 37 91 45 99 45H108"
-                              stroke="white" stroke-width="2.5"
-                              stroke-linecap="round"/>
-
-                    </svg>
-
-                </div>
-
-                <h2>Invoice Generator</h2>
-
-                <p>Create professional invoices with your business details, items, taxes and automatic totals.</p>
-
-                <div class="tool-action">
-                    Create an invoice
-                    <span class="arrow">→</span>
-                </div>
-
-            </a>
-
-
-            <!-- IMAGE TO PDF -->
-
-            <a href="./img-to-pdf/"
-               class="tool-card"
-               data-search="image to pdf jpg jpeg png photos pictures convert combine">
-
-                <div class="tool-visual image-bg">
-
-                    <svg viewBox="0 0 140 140" fill="none"
-                         role="img" aria-labelledby="image-icon-title">
-
-                        <title id="image-icon-title">Photographs converting into a PDF document</title>
-
-                        <rect x="8" y="31" width="61" height="73"
-                              rx="7" fill="white" stroke="#16A34A" stroke-width="3"/>
-
-                        <circle cx="27" cy="49" r="7" fill="#FBBF24"/>
-
-                        <path d="M14 90L32 67L45 80L55 68L64 79V97H14V90Z"
-                              fill="#4ADE80"/>
-
-                        <path d="M81 39H105L124 58V112H72V48C72 43 76 39 81 39Z"
-                              fill="white" stroke="#16A34A" stroke-width="3"/>
-
-                        <path d="M105 39V59H124"
-                              stroke="#16A34A" stroke-width="3"/>
-
-                        <rect x="79" y="71" width="37" height="22"
-                              rx="4" fill="#16A34A"/>
-
-                        <text x="97.5" y="86" text-anchor="middle"
-                              fill="white" font-size="13"
-                              font-weight="bold">PDF</text>
-
-                        <path d="M54 53L75 63M67 53L75 63L65 66"
-                              stroke="#16A34A" stroke-width="3"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"/>
-
-                    </svg>
-
-                </div>
-
-                <h2>Image to PDF</h2>
-
-                <p>Convert JPG, PNG and other images into PDF documents. Combine multiple images into one file.</p>
-
-                <div class="tool-action">
-                    Convert images to PDF
-                    <span class="arrow">→</span>
-                </div>
-
-            </a>
-
-
-            <!-- PDF TO IMAGE -->
-
-            <a href="./pdf-to-img/"
-               class="tool-card"
-               data-search="pdf to image jpg png extract convert pages photographs pictures">
-
-                <div class="tool-visual pdf-bg">
-
-                    <svg viewBox="0 0 140 140" fill="none"
-                         role="img" aria-labelledby="pdf-icon-title">
-
-                        <title id="pdf-icon-title">PDF document converting into an image</title>
-
-                        <path d="M22 12H78L100 34V112H22V12Z"
-                              fill="white" stroke="#9333EA" stroke-width="3"/>
-
-                        <path d="M78 12V35H100"
-                              stroke="#9333EA" stroke-width="3"/>
-
-                        <rect x="31" y="48" width="59" height="25"
-                              rx="5" fill="#9333EA"/>
-
-                        <text x="60.5" y="65" text-anchor="middle"
-                              fill="white" font-size="15"
-                              font-weight="bold">PDF</text>
-
-                        <rect x="59" y="79" width="68" height="43"
-                              rx="7" fill="white"
-                              stroke="#9333EA" stroke-width="3"/>
-
-                        <circle cx="75" cy="91" r="5" fill="#FBBF24"/>
-
-                        <path d="M65 113L83 96L96 108L107 95L122 113H65Z"
-                              fill="#C084FC"/>
-
-                    </svg>
-
-                </div>
-
-                <h2>PDF to Image</h2>
-
-                <p>Convert PDF pages into high-quality JPG or PNG images and save individual pages.</p>
-
-                <div class="tool-action">
-                    Convert PDF to images
-                    <span class="arrow">→</span>
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="no-results" id="noResults" aria-live="polite">
-            <h2>No tools found</h2>
-            <p>Try another search term.</p>
-        </div>
-
-    </section>
+<div class="search-wrap">
+    <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+        </svg>
+        <input type="search" id="toolSearch" placeholder="Search tools..." aria-label="Search tools">
+    </div>
+</div>
+
+<main class="container">
+
+<div class="tool-grid" id="toolGrid">
+
+<!-- 1 IMAGE TO PDF -->
+
+<a href="./img-to-pdf/" class="tool-card" data-search="image to pdf jpg png picture document">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="27" width="35" height="33" rx="2"/>
+<circle cx="14" cy="36" r="4"/>
+<path d="M7 55L18 44L24 50L32 41L39 49"/>
+<path d="M46 44H59M54 39L59 44L54 49"/>
+<path d="M68 20H88L97 29V64H68Z"/>
+<path d="M88 20V29H97"/>
+<text x="82" y="43" font-size="9" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
+<path d="M74 51H91M74 57H91"/>
+</svg>
+</div>
+<div class="tool-body"><h2>Image to PDF</h2></div>
+</a>
+
+<!-- 2 PDF TO IMAGE -->
+
+<a href="./pdf-to-img/" class="tool-card" data-search="pdf to image convert jpg png pages">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 20H26L35 29V66H5Z"/>
+<path d="M26 20V29H35"/>
+<text x="20" y="43" font-size="9" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
+<path d="M11 51H29M11 57H29"/>
+<path d="M41 44H54M49 39L54 44L49 49"/>
+<rect x="61" y="28" width="34" height="32" rx="2"/>
+<circle cx="70" cy="37" r="4"/>
+<path d="M63 55L74 44L81 50L88 42L94 50"/>
+</svg>
+</div>
+<div class="tool-body"><h2>PDF to Image</h2></div>
+</a>
+
+<!-- 3 PHOTO TOOLS -->
+
+<a href="./photo-tools/" class="tool-card" data-search="photo tools image editor resize crop">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 20H29M17 20V32M83 20H71M83 20V32M17 80H29M17 80V68M83 80H71M83 80V68"/>
+<rect x="25" y="29" width="50" height="43" rx="2"/>
+<circle cx="63" cy="39" r="5"/>
+<path d="M28 65L43 49L54 59L62 51L72 64"/>
+</svg>
+</div>
+<div class="tool-body"><h2>Photo Tools</h2></div>
+</a>
+
+<!-- 4 INVOICE GENERATOR -->
+
+<a href="./invoice-generator/" class="tool-card" data-search="invoice generator bill business money">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M23 13H70L87 29V88H23Z"/>
+<path d="M70 13V29H87"/>
+<text x="43" y="49" font-size="27" text-anchor="middle" fill="#123b79" stroke="none">$</text>
+<path d="M34 59H76M34 69H76M34 79H61"/>
+</svg>
+</div>
+<div class="tool-body"><h2>Invoice Generator</h2></div>
+</a>
+
+<!-- 5 RESUME MAKER -->
+
+<a href="./resume-maker/" class="tool-card" data-search="resume maker cv builder professional profile">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 13H70L87 29V88H22Z"/>
+<path d="M70 13V29H87"/>
+<circle cx="44" cy="42" r="12"/>
+<circle cx="44" cy="39" r="4"/>
+<path d="M35 50C36 42 52 42 53 50"/>
+<path d="M31 60H76M31 69H76M31 78H62"/>
+</svg>
+</div>
+<div class="tool-body"><h2>Resume Maker</h2></div>
+</a>
+
+<!-- 6 QR CODE -->
+
+<a href="./qr-code/" class="tool-card" data-search="qr code generator link url wifi text">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.5" stroke-linejoin="round">
+<rect x="9" y="9" width="24" height="24"/>
+<rect x="15" y="15" width="12" height="12"/>
+<rect x="67" y="9" width="24" height="24"/>
+<rect x="73" y="15" width="12" height="12"/>
+<rect x="9" y="67" width="24" height="24"/>
+<rect x="15" y="73" width="12" height="12"/>
+<path d="M40 10H46V16H40ZM52 10H58V16H52ZM40 22H46V28H40ZM52 28H58V34H52ZM40 40H46V46H40ZM52 40H58V46H52ZM64 40H70V46H64ZM76 40H82V46H76ZM40 52H46V58H40ZM58 52H64V58H58ZM70 52H76V58H70ZM40 64H46V70H40ZM52 70H58V76H52ZM64 64H70V70H64ZM76 76H82V82H76ZM88 52H94V58H88ZM88 64H94V70H88ZM40 82H46V88H40ZM52 88H58V94H52ZM64 82H70V88H64ZM82 88H88V94H82Z"/>
+</svg>
+</div>
+<div class="tool-body"><h2>QR Code</h2></div>
+</a>
+
+<!-- 7 COMPRESS -->
+
+<a href="./photo-tools/" class="tool-card" data-search="compress image photo file size reduce">
+<div class="tool-visual">
+<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 10L78 23L50 36L22 23Z"/>
+<path d="M22 29L50 43L78 29"/>
+<path d="M22 39L50 53L78 39"/>
+<path d="M22 49L50 63L78 49"/>
+<path d="M22 59L50 73L78 59"/>
+<path d="M22 69L50 83L78 69"/>
+<path d="M5 38H19M11 33L19 38L11 43"/>
+<path d="M95 38H81M89 33L81 38L89 43"/>
+</svg>
+</div>
+<div class="tool-body"><h2>Compress</h2></div>
+</a>
+
+</div>
+
+<div class="no-results" id="noResults">
+    <h2>No tools found</h2>
+    <p>Try another search term.</p>
+</div>
 
 </main>
 
-<!-- PRIVACY PROMISE -->
-<style>
-.privacy-promise {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    margin-top: 35px;
-    padding: 27px 30px;
-    background: #ffffff;
-    border: 1px solid #dce9df;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(30, 70, 45, 0.035);
-}
+<!-- PRIVACY SECTION -->
 
-.privacy-icon {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eaf8ef;
-    color: #16a34a;
-    border-radius: 12px;
-}
+<section class="privacy">
+    <div class="privacy-inner">
 
-.privacy-icon svg {
-    width: 28px;
-    height: 28px;
-}
+        <div class="privacy-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+        </div>
 
-.privacy-content h2 {
-    margin: 2px 0 9px;
-    font-size: 17px;
-    font-weight: 750;
-    letter-spacing: -.4px;
-    color: #172033;
-}
+        <div>
+            <h2>Your data never leaves your computer.</h2>
+            <p>All tools run locally in your browser. Nothing is uploaded, stored, or shared.</p>
+        </div>
 
-.privacy-content p {
-    margin: 0 0 13px;
-    color: #697586;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.privacy-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: #15803d;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.privacy-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #22c55e;
-}
-
-@media (max-width: 480px) {
-    .privacy-promise {
-        padding: 20px;
-        gap: 13px;
-    }
-
-    .privacy-icon {
-        width: 42px;
-        height: 42px;
-        min-width: 42px;
-    }
-
-    .privacy-content h2 {
-        font-size: 15px;
-        line-height: 1.5;
-    }
-
-    .privacy-content p {
-        font-size: 12px;
-    }
-
-    .privacy-tag {
-        font-size: 11px;
-        flex-wrap: wrap;
-    }
-}
-</style>
-
-<section class="privacy-promise">
-    <div class="privacy-icon">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-            <path d="m9 12 2 2 4-4"/>
-        </svg>
-    </div>
-
-    <div class="privacy-content">
-        <h2>Your Data Never Leaves Your Computer — Guaranteed.</h2>
-
-        <p>
-            Your privacy matters. Our tools are designed to process your
-            files directly on your device. Your files are not uploaded to
-            our servers, stored by us, or shared with third parties.
-            You stay in complete control of your data.
-        </p>
-
-        <span class="privacy-tag">
-            <span class="privacy-dot"></span>
-            100% Local Processing · Your Data, Your Control
-        </span>
     </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    <div class="footer-inner">
-        <p>© 2026 idoitforfree.com. All rights reserved.</p>
-        <p>Free online tools for everyone.</p>
-    </div>
+    © 2026 idoitforfree.com · Free online tools for everyone
 </footer>
 
+<!-- SEARCH FUNCTIONALITY -->
+
 <script>
+
 const searchInput = document.getElementById('toolSearch');
 const cards = document.querySelectorAll('.tool-card');
 const noResults = document.getElementById('noResults');
@@ -717,28 +486,27 @@ const noResults = document.getElementById('noResults');
 searchInput.addEventListener('input', function () {
 
     const query = this.value.toLowerCase().trim();
-    let visibleCount = 0;
+    let visible = 0;
 
-    cards.forEach(function (card) {
+    cards.forEach(card => {
 
-        const content = (
-            card.innerText + ' ' + card.dataset.search
+        const text = (
+            card.innerText + ' ' +
+            (card.dataset.search || '')
         ).toLowerCase();
 
-        const matches = content.includes(query);
+        const show = text.includes(query);
 
-        card.style.display = matches ? 'block' : 'none';
+        card.style.display = show ? 'block' : 'none';
 
-        if (matches) {
-            visibleCount++;
-        }
+        if (show) visible++;
 
     });
 
-    noResults.style.display =
-        visibleCount === 0 ? 'block' : 'none';
+    noResults.style.display = visible === 0 ? 'block' : 'none';
 
 });
+
 </script>
 
 </body>
