@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173b63">
+<meta name="theme-color" content="#123b79">
 <title>idoitforfree.com</title>
 <meta name="description" content="Free editing tools for images, PDFs, invoices, resumes and QR codes.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
     --accent: #123b79;
-    --ink: #252525;
-    --muted: #667085;
-    --line: #e9e9e9;
-    --canvas: #f8f8f8;
-    --font: 'DM Sans', sans-serif;
+    --accent-soft: #f0f4fa;
+    --accent-border: #d6e2f2;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --canvas: #f8fafc;
+    --surface: #ffffff;
+    --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -32,193 +36,272 @@ body {
     font-family: var(--font);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+/* Top Navigation */
 .topbar {
-    background: #fff;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
+.topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
 .brand {
     display: flex;
     align-items: center;
-    gap: .75rem;
+    gap: 0.75rem;
     text-decoration: none;
-    color: inherit;
+    color: var(--ink);
 }
 
 .brand-logo {
-    width: 45px;
-    height: 45px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
     object-fit: contain;
 }
 
 .brand h1 {
-    font-size: 1.06rem;
-}
-
-.brand p {
-    font-size: .75rem;
-    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.25rem;
     list-style: none;
 }
 
 .nav-links a {
-    color: var(--ink);
+    color: var(--muted);
     text-decoration: none;
-    font-size: .78rem;
-    font-weight: 500;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    transition: color 0.15s ease, background 0.15s ease;
 }
 
 .nav-links a:hover {
     color: var(--accent);
+    background: var(--accent-soft);
 }
 
-.search-wrap {
-    max-width: 680px;
-    margin: 2rem auto 2.5rem;
-    padding: 0 1.5rem;
+/* Main Content Wrapper */
+.main-wrap {
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.25rem 2rem 4rem;
+    flex: 1;
+}
+
+/* Left-Aligned Header & Search */
+.controls-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 2.25rem;
+}
+
+.trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.01em;
+}
+
+.trust-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
 }
 
 .search {
     position: relative;
+    width: 100%;
+    max-width: 480px;
 }
 
 .search input {
     width: 100%;
-    height: 50px;
+    height: 48px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 0 16px 0 48px;
+    padding: 0 3.25rem 0 2.85rem;
     outline: none;
-    background: #fff;
+    background: var(--surface);
+    color: var(--ink);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 0.92rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search input::placeholder {
+    color: #94a3b8;
 }
 
 .search input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(18,59,121,.1);
+    box-shadow: 0 0 0 3px rgba(18, 59, 121, 0.1);
 }
 
 .search-icon {
     position: absolute;
-    left: 16px;
+    left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     color: var(--muted);
+    pointer-events: none;
 }
 
-.container {
-    max-width: 1450px;
-    margin: 0 auto;
-    padding: 0 2rem 4rem;
+.search-kbd {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.15rem 0.45rem;
+    pointer-events: none;
 }
 
+/* Tool Grid */
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 3rem 2rem;
+    gap: 1.5rem;
 }
 
 .tool-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     text-decoration: none;
     color: inherit;
-    text-align: center;
-    background: transparent;
-    transition: transform .25s ease;
-    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tool-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 24px -8px rgba(18, 59, 121, 0.12);
 }
 
 .tool-visual {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    max-width: 245px;
-    margin: 0 auto 1rem;
+    width: 124px;
+    height: 124px;
+    margin-bottom: 1.15rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border: 1px solid #ededed;
-    border-radius: 28px;
-    box-shadow: 0 3px 7px rgba(0,0,0,.13);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 22px;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .tool-card:hover .tool-visual {
-    box-shadow: 0 8px 22px rgba(18,59,121,.12);
+    background: #e6eef9;
 }
 
 .tool-visual svg {
-    width: 67%;
-    height: 67%;
-    max-width: 155px;
-    max-height: 155px;
+    width: 68%;
+    height: 68%;
 }
 
 .tool-card h2 {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    color: #333;
-}
-
-.tool-card p,
-.tool-action {
-    display: none;
+    color: var(--ink);
+    letter-spacing: -0.01em;
 }
 
 .no-results {
     display: none;
-    text-align: center;
-    padding: 4rem 1rem;
+    text-align: left;
+    padding: 2rem;
     color: var(--muted);
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 16px;
 }
 
+.no-results h2 {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+}
+
+.no-results p {
+    font-size: 0.85rem;
+}
+
+/* Privacy Section - Left Justified & Theme Matched */
 .privacy {
-    max-width: 1100px;
-    margin: 1rem auto 3rem;
-    padding: 0 1.5rem;
+    margin-top: 2.75rem;
 }
 
 .privacy-inner {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.1rem;
     align-items: center;
-    padding: 1.5rem;
-    background: #fff;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 16px;
 }
 
 .privacy-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    background: #f0fdf4;
-    color: #16a34a;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -226,61 +309,86 @@ body {
 }
 
 .privacy h2 {
-    font-size: 1.1rem;
-    margin-bottom: .4rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
 }
 
 .privacy p {
     color: var(--muted);
-    font-size: .8rem;
+    font-size: 0.82rem;
 }
 
+/* Footer */
 footer {
     border-top: 1px solid var(--line);
-    padding: 1.5rem;
-    text-align: center;
-    font-size: .75rem;
+    background: var(--surface);
+    font-size: 0.78rem;
     color: var(--muted);
-    background: #fff;
 }
 
-@media (max-width: 1000px) {
+.footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
     .tool-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem 1.5rem;
     }
 }
 
-@media (max-width: 700px) {
-    .topbar {
-        padding: .9rem 1rem;
+@media (max-width: 720px) {
+    .topbar-inner {
+        padding: 0.85rem 1.25rem;
     }
 
     .nav-links {
         display: none;
     }
 
-    .container {
-        padding: 0 1rem 3rem;
+    .main-wrap {
+        padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .search {
+        max-width: 100%;
+    }
+
+    .search-kbd {
+        display: none;
     }
 
     .tool-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem 1rem;
+        gap: 1rem;
+    }
+
+    .tool-card {
+        padding: 1.25rem 0.9rem;
     }
 
     .tool-visual {
-        border-radius: 22px;
-        margin-bottom: .75rem;
+        width: 96px;
+        height: 96px;
+        border-radius: 18px;
+        margin-bottom: 0.85rem;
     }
 
     .tool-card h2 {
-        font-size: .95rem;
+        font-size: 0.9rem;
     }
 
     .privacy-inner {
-        flex-direction: column;
         align-items: flex-start;
+    }
+
+    .footer-inner {
+        padding: 1.25rem;
     }
 }
 </style>
@@ -289,240 +397,180 @@ footer {
 <body>
 
 <header class="topbar">
-    <a href="/" class="brand">
-        <img src="logo.jpg" alt="idoitforfree logo" class="brand-logo">
-        <div>
+    <div class="topbar-inner">
+        <a href="/" class="brand">
+            <img src="logo.jpg" alt="idoitforfree logo" class="brand-logo" onerror="this.style.display='none'">
             <h1>idoitforfree.com</h1>
-            
-        </div>
-    </a>
+        </a>
 
-    <nav>
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="./pdf-tools/">PDF Tools</a></li>
-            <li><a href="./img-to-pdf/">Image to PDF</a></li>
-            <li><a href="./pdf-to-img/">PDF to Image</a></li>
-            <li><a href="./photo-tools/">Photo Tools</a></li>
-            <li><a href="./invoice-generator/">Invoice</a></li>
-            <li><a href="./resume-maker/">Resume</a></li>
-            <li><a href="./qr-code/">QR Code</a></li>
-        </ul>
-    </nav>
+        <nav aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="/">HOME</a></li>
+                <li><a href="./pdf-tools/">PDF TOOLS</a></li>
+                <li><a href="./photo-tools/">PHOTO TOOLS</a></li>
+                <li><a href="./invoice-generator/">INVOICE MAKER</a></li>
+                <li><a href="./resume-maker/">RESUME MAKER</a></li>
+                <li><a href="./qr-code/">QR CODE</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
-<div class="search-wrap">
-    <div class="search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m16 16 4 4"></path>
-        </svg>
-        <input type="search" id="toolSearch" placeholder="Search tools..." aria-label="Search tools">
+<main class="main-wrap">
+
+    <div class="controls-header">
+        <div class="trust-pill">
+            <span class="trust-dot"></span>
+            Client-Side Processing · Zero Uploads
+        </div>
+
+        <div class="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+            <input type="search" id="toolSearch" placeholder="Search tools..." aria-label="Search tools">
+            <span class="search-kbd">/</span>
+        </div>
     </div>
-</div>
 
-<main class="container">
+    <div class="tool-grid" id="toolGrid">
 
-<div class="tool-grid" id="toolGrid">
+        <!-- 1 PDF TOOLS -->
+        <a href="./pdf-tools/" class="tool-card" data-search="pdf tools merge split rotate compress document">
+            <div class="tool-visual">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 13H70L87 29V88H23Z"/>
+                    <path d="M70 13V29H87"/>
+                    <text x="51" y="47" font-size="11" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
+                    <path d="M34 59H76M34 69H76M34 79H61"/>
+                </svg>
+            </div>
+            <h2>PDF Tools</h2>
+        </a>
 
-<!-- 1 PDF TOOLS -->
+        <!-- 2 PHOTO TOOLS -->
+        <a href="./photo-tools/" class="tool-card" data-search="photo tools image editor resize crop">
+            <div class="tool-visual">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 20H29M17 20V32M83 20H71M83 20V32M17 80H29M17 80V68M83 80H71M83 80V68"/>
+                    <rect x="25" y="29" width="50" height="43" rx="2"/>
+                    <circle cx="63" cy="39" r="5"/>
+                    <path d="M28 65L43 49L54 59L62 51L72 64"/>
+                </svg>
+            </div>
+            <h2>Photo Tools</h2>
+        </a>
 
-<a href="./pdf-tools/" class="tool-card" data-search="pdf tools merge split rotate compress document">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M23 13H70L87 29V88H23Z"/>
-<path d="M70 13V29H87"/>
-<text x="51" y="47" font-size="11" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
-<path d="M34 59H76M34 69H76M34 79H61"/>
-</svg>
-</div>
-<div class="tool-body"><h2>PDF Tools</h2></div>
-</a>
+        <!-- 3 INVOICE GENERATOR -->
+        <a href="./invoice-generator/" class="tool-card" data-search="invoice generator bill business money">
+            <div class="tool-visual">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 13H70L87 29V88H23Z"/>
+                    <path d="M70 13V29H87"/>
+                    <text x="43" y="49" font-size="27" text-anchor="middle" fill="#123b79" stroke="none">$</text>
+                    <path d="M34 59H76M34 69H76M34 79H61"/>
+                </svg>
+            </div>
+            <h2>Invoice Generator</h2>
+        </a>
 
-<!-- 2 IMAGE TO PDF -->
+        <!-- 4 RESUME MAKER -->
+        <a href="./resume-maker/" class="tool-card" data-search="resume maker cv builder professional profile">
+            <div class="tool-visual">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 13H70L87 29V88H22Z"/>
+                    <path d="M70 13V29H87"/>
+                    <circle cx="44" cy="42" r="12"/>
+                    <circle cx="44" cy="39" r="4"/>
+                    <path d="M35 50C36 42 52 42 53 50"/>
+                    <path d="M31 60H76M31 69H76M31 78H62"/>
+                </svg>
+            </div>
+            <h2>Resume Maker</h2>
+        </a>
 
-<a href="./img-to-pdf/" class="tool-card" data-search="image to pdf jpg png picture document">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="5" y="27" width="35" height="33" rx="2"/>
-<circle cx="14" cy="36" r="4"/>
-<path d="M7 55L18 44L24 50L32 41L39 49"/>
-<path d="M46 44H59M54 39L59 44L54 49"/>
-<path d="M68 20H88L97 29V64H68Z"/>
-<path d="M88 20V29H97"/>
-<text x="82" y="43" font-size="9" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
-<path d="M74 51H91M74 57H91"/>
-</svg>
-</div>
-<div class="tool-body"><h2>Image to PDF</h2></div>
-</a>
+        <!-- 5 QR CODE -->
+        <a href="./qr-code/" class="tool-card" data-search="qr code generator link url wifi text">
+            <div class="tool-visual">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.5" stroke-linejoin="round">
+                    <rect x="9" y="9" width="24" height="24"/>
+                    <rect x="15" y="15" width="12" height="12"/>
+                    <rect x="67" y="9" width="24" height="24"/>
+                    <rect x="73" y="15" width="12" height="12"/>
+                    <rect x="9" y="67" width="24" height="24"/>
+                    <rect x="15" y="73" width="12" height="12"/>
+                    <path d="M40 10H46V16H40ZM52 10H58V16H52ZM40 22H46V28H40ZM52 28H58V34H52ZM40 40H46V46H40ZM52 40H58V46H52ZM64 40H70V46H64ZM76 40H82V46H76ZM40 52H46V58H40ZM58 52H64V58H58ZM70 52H76V58H70ZM40 64H46V70H40ZM52 70H58V76H52ZM64 64H70V70H64ZM76 76H82V82H76ZM88 52H94V58H88ZM88 64H94V70H88ZM40 82H46V88H40ZM52 88H58V94H52ZM64 82H70V88H64ZM82 88H88V94H82Z"/>
+                </svg>
+            </div>
+            <h2>QR Code</h2>
+        </a>
 
-<!-- 3 PDF TO IMAGE -->
+    </div>
 
-<a href="./pdf-to-img/" class="tool-card" data-search="pdf to image convert jpg png pages">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M5 20H26L35 29V66H5Z"/>
-<path d="M26 20V29H35"/>
-<text x="20" y="43" font-size="9" text-anchor="middle" fill="#123b79" stroke="none" font-weight="bold">PDF</text>
-<path d="M11 51H29M11 57H29"/>
-<path d="M41 44H54M49 39L54 44L49 49"/>
-<rect x="61" y="28" width="34" height="32" rx="2"/>
-<circle cx="70" cy="37" r="4"/>
-<path d="M63 55L74 44L81 50L88 42L94 50"/>
-</svg>
-</div>
-<div class="tool-body"><h2>PDF to Image</h2></div>
-</a>
+    <div class="no-results" id="noResults">
+        <h2>No tools found</h2>
+        <p>Try another search term.</p>
+    </div>
 
-<!-- 4 PHOTO TOOLS -->
-
-<a href="./photo-tools/" class="tool-card" data-search="photo tools image editor resize crop">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M17 20H29M17 20V32M83 20H71M83 20V32M17 80H29M17 80V68M83 80H71M83 80V68"/>
-<rect x="25" y="29" width="50" height="43" rx="2"/>
-<circle cx="63" cy="39" r="5"/>
-<path d="M28 65L43 49L54 59L62 51L72 64"/>
-</svg>
-</div>
-<div class="tool-body"><h2>Photo Tools</h2></div>
-</a>
-
-<!-- 5 INVOICE GENERATOR -->
-
-<a href="./invoice-generator/" class="tool-card" data-search="invoice generator bill business money">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M23 13H70L87 29V88H23Z"/>
-<path d="M70 13V29H87"/>
-<text x="43" y="49" font-size="27" text-anchor="middle" fill="#123b79" stroke="none">$</text>
-<path d="M34 59H76M34 69H76M34 79H61"/>
-</svg>
-</div>
-<div class="tool-body"><h2>Invoice Generator</h2></div>
-</a>
-
-<!-- 6 RESUME MAKER -->
-
-<a href="./resume-maker/" class="tool-card" data-search="resume maker cv builder professional profile">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M22 13H70L87 29V88H22Z"/>
-<path d="M70 13V29H87"/>
-<circle cx="44" cy="42" r="12"/>
-<circle cx="44" cy="39" r="4"/>
-<path d="M35 50C36 42 52 42 53 50"/>
-<path d="M31 60H76M31 69H76M31 78H62"/>
-</svg>
-</div>
-<div class="tool-body"><h2>Resume Maker</h2></div>
-</a>
-
-<!-- 7 QR CODE -->
-
-<a href="./qr-code/" class="tool-card" data-search="qr code generator link url wifi text">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.5" stroke-linejoin="round">
-<rect x="9" y="9" width="24" height="24"/>
-<rect x="15" y="15" width="12" height="12"/>
-<rect x="67" y="9" width="24" height="24"/>
-<rect x="73" y="15" width="12" height="12"/>
-<rect x="9" y="67" width="24" height="24"/>
-<rect x="15" y="73" width="12" height="12"/>
-<path d="M40 10H46V16H40ZM52 10H58V16H52ZM40 22H46V28H40ZM52 28H58V34H52ZM40 40H46V46H40ZM52 40H58V46H52ZM64 40H70V46H64ZM76 40H82V46H76ZM40 52H46V58H40ZM58 52H64V58H58ZM70 52H76V58H70ZM40 64H46V70H40ZM52 70H58V76H52ZM64 64H70V70H64ZM76 76H82V82H76ZM88 52H94V58H88ZM88 64H94V70H88ZM40 82H46V88H40ZM52 88H58V94H52ZM64 82H70V88H64ZM82 88H88V94H82Z"/>
-</svg>
-</div>
-<div class="tool-body"><h2>QR Code</h2></div>
-</a>
-
-<!-- 8 COMPRESS -->
-
-<a href="./photo-tools/" class="tool-card" data-search="compress image photo file size reduce">
-<div class="tool-visual">
-<svg viewBox="0 0 100 100" fill="none" stroke="#123b79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M50 10L78 23L50 36L22 23Z"/>
-<path d="M22 29L50 43L78 29"/>
-<path d="M22 39L50 53L78 39"/>
-<path d="M22 49L50 63L78 49"/>
-<path d="M22 59L50 73L78 59"/>
-<path d="M22 69L50 83L78 69"/>
-<path d="M5 38H19M11 33L19 38L11 43"/>
-<path d="M95 38H81M89 33L81 38L89 43"/>
-</svg>
-</div>
-<div class="tool-body"><h2>Compress</h2></div>
-</a>
-
-</div>
-
-<div class="no-results" id="noResults">
-    <h2>No tools found</h2>
-    <p>Try another search term.</p>
-</div>
+    <!-- PRIVACY SECTION -->
+    <section class="privacy">
+        <div class="privacy-inner">
+            <div class="privacy-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div>
+                <h2>Your data never leaves your computer.</h2>
+                <p>All tools run locally in your browser. Nothing is uploaded, stored, or shared.</p>
+            </div>
+        </div>
+    </section>
 
 </main>
 
-<!-- PRIVACY SECTION -->
-
-<section class="privacy">
-    <div class="privacy-inner">
-
-        <div class="privacy-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-                <path d="m9 12 2 2 4-4"/>
-            </svg>
-        </div>
-
-        <div>
-            <h2>Your data never leaves your computer.</h2>
-            <p>All tools run locally in your browser. Nothing is uploaded, stored, or shared.</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- FOOTER -->
-
 <footer>
-    © 2026 idoitforfree.com · Free online tools for everyone
+    <div class="footer-inner">
+        © 2026 idoitforfree.com · Free online tools for everyone
+    </div>
 </footer>
 
-<!-- SEARCH FUNCTIONALITY -->
-
 <script>
-
 const searchInput = document.getElementById('toolSearch');
 const cards = document.querySelectorAll('.tool-card');
 const noResults = document.getElementById('noResults');
 
 searchInput.addEventListener('input', function () {
-
     const query = this.value.toLowerCase().trim();
     let visible = 0;
 
     cards.forEach(card => {
-
         const text = (
             card.innerText + ' ' +
             (card.dataset.search || '')
         ).toLowerCase();
 
         const show = text.includes(query);
-
-        card.style.display = show ? 'block' : 'none';
-
+        card.style.display = show ? 'flex' : 'none';
         if (show) visible++;
-
     });
 
     noResults.style.display = visible === 0 ? 'block' : 'none';
-
 });
 
+document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.blur();
+    }
+});
 </script>
 
 </body>
 </html>
-```[cite: 4]
