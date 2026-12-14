@@ -4,31 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f5f7">
-<title>idoitforfree.com</title>
-<meta name="description" content="Free editing tools for images, PDFs, invoices, resumes and QR codes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Free Browser Tools for PDFs, Photos, Invoices, Resumes &amp; QR Codes | idoitforfree.com</title>
+<meta name="description" content="Use free browser-based PDF tools, photo tools, invoice generator, resume maker, and QR code generator. 100% local processing with no sign-up required.">
 <link rel="canonical" href="https://idoitforfree.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idoitforfree.com/">
+<meta property="og:site_name" content="idoitforfree.com">
+<meta property="og:title" content="Free Browser Tools for PDFs, Photos, Invoices, Resumes &amp; QR Codes">
+<meta property="og:description" content="Free local browser tools for PDFs, images, invoices, resumes, and QR codes. No sign-up and zero uploads.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Browser Tools | idoitforfree.com">
+<meta name="twitter:description" content="Free local browser tools for PDFs, images, invoices, resumes, and QR codes. No sign-up and zero uploads.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "idoitforfree.com",
+      "url": "https://idoitforfree.com/",
+      "description": "Free browser-based editing and generation tools for PDFs, photos, invoices, resumes, and QR codes with local processing.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://idoitforfree.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free Browser Tools",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "PDF Tools", "url": "https://idoitforfree.com/pdf-tools/" },
+        { "@type": "ListItem", "position": 2, "name": "Photo Tools", "url": "https://idoitforfree.com/photo-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "url": "https://idoitforfree.com/invoice-generator/" },
+        { "@type": "ListItem", "position": 4, "name": "Resume Maker", "url": "https://idoitforfree.com/resume-maker/" },
+        { "@type": "ListItem", "position": 5, "name": "QR Code Generator", "url": "https://idoitforfree.com/qr-code/" }
+      ]
+    }
+  ]
+}
+</script>
 
 <style>
 :root {
     --background: #f5f5f7;
     --white: #ffffff;
     --text: #1d1d1f;
-    --secondary: #86868b;
+    --secondary: #6e6e73;
     --blue: #0071e3;
-    --blue-soft: rgba(0, 113, 227, 0.08);
-    --border: rgba(0, 0, 0, 0.07);
-    --surface: rgba(255, 255, 255, 0.88);
-    --surface-solid: #ffffff;
+    --blue-soft: rgba(0, 113, 227, 0.1);
+    --border: rgba(0, 0, 0, 0.08);
+    --surface: rgba(255, 255, 255, 0.9);
     --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.03);
-    --shadow-md: 0 12px 26px rgba(0, 0, 0, 0.08);
-    --icon-shadow: 0 6px 14px rgba(0, 0, 0, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.84);
-    --icon-shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.94);
 }
 
 *, *::before, *::after {
@@ -43,140 +79,28 @@ html {
 
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% -20%, var(--white) 0%, transparent 65%),
-        var(--background);
+    background: radial-gradient(ellipse at 50% -20%, var(--white) 0%, transparent 65%), var(--background);
     color: var(--text);
     font-family: var(--font-body);
-    line-height: 1.5;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     display: flex;
     flex-direction: column;
-    position: relative;
-    overflow-x: hidden;
 }
 
-/* Snowflakes Overlay */
-.snow-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 90;
-    overflow: hidden;
-}
-
-.snowflake {
+.sr-only {
     position: absolute;
-    top: -16px;
-    color: #ffffff;
-    text-shadow: 0 1px 4px rgba(0, 113, 227, 0.16), 0 0 6px rgba(255, 255, 255, 0.95);
-    opacity: 0.85;
-    user-select: none;
-    will-change: transform;
-    animation: snowFall linear infinite;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
-@keyframes snowFall {
-    0% {
-        transform: translate3d(0, -16px, 0) rotate(0deg);
-    }
-    50% {
-        transform: translate3d(var(--drift, 14px), 50vh, 0) rotate(180deg);
-    }
-    100% {
-        transform: translate3d(calc(var(--drift, 14px) * -0.5), 105vh, 0) rotate(360deg);
-    }
-}
-
-/* Animated Christmas Light Strings */
-.light-line {
-    position: relative;
-    width: 100%;
-    height: 18px;
-    pointer-events: none;
-    overflow: visible;
-    z-index: 2;
-}
-
-.light-line--menu {
-    margin-top: -4px;
-    margin-bottom: -10px;
-}
-
-.light-line--footer {
-    margin-bottom: 4px;
-}
-
-.light-string {
-    width: 100%;
-    height: 18px;
-    display: block;
-    overflow: visible;
-}
-
-.light-wire {
-    fill: none;
-    stroke: rgba(29, 29, 31, 0.24);
-    stroke-width: 1.35;
-    stroke-linecap: round;
-}
-
-.light-cap {
-    fill: #3a3a3c;
-}
-
-.light-bulb {
-    transform-box: fill-box;
-    transform-origin: center top;
-    animation: bulbTwinkle 2.2s ease-in-out infinite;
-}
-
-.bulb--red {
-    fill: #ed443f;
-    filter: drop-shadow(0 0 4px rgba(237, 68, 63, 0.65));
-    animation-delay: 0s;
-}
-
-.bulb--mint {
-    fill: #25a77d;
-    filter: drop-shadow(0 0 4px rgba(37, 167, 125, 0.65));
-    animation-delay: 0.35s;
-}
-
-.bulb--gold {
-    fill: #efa62e;
-    filter: drop-shadow(0 0 4px rgba(239, 166, 46, 0.7));
-    animation-delay: 0.7s;
-}
-
-.bulb--blue {
-    fill: #0071e3;
-    filter: drop-shadow(0 0 4px rgba(0, 113, 227, 0.65));
-    animation-delay: 1.05s;
-}
-
-.bulb--violet {
-    fill: #8060d5;
-    filter: drop-shadow(0 0 4px rgba(128, 96, 213, 0.65));
-    animation-delay: 1.4s;
-}
-
-@keyframes bulbTwinkle {
-    0%, 100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-    }
-    50% {
-        opacity: 0.42;
-        transform: scale(0.92) rotate(3deg);
-    }
-}
-
-/* Top Navigation aligned with 1040px content column */
 .topbar {
-    background: rgba(245, 245, 247, 0.84);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(245, 245, 247, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -185,9 +109,8 @@ body {
 
 .topbar-inner {
     max-width: 1040px;
-    height: 76px;
+    height: 68px;
     margin: 0 auto;
-    padding: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -195,30 +118,19 @@ body {
 }
 
 .brand {
-    display: flex;
-    align-items: center;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
     color: var(--text);
-    flex-shrink: 0;
-}
-
-.brand h1 {
-    font-family: var(--font-display);
-    font-size: 1.08rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-}
-
-.nav-wrap {
-    display: flex;
-    align-items: center;
-    margin-left: auto;
+    white-space: nowrap;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.25rem;
     list-style: none;
 }
 
@@ -228,117 +140,104 @@ body {
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 500;
-    padding: 0.45rem 0.75rem;
+    padding: 0.42rem 0.72rem;
     border-radius: 999px;
-    transition: color 0.18s ease, background 0.18s ease;
+    transition: color 0.15s ease, background 0.15s ease;
     white-space: nowrap;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--text);
-    background: rgba(0, 0, 0, 0.045);
+    background: rgba(0, 0, 0, 0.05);
 }
 
 .menu-btn {
     display: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     border: 1px solid var(--border);
-    background: var(--surface-solid);
+    background: var(--white);
     color: var(--text);
     align-items: center;
     justify-content: center;
     cursor: pointer;
 }
 
-/* Main Content Wrapper */
 .main-wrap {
     max-width: 1040px;
     width: 100%;
     margin: 0 auto;
-    padding: 2.25rem 0 1.25rem;
+    padding: 1.75rem 0 0.75rem;
     flex: 1;
-    position: relative;
-    z-index: 1;
 }
 
-/* Left-Justified Search */
 .controls-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    width: 100%;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
 }
 
 .search {
     position: relative;
     width: 100%;
-    max-width: 440px;
+    max-width: 420px;
 }
 
 .search input {
     width: 100%;
-    height: 48px;
+    height: 44px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 0 3rem 0 2.8rem;
+    border-radius: 12px;
+    padding: 0 2.6rem 0 2.5rem;
     outline: none;
-    background: rgba(255, 255, 255, 0.88);
+    background: var(--surface);
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 0.86rem;
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    font-size: 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search input::placeholder {
-    color: #a1a1a6;
+    color: #8e8e93;
 }
 
 .search input:focus {
-    background: var(--surface-solid);
-    border-color: rgba(0, 113, 227, 0.45);
-    box-shadow: 0 0 0 4px var(--blue-soft);
+    background: var(--white);
+    border-color: rgba(0, 113, 227, 0.5);
+    box-shadow: 0 0 0 3px var(--blue-soft);
 }
 
 .search-icon {
     position: absolute;
-    left: 16px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    color: #929298;
+    width: 16px;
+    height: 16px;
+    color: var(--secondary);
     pointer-events: none;
 }
 
 .search-kbd {
     position: absolute;
-    right: 12px;
+    right: 11px;
     top: 50%;
     transform: translateY(-50%);
     font-family: var(--font-display);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--secondary);
     background: var(--background);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    padding: 0.1rem 0.4rem;
     pointer-events: none;
 }
 
-/* Tool Grid */
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: 2rem;
-    row-gap: 2.5rem;
-    width: 100%;
+    gap: 2rem 1.75rem;
 }
 
 .tool-card {
@@ -349,34 +248,28 @@ body {
     text-decoration: none;
     color: inherit;
     min-width: 0;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease;
 }
 
 .tool-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .tool-visual {
-    width: 120px;
-    height: 120px;
-    margin-bottom: 0.95rem;
+    width: 104px;
+    height: 104px;
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 30px;
+    border-radius: 26px;
     color: #ffffff;
-    box-shadow: var(--icon-shadow);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.tool-card:hover .tool-visual {
-    box-shadow: var(--icon-shadow-hover);
-    transform: scale(1.04);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
 }
 
 .tool-visual svg {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     stroke: currentColor;
     stroke-width: 1.75;
     fill: none;
@@ -384,107 +277,87 @@ body {
     stroke-linejoin: round;
 }
 
-.icon-pdf {
-    background: linear-gradient(145deg, #ff8178, #ed443f);
-}
-
-.icon-photo {
-    background: linear-gradient(145deg, #7dd8b5, #25a77d);
-}
-
-.icon-invoice {
-    background: linear-gradient(145deg, #ffd783, #efa62e);
-}
-
-.icon-resume {
-    background: linear-gradient(145deg, #b8a2f5, #8060d5);
-}
-
-.icon-qr {
-    background: linear-gradient(145deg, #777f91, #343c50);
-}
+.icon-pdf { background: linear-gradient(145deg, #ff8178, #ed443f); }
+.icon-photo { background: linear-gradient(145deg, #7dd8b5, #25a77d); }
+.icon-invoice { background: linear-gradient(145deg, #ffd783, #efa62e); }
+.icon-resume { background: linear-gradient(145deg, #b8a2f5, #8060d5); }
+.icon-qr { background: linear-gradient(145deg, #777f91, #343c50); }
 
 .tool-card h2 {
     font-family: var(--font-display);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
     color: var(--text);
-    line-height: 1.35;
+    line-height: 1.3;
 }
 
-.tool-card span.tool-sub {
+.tool-sub {
     font-size: 0.7rem;
     color: var(--secondary);
-    margin-top: 0.15rem;
+    margin-top: 0.1rem;
 }
 
 .no-results {
     display: none;
-    text-align: left;
-    padding: 2.25rem 1.5rem;
+    padding: 1.5rem;
     color: var(--secondary);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    width: 100%;
+    border-radius: 14px;
+    margin-top: 1rem;
 }
 
 .no-results h2 {
     font-family: var(--font-display);
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 0.92rem;
     color: var(--text);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
 }
 
 .no-results p {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
 }
 
-/* Trust & Privacy Section placed closer to footer */
-.privacy {
+/* Compact Privacy & Trust Block directly above footer */
+.above-footer {
+    max-width: 1040px;
     width: 100%;
-    margin-top: 2.25rem;
+    margin: 1.5rem auto 0;
 }
 
 .privacy-card {
-    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    text-align: left;
-    padding: 1.25rem 1.45rem;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
 }
 
 .privacy-top {
     display: flex;
-    gap: 0.95rem;
     align-items: center;
+    gap: 0.6rem;
 }
 
 .privacy-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: flex;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     color: #ffffff;
     background: linear-gradient(145deg, #ff8178, #ed443f);
-    box-shadow: var(--icon-shadow);
 }
 
 .privacy-icon svg {
-    width: 19px;
-    height: 19px;
+    width: 13px;
+    height: 13px;
     stroke: currentColor;
-    stroke-width: 1.9;
+    stroke-width: 2;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -492,139 +365,105 @@ body {
 
 .privacy-copy h2 {
     font-family: var(--font-display);
-    font-size: 0.92rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: -0.015em;
     color: var(--text);
-    margin-bottom: 0.12rem;
+    line-height: 1.25;
 }
 
 .privacy-copy p {
     color: var(--secondary);
-    font-size: 0.78rem;
-    line-height: 1.45;
+    font-size: 0.68rem;
+    line-height: 1.3;
+    margin-top: 0.06rem;
 }
 
 .trust-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 0.85rem;
-    padding-top: 0.95rem;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
     border-top: 1px solid var(--border);
 }
 
 .trust-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    height: 100%;
-    min-height: 62px;
-    padding: 0.75rem 0.9rem;
-    background: rgba(255, 255, 255, 0.92);
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.trust-item:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    border-radius: 10px;
 }
 
 .trust-check {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     color: #ffffff;
-    box-shadow: var(--icon-shadow);
 }
 
-.trust-check--mint {
-    background: linear-gradient(145deg, #7dd8b5, #25a77d);
-}
-
-.trust-check--blue {
-    background: linear-gradient(145deg, #56a9ff, #0071e3);
-}
-
-.trust-check--violet {
-    background: linear-gradient(145deg, #b8a2f5, #8060d5);
-}
+.trust-check--mint { background: #25a77d; }
+.trust-check--blue { background: #0071e3; }
+.trust-check--violet { background: #8060d5; }
 
 .trust-check svg {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     stroke: currentColor;
-    stroke-width: 2.3;
+    stroke-width: 2.5;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-.trust-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-}
-
 .trust-item strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text);
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 .trust-item span {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     color: var(--secondary);
-    line-height: 1.35;
-    margin-top: 0.1rem;
+    line-height: 1.25;
 }
 
-/* Compact Footer */
 footer {
     max-width: 1040px;
     width: 100%;
-    margin: 0.85rem auto 0;
-    padding: 0.55rem 0 1rem;
+    margin: 0.7rem auto 0;
+    padding: 0.65rem 0 0.9rem;
     border-top: 1px solid var(--border);
     text-align: center;
-    font-size: 0.62rem;
-    letter-spacing: 0.01em;
+    font-size: 0.65rem;
     color: var(--secondary);
-    position: relative;
-    z-index: 1;
 }
 
-/* Responsive */
 @media (max-width: 1080px) {
-    .topbar-inner {
-        padding: 0 1.5rem;
-    }
-
-    .main-wrap {
-        padding: 2rem 1.5rem 1.25rem;
+    .topbar-inner,
+    .main-wrap,
+    .above-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     footer {
-        width: calc(100% - 3rem);
+        width: calc(100% - 2.5rem);
     }
 }
 
 @media (max-width: 820px) {
     .topbar-inner {
-        padding: 0 1.25rem;
-        height: 68px;
+        height: 60px;
     }
 
     .menu-btn {
@@ -634,16 +473,14 @@ footer {
     .nav-links {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 60px;
         left: 0;
         right: 0;
         flex-direction: column;
         align-items: stretch;
-        gap: 0.25rem;
-        padding: 0.75rem 1.25rem 1rem;
-        background: rgba(245, 245, 247, 0.96);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        gap: 0.2rem;
+        padding: 0.6rem 1.25rem 0.85rem;
+        background: rgba(245, 245, 247, 0.97);
         border-bottom: 1px solid var(--border);
     }
 
@@ -652,14 +489,13 @@ footer {
     }
 
     .nav-links a {
-        border-radius: 10px;
-        padding: 0.65rem 0.85rem;
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
     }
 
     .tool-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: 1.25rem;
-        row-gap: 2rem;
+        gap: 1.5rem 1rem;
     }
 
     .trust-strip {
@@ -668,10 +504,6 @@ footer {
 }
 
 @media (max-width: 520px) {
-    .main-wrap {
-        padding: 1.5rem 1.25rem 1rem;
-    }
-
     .search {
         max-width: 100%;
     }
@@ -681,39 +513,14 @@ footer {
     }
 
     .tool-visual {
-        width: 96px;
-        height: 96px;
-        border-radius: 25px;
+        width: 86px;
+        height: 86px;
+        border-radius: 22px;
     }
 
     .tool-visual svg {
-        width: 46px;
-        height: 46px;
-    }
-
-    .privacy {
-        margin-top: 1.75rem;
-    }
-
-    .privacy-card {
-        padding: 1rem 1.1rem;
-    }
-
-    footer {
-        width: calc(100% - 2.5rem);
-        margin-top: 0.75rem;
-        padding: 0.55rem 0 0.85rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .snowflake,
-    .light-bulb {
-        animation: none !important;
-    }
-
-    .snow-layer {
-        display: none;
+        width: 40px;
+        height: 40px;
     }
 }
 </style>
@@ -721,13 +528,9 @@ footer {
 
 <body>
 
-<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="/" class="brand" aria-label="idoitforfree.com Home">
-            <h1>idoitforfree.com</h1>
-        </a>
+        <a href="/" class="brand">idoitforfree.com</a>
 
         <div class="nav-wrap">
             <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -750,89 +553,25 @@ footer {
             </nav>
         </div>
     </div>
-
-    <!-- Animated Christmas Light Menu Bottom Line -->
-    <div class="light-line light-line--menu" aria-hidden="true">
-        <svg class="light-string" viewBox="0 0 1040 18" preserveAspectRatio="none">
-            <path class="light-wire" d="M0,2 Q26,8 52,2 T104,2 T156,2 T208,2 T260,2 T312,2 T364,2 T416,2 T468,2 T520,2 T572,2 T624,2 T676,2 T728,2 T780,2 T832,2 T884,2 T936,2 T988,2 T1040,2"/>
-            <rect class="light-cap" x="49.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--red" cx="52" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="101.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--mint" cx="104" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="153.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--gold" cx="156" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="205.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--blue" cx="208" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="257.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--violet" cx="260" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="309.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--red" cx="312" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="361.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--mint" cx="364" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="413.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--gold" cx="416" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="465.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--blue" cx="468" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="517.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--violet" cx="520" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="569.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--red" cx="572" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="621.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--mint" cx="624" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="673.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--gold" cx="676" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="725.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--blue" cx="728" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="777.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--violet" cx="780" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="829.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--red" cx="832" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="881.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--mint" cx="884" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="933.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--gold" cx="936" cy="10.5" rx="3.4" ry="4.4"/>
-
-            <rect class="light-cap" x="985.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--blue" cx="988" cy="10.5" rx="3.4" ry="4.4"/>
-        </svg>
-    </div>
 </header>
 
 <main class="main-wrap">
+    <h1 class="sr-only">Free Local Browser Tools for PDFs, Photos, Invoices, Resumes, and QR Codes</h1>
 
     <div class="controls-header">
         <div class="search">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="m16 16 4 4"></path>
             </svg>
             <input type="search" id="toolSearch" placeholder="Search tools..." aria-label="Search tools">
-            <span class="search-kbd">/</span>
+            <span class="search-kbd" aria-hidden="true">/</span>
         </div>
     </div>
 
     <div class="tool-grid" id="toolGrid">
-
-        <!-- 1 PDF TOOLS -->
         <a href="./pdf-tools/" class="tool-card" data-search="pdf tools merge split rotate compress document edit">
-            <div class="tool-visual icon-pdf">
+            <div class="tool-visual icon-pdf" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                     <path d="M6 2h9l5 5v15H6z"/>
                     <path d="M14 2v6h6M9 13h8M9 17h6"/>
@@ -842,9 +581,8 @@ footer {
             <span class="tool-sub">Documents</span>
         </a>
 
-        <!-- 2 PHOTO TOOLS -->
         <a href="./photo-tools/" class="tool-card" data-search="photo tools image editor resize crop compress convert">
-            <div class="tool-visual icon-photo">
+            <div class="tool-visual icon-photo" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="3" width="18" height="18" rx="3"/>
                     <circle cx="9" cy="9" r="2"/>
@@ -855,9 +593,8 @@ footer {
             <span class="tool-sub">Images</span>
         </a>
 
-        <!-- 3 INVOICE GENERATOR -->
         <a href="./invoice-generator/" class="tool-card" data-search="invoice generator bill business payment">
-            <div class="tool-visual icon-invoice">
+            <div class="tool-visual icon-invoice" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                     <path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/>
                     <path d="M9 8h6M9 12h6M9 16h3"/>
@@ -867,9 +604,8 @@ footer {
             <span class="tool-sub">Business</span>
         </a>
 
-        <!-- 4 RESUME MAKER -->
         <a href="./resume-maker/" class="tool-card" data-search="resume maker cv builder career job application">
-            <div class="tool-visual icon-resume">
+            <div class="tool-visual icon-resume" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                     <rect x="4" y="2" width="16" height="20" rx="2"/>
                     <circle cx="12" cy="9" r="3"/>
@@ -880,9 +616,8 @@ footer {
             <span class="tool-sub">Career</span>
         </a>
 
-        <!-- 5 QR CODE -->
         <a href="./qr-code/" class="tool-card" data-search="qr code generator barcode link url wifi text">
-            <div class="tool-visual icon-qr">
+            <div class="tool-visual icon-qr" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
                     <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -893,78 +628,108 @@ footer {
             <h2>QR Code</h2>
             <span class="tool-sub">Generator</span>
         </a>
-
     </div>
 
     <div class="no-results" id="noResults">
         <h2>No tools found</h2>
         <p>Try another search term.</p>
     </div>
+</main>
 
-    <!-- TRUST & PRIVACY SECTION CLOSER TO FOOTER -->
-    <section class="privacy">
-        <div class="privacy-card">
-            <div class="privacy-top">
-                <span class="privacy-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-                        <path d="m9 12 2 2 4-4"/>
-                    </svg>
+<section class="above-footer" aria-label="Privacy and Local Processing">
+    <div class="privacy-card">
+        <div class="privacy-top">
+            <span class="privacy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+            <div class="privacy-copy">
+                <h2>Your data never leaves your computer.</h2>
+                <p>All tools run locally in your browser. Nothing is uploaded, stored, or shared.</p>
+            </div>
+        </div>
+
+        <div class="trust-strip">
+            <div class="trust-item">
+                <span class="trust-check trust-check--mint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
                 </span>
-                <div class="privacy-copy">
-                    <h2>Your data never leaves your computer.</h2>
-                    <p>All tools run locally in your browser. Nothing is uploaded, stored, or shared.</p>
+                <div>
+                    <strong>No Sign-Up or Login</strong>
+                    <span>Never asks to register</span>
                 </div>
             </div>
 
-            <div class="trust-strip" aria-label="Trust guarantees">
-                <div class="trust-item">
-                    <span class="trust-check trust-check--mint" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
-                    </span>
-                    <div class="trust-text">
-                        <strong>No Sign-Up or Login</strong>
-                        <span>Never asks to register</span>
-                    </div>
+            <div class="trust-item">
+                <span class="trust-check trust-check--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+                </span>
+                <div>
+                    <strong>100% Local Processing</strong>
+                    <span>Everything runs in your browser</span>
                 </div>
+            </div>
 
-                <div class="trust-item">
-                    <span class="trust-check trust-check--blue" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
-                    </span>
-                    <div class="trust-text">
-                        <strong>100% Local Processing</strong>
-                        <span>Everything runs in your browser</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-check trust-check--violet" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
-                    </span>
-                    <div class="trust-text">
-                        <strong>Direct Outputs</strong>
-                        <span>Instant results with zero uploads</span>
-                    </div>
+            <div class="trust-item">
+                <span class="trust-check trust-check--violet" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+                </span>
+                <div>
+                    <strong>Direct Outputs</strong>
+                    <span>Instant results with zero uploads</span>
                 </div>
             </div>
         </div>
-    </section>
-
-</main>
+    </div>
+</section>
 
 <footer>
-    <!-- Animated Christmas Light Footer Line -->
-    <div class="light-line light-line--footer" aria-hidden="true">
-        <svg class="light-string" viewBox="0 0 1040 18" preserveAspectRatio="none">
-            <path class="light-wire" d="M0,2 Q26,8 52,2 T104,2 T156,2 T208,2 T260,2 T312,2 T364,2 T416,2 T468,2 T520,2 T572,2 T624,2 T676,2 T728,2 T780,2 T832,2 T884,2 T936,2 T988,2 T1040,2"/>
-            <rect class="light-cap" x="49.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--mint" cx="52" cy="10.5" rx="3.4" ry="4.4"/>
+    &copy; 2026 idoitforfree.com. All rights reserved.
+</footer>
 
-            <rect class="light-cap" x="101.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--red" cx="104" cy="10.5" rx="3.4" ry="4.4"/>
+<script>
+const searchInput = document.getElementById('toolSearch');
+const cards = document.querySelectorAll('.tool-card');
+const noResults = document.getElementById('noResults');
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-            <rect class="light-cap" x="153.5" y="3.5" width="5" height="3" rx="1"/>
-            <ellipse class="light-bulb bulb--blue" cx="156" cy="10.5" rx="3.4" ry="4.4"/>
+searchInput.addEventListener('input', function () {
+    const query = this.value.toLowerCase().trim();
+    let visible = 0;
 
-            <rect class="light-cap" x="205
+    cards.forEach(card => {
+        const text = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
+        const show = text.includes(query);
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+    });
+
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+});
+
+menuBtn.addEventListener('click', function () {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+    } else if (e.key === 'Escape') {
+        if (document.activeElement === searchInput) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.blur();
+        }
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+});
+</script>
+
+</body>
+</html>
