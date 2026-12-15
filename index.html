@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#f5f5f7">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Free Browser Tools for PDFs, Photos, Invoices, Resumes &amp; QR Codes | idoitforfree.com</title>
-<meta name="description" content="Use free browser-based PDF tools, photo tools, invoice generator, resume maker, and QR code generator. 100% local processing with no sign-up required.">
+<meta name="description" content="Use free browser-based PDF tools, photo tools, invoice generator, resume maker, QR code generator, and free estimator. 100% local processing with no sign-up required.">
 <link rel="canonical" href="https://idoitforfree.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://idoitforfree.com/">
 <meta property="og:site_name" content="idoitforfree.com">
 <meta property="og:title" content="Free Browser Tools for PDFs, Photos, Invoices, Resumes &amp; QR Codes">
-<meta property="og:description" content="Free local browser tools for PDFs, images, invoices, resumes, and QR codes. No sign-up and zero uploads.">
+<meta property="og:description" content="Free local browser tools for PDFs, images, invoices, resumes, QR codes, and estimating. No sign-up and zero uploads.">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Free Browser Tools | idoitforfree.com">
-<meta name="twitter:description" content="Free local browser tools for PDFs, images, invoices, resumes, and QR codes. No sign-up and zero uploads.">
+<meta name="twitter:description" content="Free local browser tools for PDFs, images, invoices, resumes, QR codes, and estimating. No sign-up and zero uploads.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
       "@type": "WebSite",
       "name": "idoitforfree.com",
       "url": "https://idoitforfree.com/",
-      "description": "Free browser-based editing and generation tools for PDFs, photos, invoices, resumes, and QR codes with local processing.",
+      "description": "Free browser-based editing and generation tools for PDFs, photos, invoices, resumes, QR codes, and job estimating with local processing.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://idoitforfree.com/?q={search_term_string}",
@@ -46,7 +46,8 @@
         { "@type": "ListItem", "position": 2, "name": "Photo Tools", "url": "https://idoitforfree.com/photo-tools/" },
         { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "url": "https://idoitforfree.com/invoice-generator/" },
         { "@type": "ListItem", "position": 4, "name": "Resume Maker", "url": "https://idoitforfree.com/resume-maker/" },
-        { "@type": "ListItem", "position": 5, "name": "QR Code Generator", "url": "https://idoitforfree.com/qr-code/" }
+        { "@type": "ListItem", "position": 5, "name": "QR Code Generator", "url": "https://idoitforfree.com/qr-code/" },
+        { "@type": "ListItem", "position": 6, "name": "Free Estimator", "url": "https://idoitforfree.com/free-estimator/" }
       ]
     }
   ]
@@ -251,6 +252,10 @@ body {
     transition: transform 0.15s ease;
 }
 
+.tool-card--new-row {
+    grid-column: 1;
+}
+
 .tool-card:hover {
     transform: translateY(-3px);
 }
@@ -282,6 +287,7 @@ body {
 .icon-invoice { background: linear-gradient(145deg, #ffd783, #efa62e); }
 .icon-resume { background: linear-gradient(145deg, #b8a2f5, #8060d5); }
 .icon-qr { background: linear-gradient(145deg, #777f91, #343c50); }
+.icon-estimator { background: linear-gradient(145deg, #4da3ff, #0071e3); }
 
 .tool-card h2 {
     font-family: var(--font-display);
@@ -498,6 +504,10 @@ footer {
         gap: 1.5rem 1rem;
     }
 
+    .tool-card--new-row {
+        grid-column: auto;
+    }
+
     .trust-strip {
         grid-template-columns: 1fr;
     }
@@ -549,6 +559,7 @@ footer {
                     <li><a href="./invoice-generator/">Invoice Generator</a></li>
                     <li><a href="./resume-maker/">Resume Maker</a></li>
                     <li><a href="./qr-code/">QR Code</a></li>
+                    <li><a href="./free-estimator/">Free Estimator</a></li>
                 </ul>
             </nav>
         </div>
@@ -556,7 +567,7 @@ footer {
 </header>
 
 <main class="main-wrap">
-    <h1 class="sr-only">Free Local Browser Tools for PDFs, Photos, Invoices, Resumes, and QR Codes</h1>
+    <h1 class="sr-only">Free Local Browser Tools for PDFs, Photos, Invoices, Resumes, QR Codes, and Job Estimating</h1>
 
     <div class="controls-header">
         <div class="search">
@@ -627,6 +638,17 @@ footer {
             </div>
             <h2>QR Code</h2>
             <span class="tool-sub">Generator</span>
+        </a>
+
+        <a href="./free-estimator/" class="tool-card tool-card--new-row" data-search="free estimator estimate quote job costing contractor materials labor margin">
+            <div class="tool-visual icon-estimator" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="3" width="16" height="18" rx="2"/>
+                    <path d="M8 7h8M8 11h8M8 15h4M16 15v2M15 16h2"/>
+                </svg>
+            </div>
+            <h2>Free Estimator</h2>
+            <span class="tool-sub">Job Costing</span>
         </a>
     </div>
 
