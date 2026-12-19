@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>Studio Quote — Quote Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#0071e3;--accent-soft:#eef3fb;--ink:#1d1d1f;--muted:#86868b;--line:#e5eaf0;--surface:#fff;--canvas:#f5f5f7;--font:'DM Sans',sans-serif;--font-scale:1}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(16px * var(--font-scale))}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:1rem 1.625rem;display:flex;align-items:center;justify-content:space-between;gap:1.125rem}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-mark{width:2.375rem;height:2.375rem;border-radius:.75rem;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:1.125rem}
+.brand h1{font-size:1.0625rem;margin:0;letter-spacing:-.3px}
+.brand p{font-size:.75rem;color:var(--muted);margin:1px 0 0}
+.font-controls{display:flex;gap:6px;align-items:center;margin-right:8px}
+.font-label{font-size:.75rem;font-weight:700;color:var(--muted);margin-right:2px;white-space:nowrap}
+.font-btn{background:none;border:1px solid var(--line);border-radius:5px;padding:.2rem .45rem;font-weight:700;color:var(--ink);cursor:pointer;line-height:1;min-width:1.75rem}
+.font-btn:hover{background:var(--accent-soft)}
+.font-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.font-btn[data-size="1.15"]{font-size:1.15em}
+.font-btn[data-size="1.3"]{font-size:1.3em}
+.top-actions{display:flex;gap:9px;align-items:center}
+.container{max-width:1500px;margin:1.625rem auto;padding:0 1.375rem;display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 8px 28px rgba(24,44,68,.055)}
+.form-panel{padding:1.375rem}
+.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.panel-heading h2{font-size:1.0625rem;margin:0}
+.panel-heading p{font-size:.75rem;color:var(--muted);margin:4px 0 0}
+.section{border-top:1px solid var(--line);padding-top:1.0625rem;margin-top:1.125rem}
+.section h3{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);margin:0 0 .625rem;font-weight:800}
+label{display:block;font-size:.75rem;font-weight:700;color:#526174;margin:.625rem 0 .3rem}
+input,textarea,select{width:100%;border:1px solid #dce3eb;border-radius:9px;background:#fff;padding:.625rem .7rem;font:inherit;font-size:.8125rem;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+textarea{resize:vertical;min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:.625rem .875rem;font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;background:var(--accent);color:white;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(.94)}
+button:active{transform:translateY(1px)}
+button.secondary{background:#edf1f5;color:#26364a}
+button.ghost{background:transparent;color:var(--accent);border:1px solid #d8e2ed}
+button.danger{background:#fff0f0;color:#bd3434;padding:7px 10px}
+.small-btn{padding:.5rem .7rem;font-size:.75rem}
+.template-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--muted)}
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.style-grid .wide{grid-column:1/-1}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}
+.swatch{width:27px;height:27px;border-radius:50%;padding:0;border:3px solid white;outline:1px solid #d8dee7}
+.swatch.active{outline:2px solid var(--ink)}
+.fontpick{position:relative}
+.fontpick-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;background:#fff;color:var(--ink);border:1px solid #dce3eb;border-radius:9px;padding:10px 11px;font-size:13px;font-weight:500}
+.fontpick-btn:after{content:"▾";color:var(--muted);font-size:12px}
+.fontpick-btn:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.fontpick-list{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:100%;width:260px;max-width:calc(100vw - 40px);max-height:300px;overflow:auto;margin:0;padding:5px;list-style:none;background:#fff;border:1px solid #dce3eb;border-radius:12px;box-shadow:0 14px 34px rgba(24,44,68,.18)}
+.fontpick-list[hidden]{display:none}
+.fontpick-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--ink);outline:none}
+.fontpick-list li:hover,.fontpick-list li:focus{background:var(--accent-soft)}
+.fontpick-list li[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fontpick-list .fs{font-size:12px;color:var(--muted);font-weight:400}
+.logo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=range]{padding:0;border:0;box-shadow:none;accent-color:var(--accent);height:24px}
+input[type=range]:focus{box-shadow:none}
+.items-head{display:grid;grid-template-columns:minmax(0,1fr) 58px 82px 30px;gap:6px;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;margin:0 0 5px}
+.item-row{display:grid;grid-template-columns:minmax(0,1fr) 58px 82px 30px;gap:6px;margin:7px 0;align-items:center}
+.item-row input{padding:8px 7px;font-size:12px;min-width:0}
+.item-row .remove{width:30px;height:34px;padding:0;font-size:17px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.actions button{flex:1}
+.preview-panel{padding:22px;background:#e9eef4}
+.preview-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 auto 14px;max-width:850px;color:var(--muted);font-size:12px}
+.preview-toolbar strong{color:var(--ink)}
+
+/* BASE QUOTE (1: STUDIO CLASSIC) */
+.quote{--quote-accent:var(--accent);width:100%;max-width:850px;min-height:1100px;margin:0 auto;background:#fff;padding:58px 62px;box-shadow:0 12px 38px rgba(26,44,65,.12);font-family:var(--font);color:#253246;position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--quote-accent)}
+.q-top{display:flex;justify-content:space-between;gap:25px;padding-bottom:30px;border-bottom:1px solid #e8edf2}
+.q-company{max-width:58%}
+.q-company.has-logo{display:flex;align-items:flex-start;gap:18px}
+.q-logo{flex-shrink:0;object-fit:contain;display:block}
+.q-company-text{min-width:0;flex:1}
+.q-company h2{font-size:26px;line-height:1.2;letter-spacing:-.8px;color:var(--quote-accent);margin:0 0 10px}
+.q-company p,.q-meta p{margin:3px 0;font-size:12px;color:#68778a;white-space:pre-line}
+.q-title{text-align:right}
+.q-title h1{font-size:37px;letter-spacing:2px;line-height:1;margin:0;color:var(--quote-accent)}
+.q-meta{margin-top:13px}
+.q-meta p{font-size:11px}
+.q-meta b{color:#34465c}
+.q-parties{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:30px 0 34px}
+.party-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--quote-accent);font-weight:800;margin-bottom:8px}
+.party-name{font-size:14px;font-weight:800;margin:0 0 5px}
+.party p{font-size:12px;color:#68778a;margin:3px 0;white-space:pre-line}
+.party:last-child{text-align:right}
+.q-table{width:100%;border-collapse:collapse;margin:0 0 26px}
+.q-table th{background:var(--quote-accent);color:#fff;text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase;padding:12px 11px}
+.q-table td{font-size:12px;padding:13px 11px;border-bottom:1px solid #edf0f4}
+.q-table th:nth-child(2),.q-table td:nth-child(2){text-align:center}
+.q-table th:nth-child(3),.q-table td:nth-child(3),.q-table th:last-child,.q-table td:last-child{text-align:right}
+.q-bottom{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
+.q-notes{max-width:48%;font-size:11px;color:#718094;white-space:pre-line}
+.q-notes strong{display:block;color:var(--quote-accent);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.q-totals{width:255px;flex-shrink:0}
+.total-line{display:flex;justify-content:space-between;gap:15px;padding:6px 0;font-size:12px;color:#667487}
+.total-line.grand{border-top:2px solid var(--quote-accent);margin-top:8px;padding-top:13px;font-size:17px;font-weight:800;color:var(--quote-accent)}
+.q-approval{margin-top:34px;padding-top:18px;border-top:1px dashed #d8e1eb;display:grid;grid-template-columns:1fr 180px;gap:24px;font-size:11px;color:#68778a}
+.sig-line{border-bottom:1px solid #94a3b8;height:28px;margin-bottom:5px}
+.q-footer{position:absolute;bottom:28px;left:62px;right:62px;border-top:1px solid #edf0f4;padding-top:12px;text-align:center;font-size:10px;color:#9aa5b2}
+
+/* 2: HEALTHCARE */
+.quote.tpl-healthcare{--quote-accent:#0f766e}
+.quote.tpl-healthcare:before{height:7px}
+.quote.tpl-healthcare .q-top{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:12px;padding:24px 28px}
+.quote.tpl-healthcare .q-parties{gap:24px}
+.quote.tpl-healthcare .party{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px}
+.quote.tpl-healthcare .q-table th{border-radius:4px 4px 0 0}
+.quote.tpl-healthcare .q-totals{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:14px 18px}
+
+/* 3: PHOTOGRAPHY */
+.quote.tpl-photography{--quote-accent:#334155;padding:64px 68px}
+.quote.tpl-photography:before{display:none}
+.quote.tpl-photography .q-top{border-bottom:1px solid #cbd5e1;padding-bottom:26px}
+.quote.tpl-photography .q-company h2{font-weight:600;letter-spacing:.4px}
+.quote.tpl-photography .q-title h1{font-weight:400;letter-spacing:6px;font-size:32px}
+.quote.tpl-photography .q-table th{background:#f8fafc;color:#1e293b;border-top:1px solid #1e293b;border-bottom:1px solid #1e293b}
+.quote.tpl-photography .total-line.grand{border-top:1px solid #1e293b;color:#1e293b}
+
+/* 4: LEGAL & ADVISORY */
+.quote.tpl-legal{--quote-accent:#1e3a8a}
+.quote.tpl-legal:before{height:5px}
+.quote.tpl-legal .q-top{border-bottom:2px double #1e3a8a}
+.quote.tpl-legal .q-title h1{letter-spacing:3.5px;font-size:34px}
+.quote.tpl-legal .q-parties{border-bottom:1px solid #e2e8f0;padding:24px 0}
+.quote.tpl-legal .q-table th{background:#1e293b}
+.quote.tpl-legal .q-notes{border-left:3px solid var(--quote-accent);padding-left:14px}
+
+/* 5: CONSTRUCTION & TRADES */
+.quote.tpl-construction{--quote-accent:#c2410c}
+.quote.tpl-construction:before{height:14px}
+.quote.tpl-construction .q-top{padding-bottom:24px;border-bottom:3px solid #1e293b}
+.quote.tpl-construction .q-title h1{color:#1e293b;font-weight:800}
+.quote.tpl-construction .q-table th{background:#1e293b}
+.quote.tpl-construction .q-table tbody tr:nth-child(even){background:#fff7ed}
+.quote.tpl-construction .total-line.grand{background:#fff7ed;padding:12px 14px;border-radius:8px;border-top:2px solid var(--quote-accent)}
+
+/* 6: CREATIVE AGENCY */
+.quote.tpl-agency{--quote-accent:#6d28d9;padding:0 62px 90px}
+.quote.tpl-agency:before{display:none}
+.quote.tpl-agency .q-top{margin:0 -62px;padding:34px 62px;background:var(--quote-accent);border-bottom:0;color:#fff;align-items:center}
+.quote.tpl-agency .q-company h2,.quote.tpl-agency .q-title h1{color:#fff}
+.quote.tpl-agency .q-company p,.quote.tpl-agency .q-meta p,.quote.tpl-agency .q-meta b{color:rgba(255,255,255,.9)}
+.quote.tpl-agency .q-parties{margin-top:26px}
+.quote.tpl-agency .q-table th{background:#4c1d95}
+
+/* 7: RETAIL & BOUTIQUE */
+.quote.tpl-retail{--quote-accent:#be185d}
+.quote.tpl-retail:before{height:6px}
+.quote.tpl-retail .q-top{border-bottom:1px dashed #cbd5e1}
+.quote.tpl-retail .q-table th{background:#fdf2f8;color:#9d174d;border-top:1px solid #fbcfe8;border-bottom:1px solid #fbcfe8}
+.quote.tpl-retail .q-totals{border:1px solid #fbcfe8;background:#fdf2f8;border-radius:10px;padding:14px 16px}
+
+/* 8: TECH & SAAS */
+.quote.tpl-saas{--quote-accent:#2563eb}
+.quote.tpl-saas .q-meta{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:inline-block;text-align:left}
+.quote.tpl-saas .q-table th{background:#0f172a}
+.quote.tpl-saas .q-table td{border-bottom:1px solid #f1f5f9}
+
+/* 9: HOSPITALITY & EVENTS */
+.quote.tpl-hospitality{--quote-accent:#b45309}
+.quote.tpl-hospitality:before{height:8px}
+.quote.tpl-hospitality .q-top{border-bottom:1px solid #fde68a}
+.quote.tpl-hospitality .q-parties{background:#fffbeb;border-radius:12px;padding:22px 26px;margin-top:22px}
+.quote.tpl-hospitality .q-table th{background:#92400e}
+
+/* 10: MINIMALIST LEDGER */
+.quote.tpl-minimal{--quote-accent:#111827}
+.quote.tpl-minimal:before{height:3px}
+.quote.tpl-minimal .q-top{border-bottom:1px solid #111827;padding-bottom:22px}
+.quote.tpl-minimal .q-company h2,.quote.tpl-minimal .q-title h1{color:#111827}
+.quote.tpl-minimal .q-table th{background:transparent;color:#111827;border-top:1px solid #111827;border-bottom:1.5px solid #111827}
+.quote.tpl-minimal .total-line.grand{border-top:2px solid #111827;color:#111827}
+
+@media(max-width:1050px){
+  .container{grid-template-columns:1fr}
+  .preview-panel{padding:15px}
+  .quote{max-width:850px}
+}
+@media(max-width:600px){
+  .topbar{padding:13px 15px;flex-wrap:wrap}
+  .font-controls{display:none}
+  .container{padding:0 10px;margin:14px auto}
+  .form-panel{padding:16px}
+  .quote{padding:42px 24px;min-height:950px}
+  .quote.tpl-agency{padding:0 24px 80px}
+  .quote.tpl-agency .q-top{margin:0 -24px;padding:24px}
+  .q-top{gap:10px}
+  .q-company h2{font-size:20px}
+  .q-title h1{font-size:28px}
+  .q-parties{gap:18px;grid-template-columns:1fr}
+  .party:last-child{text-align:left}
+  .q-approval{grid-template-columns:1fr}
+  .q-footer{left:24px;right:24px}
+  .q-bottom{flex-direction:column}
+  .q-notes{max-width:100%}
+  .q-totals{width:100%}
+  .top-actions .secondary{display:none}
+  .q-logo{max-width:38%}
+  .q-company.has-logo{gap:12px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.form-panel,.preview-toolbar{display:none!important}
+  .container{display:block;margin:0;padding:0}
+  .preview-panel{padding:0;border:0;background:#fff}
+  .quote{max-width:none;width:100%;min-height:10.2in;margin:0;padding:.55in .6in;box-shadow:none;break-inside:avoid}
+  .quote.tpl-agency{padding:0 .6in .8in}
+  .quote.tpl-agency .q-top{margin:0 -.6in;padding:.45in .6in}
+  .q-footer{left:.6in;right:.6in;bottom:.25in}
+  @page{size:letter;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">Q</div>
+    <div>
+      <h1>Studio Quote</h1>
+      <p>Simple, polished estimates &amp; proposals for clients</p>
+    </div>
+  </div>
+  <div class="font-controls" title="Page text size">
+    <span class="font-label">Page text size</span>
+    <button type="button" class="font-btn active" data-size="1" aria-label="Normal text size">A</button>
+    <button type="button" class="font-btn" data-size="1.15" aria-label="Larger text size">A</button>
+    <button type="button" class="font-btn" data-size="1.3" aria-label="Largest text size">A</button>
+  </div>
+  <div class="top-actions">
+    <button class="secondary small-btn" type="button" onclick="window.print()" data-i18n="print">Print / Save PDF</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="panel form-panel">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="editorTitle">Quote editor</h2>
+        <p data-i18n="editorSub">Your changes appear in the live preview.</p>
+      </div>
+      <span style="font-size:11px;color:#8290a0">● <span data-i18n="live">Live</span></span>
+    </div>
+
+    <div class="section" style="border-top:0;padding-top:0;margin-top:0">
+      <h3 data-i18n="appearance">Appearance</h3>
+      <div class="style-grid">
+        <div class="wide">
+          <label for="layoutSelect">Quote template (10 styles)</label>
+          <select id="layoutSelect">
+            <option value="classic">1. Studio Classic — Clean top bar &amp; balanced layout</option>
+            <option value="healthcare">2. Healthcare — Calm clinical cards &amp; summary box</option>
+            <option value="photography">3. Photography — Gallery spacing &amp; refined typography</option>
+            <option value="legal">4. Legal &amp; Advisory — Double rule &amp; formal structure</option>
+            <option value="construction">5. Construction &amp; Trades — Bold bar &amp; shaded rows</option>
+            <option value="agency">6. Creative Agency — Full-width accent banner</option>
+            <option value="retail">7. Retail &amp; Boutique — Crisp receipt-style ledger</option>
+            <option value="saas">8. Tech &amp; SaaS — Structured metadata &amp; slate grid</option>
+            <option value="hospitality">9. Hospitality &amp; Events — Warm tinted party block</option>
+            <option value="minimal">10. Minimalist Ledger — High-contrast hairline rules</option>
+          </select>
+          <div class="template-note-row">
+            <span id="templateHint">Clean top bar with balanced typography.</span>
+            <button type="button" class="ghost small-btn" id="applySampleBtn" style="padding:3px 8px;font-size:11px">Load sample data</button>
+          </div>
+        </div>
+        <div>
+          <label id="fontLabel" data-i18n="font">Font family</label>
+          <div class="fontpick" id="fontPick">
+            <button type="button" class="fontpick-btn" id="fontBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fontLabel"></button>
+            <ul class="fontpick-list" id="fontList" role="listbox" hidden></ul>
+          </div>
+          <select id="fontSelect" hidden>
+            <option value="'DM Sans',sans-serif">DM Sans</option>
+            <option value="'Inter',sans-serif">Inter</option>
+            <option value="'Lato',sans-serif">Lato</option>
+            <option value="'Libre Baskerville',serif">Libre Baskerville</option>
+            <option value="'Manrope',sans-serif">Manrope</option>
+            <option value="'Merriweather',serif">Merriweather</option>
+            <option value="'Montserrat',sans-serif">Montserrat</option>
+            <option value="'Nunito Sans',sans-serif">Nunito Sans</option>
+            <option value="'Open Sans',sans-serif">Open Sans</option>
+            <option value="'Roboto',sans-serif">Roboto</option>
+          </select>
+        </div>
+        <div>
+          <label for="currency" data-i18n="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD — US Dollar</option>
+            <option value="CAD" selected>CAD — Canadian Dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="AUD">AUD — Australian Dollar</option>
+            <option value="INR">INR — Indian Rupee</option>
+            <option value="JPY">JPY — Japanese Yen</option>
+            <option value="CNY">CNY — Chinese Yuan</option>
+            <option value="CHF">CHF — Swiss Franc</option>
+            <option value="NZD">NZD — New Zealand Dollar</option>
+            <option value="SGD">SGD — Singapore Dollar</option>
+            <option value="AED">AED — UAE Dirham</option>
+            <option value="MXN">MXN — Mexican Peso</option>
+            <option value="BRL">BRL — Brazilian Real</option>
+            <option value="ZAR">ZAR — South African Rand</option>
+            <option value="SEK">SEK — Swedish Krona</option>
+            <option value="NOK">NOK — Norwegian Krone</option>
+            <option value="KRW">KRW — South Korean Won</option>
+            <option value="HKD">HKD — Hong Kong Dollar</option>
+            <option value="PLN">PLN — Polish Złoty</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label for="language" data-i18n="language">Quote language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+            <option value="hi">हिन्दी</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label data-i18n="theme">Colour theme</label>
+          <div class="swatches" id="swatches">
+            <button type="button" class="swatch active" style="background:#0071e3" data-color="#0071e3" aria-label="Apple blue"></button>
+            <button type="button" class="swatch" style="background:#0f766e" data-color="#0f766e" aria-label="Clinical teal"></button>
+            <button type="button" class="swatch" style="background:#6d28d9" data-color="#6d28d9" aria-label="Violet"></button>
+            <button type="button" class="swatch" style="background:#c2410c" data-color="#c2410c" aria-label="Terracotta"></button>
+            <button type="button" class="swatch" style="background:#1e293b" data-color="#1e293b" aria-label="Charcoal"></button>
+            <button type="button" class="swatch" style="background:#b45309" data-color="#b45309" aria-label="Gold"></button>
+            <button type="button" class="swatch" style="background:#be185d" data-color="#be185d" aria-label="Rose"></button>
+            <button type="button" class="swatch" style="background:#1e3a8a" data-color="#1e3a8a" aria-label="Navy"></button>
+            <button type="button" class="swatch" style="background:#0e7c86" data-color="#0e7c86" aria-label="Teal"></button>
+            <button type="button" class="swatch" style="background:#b3262f" data-color="#b3262f" aria-label="Crimson"></button>
+            <button type="button" class="swatch" style="background:#111827" data-color="#111827" aria-label="Ink black"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="yourBusiness">Your business</h3>
+      <label data-i18n="logo" style="margin-top:0">Company logo</label>
+      <div class="logo-row">
+        <input type="file" id="logoFile" accept="image/*" hidden>
+        <button type="button" class="ghost small-btn" id="logoBtn">Upload logo</button>
+        <button type="button" class="danger small-btn" id="logoRemove" hidden data-i18n="removeLogo">Remove</button>
+      </div>
+      <div id="logoSizeWrap" hidden>
+        <label for="logoSize"><span data-i18n="logoSize">Logo size</span>: <span id="logoSizeVal">80</span>px</label>
+        <input type="range" id="logoSize" min="30" max="200" step="1" value="80">
+      </div>
+      <label for="companyName" data-i18n="companyName">Company name</label>
+      <input id="companyName" value="Apex Solutions Inc.">
+      <label for="companyAddress" data-i18n="address">Address</label>
+      <textarea id="companyAddress">123 Business Ave, Suite 400
+Brampton, ON L6X 1A1</textarea>
+      <label for="companyContact" data-i18n="contact">Email / Phone</label>
+      <input id="companyContact" value="quotes@apexsolutions.com • (905) 555-0142">
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="quoteDetails">Quote details</h3>
+      <div class="grid2">
+        <div><label for="quoteNumber" data-i18n="quoteNumber">Quote number</label><input id="quoteNumber" value="QTE-2026-0847"></div>
+        <div><label for="quoteDate" data-i18n="date">Date</label><input type="date" id="quoteDate" value="2026-12-18"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="validUntil" data-i18n="validUntil">Valid until</label><input type="date" id="validUntil" value="2027-01-17"></div>
+        <div><label for="taxRate" data-i18n="taxRate">Tax / HST rate (%)</label><input type="number" id="taxRate" value="13" min="0" step="0.1"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="quoteFor">Prepared for</h3>
+      <label for="clientName" data-i18n="clientName">Client name</label>
+      <input id="clientName" value="Global Tech Partners">
+      <label for="clientAddress" data-i18n="clientAddress">Client address</label>
+      <textarea id="clientAddress">456 Innovation Drive, Floor 12
+Toronto, ON M5H 2N2</textarea>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="lineItems">Line items</h3>
+      <div class="items-head">
+        <span data-i18n="description">Description</span>
+        <span data-i18n="qty">Qty</span>
+        <span data-i18n="unitPrice">Unit price</span>
+        <span></span>
+      </div>
+      <div id="itemsContainer"></div>
+      <button type="button" class="ghost small-btn" onclick="addItem()" data-i18n="addItem">＋ Add item</button>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="notesTerms">Scope notes &amp; validity</h3>
+      <textarea id="notes">This quote is valid for 30 days from the issue date.
+50% deposit required upon approval; remaining balance due on completion.</textarea>
+    </div>
+
+    <div class="actions">
+      <button type="button" onclick="downloadPDF()" data-i18n="downloadPdf">Download PDF</button>
+      <button type="button" class="secondary" onclick="window.print()" data-i18n="print">Print / Save PDF</button>
+      <button type="button" class="secondary" onclick="resetForm()" data-i18n="reset">Reset</button>
+    </div>
+    <p style="font-size:10px;color:#8995a3;margin:12px 0 0" data-i18n="fontNote">Fonts are open-source; online font loading requires an internet connection.</p>
+  </section>
+
+  <section class="panel preview-panel">
+    <div class="preview-toolbar">
+      <strong data-i18n="preview">Live quote preview</strong>
+      <span id="activeTemplateBadge">Studio Classic · Letter size</span>
+    </div>
+    <article class="quote" id="quotePreview"></article>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+let itemCount = 0, accent = '#0071e3', layoutStyle = 'classic', logoData = '', logoRatio = 1;
+
+const templates = {
+  classic: {
+    name: 'Studio Classic',
+    color: '#0071e3',
+    hint: 'Clean top bar with balanced typography.',
+    sample: {
+      company: 'Apex Solutions Inc.',
+      addr: '123 Business Ave, Suite 400\nBrampton, ON L6X 1A1',
+      contact: 'quotes@apexsolutions.com • (905) 555-0142',
+      client: 'Global Tech Partners',
+      clientAddr: '456 Innovation Drive, Floor 12\nToronto, ON M5H 2N2',
+      notes: 'This quote is valid for 30 days from the issue date.\n50% deposit required upon approval; remaining balance due on completion.',
+      items: [['Website Design & UI System', 1, 2400], ['Front-end Implementation', 12, 125]]
+    }
+  },
+  healthcare: {
+    name: 'Healthcare',
+    color: '#0f766e',
+    hint: 'Soft clinical tint blocks & clear care-plan estimate.',
+    sample: {
+      company: 'Harborview Wellness & Clinic',
+      addr: '80 Medical Parkway, Suite 210\nBrampton, ON L6X 1A1',
+      contact: 'quotes@harborviewclinic.example • (905) 555-0148',
+      client: 'Jordan Patel',
+      clientAddr: '19 Cedar Ridge Crescent\nBrampton, ON L6Y 2K9',
+      notes: 'Estimated care plan for pre-authorization or insurer review.\nFinal fees may adjust based on clinical findings.',
+      items: [['Initial Clinical Assessment', 1, 160], ['Follow-up Therapy Sessions (45 min)', 2, 110]]
+    }
+  },
+  photography: {
+    name: 'Photography',
+    color: '#334155',
+    hint: 'Editorial gallery margins & light tracked headings.',
+    sample: {
+      company: 'Northlight Studio Photography',
+      addr: '54 Queen Street West, Studio 3B\nToronto, ON M5H 2M9',
+      contact: 'hello@northlightphoto.example • (416) 555-0192',
+      client: 'Atelier Lumen',
+      clientAddr: '210 King Street East\nToronto, ON M5A 1J7',
+      notes: 'Date hold confirmed upon 50% retainer.\nIncludes commercial web & print usage rights.',
+      items: [['Half-Day Studio Shoot (4 hrs)', 1, 950], ['Color Grading & Retouched Selects', 25, 18]]
+    }
+  },
+  legal: {
+    name: 'Legal & Advisory',
+    color: '#1e3a8a',
+    hint: 'Formal double rule & structured engagement scope.',
+    sample: {
+      company: 'Sterling & Vance Advisory LLP',
+      addr: '100 Bay Street, Suite 2900\nToronto, ON M5J 2S2',
+      contact: 'proposals@sterlingvance.example • (416) 555-0174',
+      client: 'Meridian Logistics Corp.',
+      clientAddr: '880 Airport Road\nMississauga, ON L4V 1V9',
+      notes: 'Good-faith fee estimate valid for 15 days.\nOut-of-pocket filings billed separately with approval.',
+      items: [['Commercial Contract Review & Drafting', 4.5, 320], ['Regulatory Compliance Consultation', 2, 350]]
+    }
+  },
+  construction: {
+    name: 'Construction & Trades',
+    color: '#c2410c',
+    hint: 'Bold structural header, alternating rows & highlighted total.',
+    sample: {
+      company: 'Ironwood Contracting & Build',
+      addr: '72 Industrial Way, Unit 5\nBrampton, ON L6T 4T6',
+      contact: 'estimates@ironwoodbuild.example • (905) 555-0163',
+      client: 'Maple Grove Properties',
+      clientAddr: '310 Main Street North\nBrampton, ON L6X 1N4',
+      notes: 'Estimate valid for 21 days subject to site inspection.\n12-month workmanship warranty included.',
+      items: [['Drywall, Framing & Subfloor Prep', 1, 1850], ['Fixture Installation & Finish Trim', 6, 95]]
+    }
+  },
+  agency: {
+    name: 'Creative Agency',
+    color: '#6d28d9',
+    hint: 'Full-width solid accent banner with vibrant contrast.',
+    sample: {
+      company: 'Kinetix Brand Lab',
+      addr: '401 Richmond Street West\nToronto, ON M5V 3A8',
+      contact: 'proposals@kinetixbrand.example • (416) 555-0139',
+      client: 'Solstice Roasters',
+      clientAddr: '14 Ossington Avenue\nToronto, ON M6J 2Y7',
+      notes: 'Includes 2 rounds of revisions per deliverable.\nQuote valid for 30 days.',
+      items: [['Brand Identity & Packaging System', 1, 3200], ['Launch Campaign Social Assets', 8, 150]]
+    }
+  },
+  retail: {
+    name: 'Retail & Boutique',
+    color: '#be185d',
+    hint: 'Crisp boutique ledger with tinted summary card.',
+    sample: {
+      company: 'Maison Verve Goods',
+      addr: '28 Yorkville Avenue\nToronto, ON M4W 1L1',
+      contact: 'orders@maisonverve.example • (416) 555-0155',
+      client: 'Claire Bennett',
+      clientAddr: '62 Rosedale Valley Road\nToronto, ON M4W 1P8',
+      notes: 'Gift-box quote valid for 14 days.\nStock reserved once order is approved.',
+      items: [['Hand-Poured Botanical Candle Set', 2, 48], ['Woven Linen Throw Blanket', 1, 135]]
+    }
+  },
+  saas: {
+    name: 'Tech & SaaS',
+    color: '#2563eb',
+    hint: 'Framed quote metadata block & clean dark table headers.',
+    sample: {
+      company: 'CloudPulse Systems',
+      addr: '215 Spadina Avenue, Suite 400\nToronto, ON M5T 2C7',
+      contact: 'sales@cloudpulse.example • (416) 555-0188',
+      client: 'Northstar Freight Inc.',
+      clientAddr: '900 Britannia Road West\nMississauga, ON L5V 2X8',
+      notes: 'Annual subscription estimate includes onboarding & SSO.\nValid for 30 days.',
+      items: [['Workspace Seats (Annual Plan)', 25, 19], ['API Integration & Setup', 1, 650]]
+    }
+  },
+  hospitality: {
+    name: 'Hospitality & Events',
+    color: '#b45309',
+    hint: 'Warm gold accent & tinted client block.',
+    sample: {
+      company: 'Amberwood Catering & Events',
+      addr: '15 Wellington Street East\nBrampton, ON L6W 1Y1',
+      contact: 'events@amberwood.example • (905) 555-0129',
+      client: 'Hannah & Devon Brooks',
+      clientAddr: '44 Heritage Road\nBrampton, ON L6Y 1B2',
+      notes: 'Final guest count due 10 days before event.\nQuote valid for 30 days.',
+      items: [['Seasonal Tasting Menu Package', 60, 78], ['Bar & Beverage Service', 1, 950]]
+    }
+  },
+  minimal: {
+    name: 'Minimalist Ledger',
+    color: '#111827',
+    hint: 'High-contrast hairline rules & monochrome polish.',
+    sample: {
+      company: 'Studio K Architecture',
+      addr: '188 Ossington Avenue\nToronto, ON M6J 2Z7',
+      contact: 'studio@studiok.example • (416) 555-0171',
+      client: 'Westend Lofts Ltd.',
+      clientAddr: '77 Peter Street\nToronto, ON M5V 2G4',
+      notes: 'Phase 1 concept quote valid for 30 days.\nHourly rates apply to out-of-scope changes.',
+      items: [['Measured Floor Plans & Massing', 1, 1400], ['Lighting & Material Schedule', 1, 800]]
+    }
+  }
+};
+
+const i18n = {
+  en: {
+    print:'Print / Save PDF', editorTitle:'Quote editor', editorSub:'Your changes appear in the live preview.', live:'Live',
+    appearance:'Appearance', font:'Font family', currency:'Currency', language:'Quote language', theme:'Colour theme',
+    yourBusiness:'Your business', logo:'Company logo', removeLogo:'Remove', logoSize:'Logo size',
+    companyName:'Company name', address:'Address', contact:'Email / Phone',
+    quoteDetails:'Quote details', quoteNumber:'Quote number', date:'Date', validUntil:'Valid until', taxRate:'Tax rate (%)',
+    quoteFor:'Prepared for', clientName:'Client name', clientAddress:'Client address',
+    lineItems:'Line items', description:'Description', qty:'Qty', unitPrice:'Unit price', addItem:'＋ Add item',
+    notesTerms:'Scope notes & validity', downloadPdf:'Download PDF', reset:'Reset',
+    fontNote:'Fonts are open-source; online font loading requires an internet connection.',
+    preview:'Live quote preview', quote:'QUOTE', quoteNo:'Quote #', validDate:'Valid until',
+    subtotal:'Subtotal', tax:'Tax', total:'Estimated Total',
+    clientApproval:'Client approval', signature:'Authorized signature & date',
+    footer:'Thank you for the opportunity to quote — ready to convert to an invoice upon approval.'
+  },
+  zh: {
+    print:'打印 / 保存 PDF', editorTitle:'报价单编辑器', editorSub:'更改会实时显示在预览中。', live:'实时',
+    appearance:'外观', font:'字体', currency:'币种', language:'报价单语言', theme:'主题色',
+    yourBusiness:'您的企业', logo:'公司标志', removeLogo:'移除', logoSize:'标志大小',
+    companyName:'公司名称', address:'地址', contact:'邮箱 / 电话',
+    quoteDetails:'报价详情', quoteNumber:'报价单号', date:'日期', validUntil:'有效期至', taxRate:'税率 (%)',
+    quoteFor:'客户信息', clientName:'客户名称', clientAddress:'客户地址',
+    lineItems:'报价明细', description:'项目说明', qty:'数量', unitPrice:'单价', addItem:'＋ 添加项目',
+    notesTerms:'范围说明与有效期', downloadPdf:'下载 PDF', reset:'重置',
+    fontNote:'字体为开源字体；在线加载需要网络连接。',
+    preview:'实时报价预览', quote:'报价单', quoteNo:'单号', validDate:'有效期至',
+    subtotal:'小计', tax:'税费', total:'预估总计',
+    clientApproval:'客户确认', signature:'签字与日期',
+    footer:'感谢您的垂询，确认后即可转为正式发票。'
+  },
+  es: {
+    print:'Imprimir / Guardar PDF', editorTitle:'Editor de cotización', editorSub:'Los cambios aparecen en la vista previa.', live:'En vivo',
+    appearance:'Apariencia', font:'Fuente', currency:'Moneda', language:'Idioma', theme:'Color del tema',
+    yourBusiness:'Tu empresa', logo:'Logo', removeLogo:'Quitar', logoSize:'Tamaño del logo',
+    companyName:'Empresa', address:'Dirección', contact:'Correo / Teléfono',
+    quoteDetails:'Detalles', quoteNumber:'N.º de cotización', date:'Fecha', validUntil:'Válida hasta', taxRate:'Impuesto (%)',
+    quoteFor:'Preparado para', clientName:'Cliente', clientAddress:'Dirección del cliente',
+    lineItems:'Conceptos', description:'Descripción', qty:'Cant.', unitPrice:'Precio unit.', addItem:'＋ Agregar ítem',
+    notesTerms:'Notas y validez', downloadPdf:'Descargar PDF', reset:'Restablecer',
+    fontNote:'Fuentes abiertas; cargarlas en línea requiere conexión.',
+    preview:'Vista previa', quote:'COTIZACIÓN', quoteNo:'Cotización #', validDate:'Válida hasta',
+    subtotal:'Subtotal', tax:'Impuesto', total:'Total estimado',
+    clientApproval:'Aprobación del cliente', signature:'Firma y fecha',
+    footer:'Gracias por su consulta — lista para convertirse en factura al aprobarse.'
+  },
+  hi: {
+    print:'प्रिंट / PDF सेव करें', editorTitle:'कोट एडिटर', editorSub:'बदलाव लाइव प्रीव्यू में दिखते हैं।', live:'लाइव',
+    appearance:'दिखावट', font:'फ़ॉन्ट', currency:'मुद्रा', language:'भाषा', theme:'रंग थीम',
+    yourBusiness:'आपका व्यवसाय', logo:'लोगो', removeLogo:'हटाएँ', logoSize:'लोगो आकार',
+    companyName:'कंपनी का नाम', address:'पता', contact:'ईमेल / फ़ोन',
+    quoteDetails:'कोट विवरण', quoteNumber:'कोट नंबर', date:'तारीख़', validUntil:'वैधता', taxRate:'कर दर (%)',
+    quoteFor:'ग्राहक', clientName:'ग्राहक का नाम', clientAddress:'ग्राहक का पता',
+    lineItems:'आइटम', description:'विवरण', qty:'मात्रा', unitPrice:'दर', addItem:'＋ आइटम जोड़ें',
+    notesTerms:'नोट्स और शर्तें', downloadPdf:'PDF डाउनलोड', reset:'रीसेट',
+    fontNote:'फ़ॉन्ट ओपन-सोर्स हैं; ऑनलाइन लोडिंग के लिए इंटरनेट चाहिए।',
+    preview:'लाइव प्रीव्यू', quote:'कोटेशन', quoteNo:'कोट #', validDate:'वैधता',
+    subtotal:'उप-योग', tax:'कर', total:'अनुमानित कुल',
+    clientApproval:'ग्राहक स्वीकृति', signature:'हस्ताक्षर व तारीख़',
+    footer:'अवसर के लिए धन्यवाद — स्वीकृति के बाद इसे इनवॉइस में बदला जा सकता है।'
+  },
+  fr: {
+    print:'Imprimer / PDF', editorTitle:'Éditeur de devis', editorSub:'Vos modifications s’affichent en direct.', live:'En direct',
+    appearance:'Apparence', font:'Police', currency:'Devise', language:'Langue', theme:'Couleur',
+    yourBusiness:'Votre entreprise', logo:'Logo', removeLogo:'Supprimer', logoSize:'Taille du logo',
+    companyName:'Entreprise', address:'Adresse', contact:'E-mail / Tél.',
+    quoteDetails:'Détails du devis', quoteNumber:'N° de devis', date:'Date', validUntil:'Valable jusqu’au', taxRate:'Taxe (%)',
+    quoteFor:'Préparé pour', clientName:'Client', clientAddress:'Adresse du client',
+    lineItems:'Postes', description:'Description', qty:'Qté', unitPrice:'Prix unit.', addItem:'＋ Ajouter',
+    notesTerms:'Notes & validité', downloadPdf:'Télécharger PDF', reset:'Réinitialiser',
+    fontNote:'Polices libres ; le chargement en ligne nécessite Internet.',
+    preview:'Aperçu en direct', quote:'DEVIS', quoteNo:'Devis #', validDate:'Valable jusqu’au',
+    subtotal:'Sous-total', tax:'Taxe', total:'Total estimé',
+    clientApproval:'Accord client', signature:'Signature et date',
+    footer:'Merci pour votre demande — convertible en facture dès validation.'
+  }
+};
+
+const symbols = {USD:'$',CAD:'CA$',EUR:'€',GBP:'£',AUD:'A$',INR:'₹',JPY:'¥',CNY:'CN¥',CHF:'CHF ',NZD:'NZ$',SGD:'S$',AED:'AED ',MXN:'MX$',BRL:'R$',ZAR:'R ',SEK:'kr ',NOK:'kr ',KRW:'₩',HKD:'HK$',PLN:'zł'};
+const zeroDec = new Set(['JPY','KRW']);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => {
+  const c = $('currency').value;
+  return (symbols[c] || c + ' ') + Number(n || 0).toLocaleString(undefined, {
+    minimumFractionDigits: zeroDec.has(c) ? 0 : 2,
+    maximumFractionDigits: zeroDec.has(c) ? 0 : 2
+  });
+};
+
+function addItem(desc='', qty=1, price=0){
+  const id = ++itemCount, row = document.createElement('div');
+  row.className = 'item-row'; row.dataset.id = id;
+  row.innerHTML = `<input class="d" placeholder="Item description" value="${esc(desc)}"><input class="q" type="number" min="0" step="any" value="${qty}"><input class="p" type="number" min="0" step="0.01" value="${price}"><button type="button" class="danger remove" onclick="removeItem(${id})" aria-label="Remove item">×</button>`;
+  row.querySelectorAll('input').forEach(i => i.addEventListener('input', render));
+  $('itemsContainer').appendChild(row); render();
+}
+function removeItem(id){
+  document.querySelector(`.item-row[data-id="${id}"]`)?.remove();
+  if(!$('itemsContainer').children.length) addItem(); else render();
+}
+
+function setAccent(color){
+  accent = color;
+  document.documentElement.style.setProperty('--accent', color);
+  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === color));
+  render();
+}
+
+function applyTemplate(key, loadSample){
+  const tpl = templates[key] || templates.classic;
+  layoutStyle = key in templates ? key : 'classic';
+  $('layoutSelect').value = layoutStyle;
+  $('templateHint').textContent = tpl.hint;
+  setAccent(tpl.color);
+  if(loadSample && tpl.sample){
+    const s = tpl.sample;
+    $('companyName').value = s.company;
+    $('companyAddress').value = s.addr;
+    $('companyContact').value = s.contact;
+    $('clientName').value = s.client;
+    $('clientAddress').value = s.clientAddr;
+    $('notes').value = s.notes;
+    $('itemsContainer').innerHTML = '';
+    s.items.forEach(([d,q,p]) => addItem(d,q,p));
+  }
+  render();
+}
+
+function applyLanguage(){
+  const t = i18n[$('language').value] || i18n.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(t[k]) el.textContent = t[k];
+  });
+}
+
+function render(){
+  const t = i18n[$('language').value] || i18n.en;
+  const tpl = templates[layoutStyle] || templates.classic;
+  let sub = 0, rows = '';
+  document.querySelectorAll('#itemsContainer .item-row').forEach(r => {
+    const d = r.querySelector('.d').value || 'Item', q = +r.querySelector('.q').value || 0, p = +r.querySelector('.p').value || 0, line = q * p;
+    sub += line;
+    rows += `<tr><td>${esc(d)}</td><td>${q}</td><td>${fmt(p)}</td><td>${fmt(line)}</td></tr>`;
+  });
+  const taxRate = +$('taxRate').value || 0, tax = sub * taxRate / 100, total = sub + tax;
+  const logoSize = +$('logoSize').value || 80;
+  const logoW = logoRatio >= 1 ? logoSize : Math.round(logoSize * logoRatio);
+  const logoH = logoRatio >= 1 ? Math.round(logoSize / logoRatio) : logoSize;
+  const logoHtml = logoData ? `<img class="q-logo" src="${logoData}" alt="Company logo" style="width:${logoW}px;height:${logoH}px">` : '';
+  const companyName = esc($('companyName').value || 'Your Company');
+  const companyBlock = logoData
+    ? `${logoHtml}<div class="q-company-text"><h2>${companyName}</h2><p>${esc($('companyAddress').value)}</p><p>${esc($('companyContact').value)}</p></div>`
+    : `<h2>${companyName}</h2><p>${esc($('companyAddress').value)}</p><p>${esc($('companyContact').value)}</p>`;
+
+  const el = $('quotePreview');
+  el.className = `quote tpl-${layoutStyle}`;
+  el.style.setProperty('--quote-accent', accent);
+  $('activeTemplateBadge').textContent = `${tpl.name} · Letter size`;
+
+  el.innerHTML = `
+    <div class="q-top">
+      <div class="q-company${logoData ? ' has-logo' : ''}">${companyBlock}</div>
+      <div class="q-title">
+        <h1>${t.quote}</h1>
+        <div class="q-meta">
+          <p><b>${t.quoteNo}:</b> ${esc($('quoteNumber').value)}</p>
+          <p><b>${t.date}:</b> ${esc($('quoteDate').value)}</p>
+          <p><b>${t.validDate}:</b> ${esc($('validUntil').value)}</p>
+        </div>
+      </div>
+    </div>
+    <div class="q-parties">
+      <div class="party"><div class="party-label">${t.quoteFor}</div><div class="party-name">${esc($('clientName').value || 'Client')}</div><p>${esc($('clientAddress').value)}</p></div>
+      <div class="party"><div class="party-label">${t.yourBusiness}</div><div class="party-name">${companyName}</div><p>${esc($('companyContact').value)}</p></div>
+    </div>
+    <table class="q-table">
+      <thead><tr><th>${t.description}</th><th>${t.qty}</th><th>${t.unitPrice}</th><th>${t.subtotal}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="q-bottom">
+      <div class="q-notes"><strong>${t.notesTerms}</strong>${esc($('notes').value)}</div>
+      <div class="q-totals">
+        <div class="total-line"><span>${t.subtotal}</span><span>${fmt(sub)}</span></div>
+        <div class="total-line"><span>${t.tax} (${taxRate}%)</span><span>${fmt(tax)}</span></div>
+        <div class="total-line grand"><span>${t.total}</span><span>${fmt(total)}</span></div>
+      </div>
+    </div>
+    <div class="q-approval">
+      <div><div class="sig-line"></div><span>${t.clientApproval}</span></div>
+      <div><div class="sig-line"></div><span>${t.signature}</span></div>
+    </div>
+    <div class="q-footer">${t.footer}</div>`;
+}
+
+function resetForm(){
+  $('currency').value = 'CAD';
+  $('language').value = 'en';
+  $('quoteNumber').value = 'QTE-2026-0847';
+  $('quoteDate').value = '2026-12-18';
+  $('validUntil').value = '2027-01-17';
+  $('taxRate').value = 13;
+  setFont("'DM Sans',sans-serif");
+  logoData = ''; logoRatio = 1;
+  $('logoFile').value = '';
+  $('logoRemove').hidden = true;
+  $('logoSizeWrap').hidden = true;
+  $('logoSize').value = 80;
+  $('logoSizeVal').textContent = '80';
+  applyLanguage();
+  applyTemplate('classic', true);
+}
+
+async function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const el = $('quotePreview');
+  const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'in', format: 'letter' });
+  const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
+  const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+  const w = canvas.width * ratio, h = canvas.height * ratio;
+  pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (pageW - w) / 2, 0, w, h);
+  pdf.save(`${$('quoteNumber').value || 'quote'}.pdf`);
+}
+
+function setFont(val){
+  const sel = $('fontSelect');
+  sel.value = val;
+  if(!sel.value) sel.selectedIndex = 0;
+  const opt = sel.options[sel.selectedIndex];
+  document.documentElement.style.setProperty('--font', sel.value);
+  const btn = $('fontBtn');
+  btn.textContent = opt.textContent;
+  btn.style.fontFamily = sel.value;
+  $('fontList').querySelectorAll('li').forEach(li => li.setAttribute('aria-selected', li.dataset.value === sel.value));
+  render();
+}
+
+function buildFontPicker(){
+  const list = $('fontList'), btn = $('fontBtn'), wrap = $('fontPick');
+  const opts = [...$('fontSelect').options];
+  list.innerHTML = opts.map(o => {
+    const style = o.value.includes('serif') && !o.value.includes('sans') ? 'Serif' : 'Sans';
+    return `<li role="option" tabindex="-1" data-value="${esc(o.value)}" style="font-family:${esc(o.value)}"><span>${esc(o.textContent)}</span><span class="fs">${style}</span></li>`;
+  }).join('');
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    list.hidden = !open;
+    if(open) (list.querySelector('[aria-selected="true"]') || list.firstElementChild)?.focus();
+  };
+  btn.addEventListener('click', () => setOpen(list.hidden));
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if(li){ setFont(li.dataset.value); setOpen(false); btn.focus(); } });
+  list.addEventListener('keydown', e => {
+    const items = [...list.querySelectorAll('li')], i = items.indexOf(document.activeElement);
+    if(e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); items[i]?.click(); }
+    else if(e.key === 'Escape'){ setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('click', e => { if(!wrap.contains(e.target) && !list.hidden) setOpen(false); });
+  setFont(opts[0].value);
+}
+
+document.querySelectorAll('.font-btn').forEach(btn => btn.addEventListener('click', () => {
+  const size = btn.dataset.size;
+  document.documentElement.style.setProperty('--font-scale', size);
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('active', b === btn));
+}));
+
+$('logoBtn').addEventListener('click', () => $('logoFile').click());
+$('logoFile').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      logoRatio = (img.naturalWidth || 1) / (img.naturalHeight || 1);
+      logoData = reader.result;
+      $('logoRemove').hidden = false;
+      $('logoSizeWrap').hidden = false;
+      render();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+$('logoRemove').addEventListener('click', () => {
+  logoData = ''; logoRatio = 1;
+  $('logoFile').value = '';
+  $('logoRemove').hidden = true;
+  $('logoSizeWrap').hidden = true;
+  render();
+});
+$('logoSize').addEventListener('input', () => { $('logoSizeVal').textContent = $('logoSize').value; render(); });
+$('layoutSelect').addEventListener('change', () => applyTemplate($('layoutSelect').value, false));
+$('applySampleBtn').addEventListener('click', () => applyTemplate(layoutStyle, true));
+document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => setAccent(s.dataset.color)));
+['companyName','companyAddress','companyContact','quoteNumber','quoteDate','validUntil','taxRate','clientName','clientAddress','notes','currency'].forEach(id => $(id).addEventListener('input', render));
+$('language').addEventListener('change', () => { applyLanguage(); render(); });
+
+buildFontPicker();
+applyLanguage();
+applyTemplate('classic', true);
+</script>
+</body>
+</html>
