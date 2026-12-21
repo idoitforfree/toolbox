@@ -41,6 +41,9 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 #cats button{background:#fff;color:#1d1d1f;border:1px solid #c7c7cc;border-radius:99px}
 #cats button[aria-pressed="true"]{background:#0066cc;color:#fff}
 dialog button{margin:10px 8px 0 0}
+.tile i{font-style:normal}
+.tile i.pair{font-size:19px;line-height:1.35;white-space:pre;text-align:center}
+@media(max-width:520px){.tile i.pair{font-size:15px}}
 </style>
 </head>
 <body class="tool-page">
@@ -194,8 +197,13 @@ add('Random colour','',()=>'#'+gen('0123456789ABCDEF',6));
 add('UUID generator','',()=>crypto.randomUUID());
 for(const t of T.filter(t=>t.units))for(const a of t.units)for(const b of t.units)if(a!=b)T.push({n:a+' to '+b,cat:'Quick conversions',f:['#Value in '+a],run:v=>f(t.run(v,a,b))+' '+b});
 const $=id=>document.getElementById(id),g=$('g'),q=$('q');let now_='All';
-const C=[['#ff8178','#ed443f'],['#7dd8b5','#25a77d'],['#ffd783','#efa62e'],['#5cc6d0','#0e7c86'],['#b8a2f5','#8060d5'],['#777f91','#343c50'],['#4da3ff','#0071e3'],['#f59ac0','#d6457f']];
+const C=[['#ff8178','#ed443f'],['#7dd8b5','#25a77d'],['#ffd783','#efa62e'],['#5cc6d0','#0e7c86'],['#b8a2f5','#8060d5'],['#777f91','#343c50'],['#4da3ff','#0071e3']];
 const cats=[...new Set(T.map(t=>t.cat))],icons=['⇄','∑','△','$','📅','Aa','🏠','🎲','→'];
+const I='⚖ 📏 🥣 ⬛ 🚀 ⏱ 💾 📶 🎈 ⚡ 🔌 💪 🔧 📐 📻 °C ⛽ 0x 01 XIV % %? Δ% +% x̄ Md Σ a:b GCD P? × n! xʸ √ 3× ○ ▭ △ ⊿ 📦 🛢 ● 🍦 %$ 🧾 🏷 −% 💁 ÷ 🏦 $ 📈 🎯 💹 BE 🛒 ⏰ 💼 🤝 🚙 💡 🎂 📅 ➕ ⏳ 🗓 👔 🐸 ⌚ 123 abc ≡ ¶ 📖 AA aa Tt Ss ⇄ ⇅ A–Z 🔀 ⧉ ⌫ ␣ 1. /- A+ %20 🔓 64 64↩ R13 🔍 BMI 🎨 🧱 🏗 🍲 🚗 🏃 🖥 🔑 PIN # 🪙 🎲 ☝ Y/N 🌈 ID'.split(' ');
+// short unit names so each conversion tile has its own label
+const S={tonne:'t',micrometre:'µm',nanometre:'nm',inch:'in',foot:'ft',yard:'yd',mile:'mi','nautical mile':'nmi','US ton':'US tn','UK ton':'UK tn',carat:'ct',stone:'st',quintal:'q',grain:'gr','troy oz':'oz t',furlong:'fur',fathom:'ftm','light year':'ly',litre:'L','cubic m':'m³','cubic foot':'ft³','US gallon':'US gal','UK gallon':'UK gal','US quart':'US qt','US pint':'US pt','UK pint':'UK pt','US cup':'cup','US fl oz':'US oz','UK fl oz':'UK oz','tbsp (15 ml)':'tbsp','tsp (5 ml)':'tsp','sq m':'m²','sq km':'km²','sq cm':'cm²','sq foot':'ft²','sq inch':'in²','sq yard':'yd²','sq mile':'mi²',hectare:'ha',acre:'ac',knot:'kn','Mach (sea level)':'Mach',second:'s',millisecond:'ms',minute:'min',hour:'h',week:'wk','year (365 days)':'yr',byte:'B',horsepower:'hp',joule:'J',calorie:'cal',newton:'N',watt:'W','pound-force':'lbf','kg-force':'kgf',degree:'deg',radian:'rad',gradian:'grad'};
+const short=u=>S[u]||u;
+let k=0;for(const t of T)if(t.cat!='Quick conversions')t.icon=I[k++];else{const[a,b]=t.n.split(' to ');t.icon=short(a)+'\n→'+short(b)}
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
 const d=el('dialog','',document.body);
 function open(t){d.textContent='';d.setAttribute('aria-label',t.n);const s=el('section','',d),x=el('button','Close',s);x.className='close';x.onclick=()=>d.close();el('h2',t.n,s);
@@ -208,7 +216,7 @@ if(t.units){const b=el('button','Swap units',s);b.onclick=()=>{[inputs[1].value,
 if(!t.f.length){el('button','Try again',s).onclick=run}
 const copy=el('button','Copy result',s);copy.onclick=()=>navigator.clipboard.writeText(out.textContent).then(()=>copy.textContent='Copied');
 run();d.showModal()}
-T.forEach(t=>{const i=cats.indexOf(t.cat),b=el('button','',g);b.type='button';b.className='tile';const ic=el('i',icons[i],b);ic.setAttribute('aria-hidden','true');ic.style.background=`linear-gradient(145deg,${C[i%C.length]})`;el('span',t.n,b);b.onclick=()=>open(t);t.el=b});
+T.forEach(t=>{const i=cats.indexOf(t.cat),b=el('button','',g);b.type='button';b.className='tile';const ic=el('i',t.icon,b);if(t.cat=='Quick conversions')ic.className='pair';ic.setAttribute('aria-hidden','true');ic.style.background=`linear-gradient(145deg,${C[T.indexOf(t)%7]})`;el('span',t.n,b);b.onclick=()=>open(t);t.el=b});
 function find(){const s=q.value.toLowerCase().trim();let v=0;for(const t of T){const ok=(now_=='All'&&(s||t.cat!='Quick conversions')||t.cat==now_)&&(t.n+' '+t.cat+' '+(t.units||'')).toLowerCase().includes(s);t.el.hidden=!ok;v+=ok}$('c').textContent=v?v+' tools shown. '+T.length+' available: search, for example kg to lb.':'No tools found. Try another word or choose All.'}
 ['All',...cats].forEach(n=>{const b=el('button',n,$('cats'));b.type='button';b.setAttribute('aria-pressed',n=='All');b.onclick=()=>{now_=n;for(const x of $('cats').children)x.setAttribute('aria-pressed',x==b);find()}});
 q.oninput=find;find();
