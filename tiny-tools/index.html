@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyTools: Free Calculators, Converters &amp; Text Tools</title>
+<meta name="description" content="Free calculators, unit converters, text tools and a password generator on one page. No sign-up.">
+<link rel="canonical" href="https://idoitforfree.com/tiny-tools/">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<style>
+body{margin:0;background:#f5f5f7;color:#1d1d1f;font:17px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+section{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:18px}
+section[hidden]{display:none}
+h2{font-size:19px;margin:0 0 10px}
+label{display:block;font-weight:600;margin-bottom:10px}
+input,select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #86868b;border-radius:10px;background:#fff;color:inherit}
+button{font:600 17px Inter,system-ui,sans-serif;padding:11px 18px;border:0;border-radius:10px;background:#0066cc;color:#fff;cursor:pointer}
+output{display:block;margin-top:10px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+output.big{font-size:40px;line-height:1.3}
+body.tool-page{background:radial-gradient(ellipse at 50% -20%,#fff 0,transparent 65%),#f5f5f7}
+body .sm{background:rgba(245,245,247,.9);border-color:rgba(0,0,0,.08)}
+main{max-width:1040px}
+h1{font:700 34px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.03em;margin:8px 0}
+main>label{max-width:420px}
+#g{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;background:none;color:#1d1d1f;font:600 16px 'Plus Jakarta Sans',Inter,sans-serif;text-align:center;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile[hidden]{display:none}
+.tile i{width:104px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center;font:700 34px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);box-shadow:0 6px 14px rgba(0,0,0,.1)}
+dialog{width:min(440px,92vw);border:0;border-radius:22px;padding:0;color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog section{border:0}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.close{background:#e8e8ed;color:#1d1d1f;float:right}
+.privacy{margin-top:40px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:14px 18px;font-size:15px}
+@media(max-width:820px){#g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.tile i{width:80px;height:80px;border-radius:22px;font-size:27px}.tile{font-size:14px}}
+</style>
+</head>
+<body class="tool-page">
+<main>
+<h1>TinyTools</h1>
+<p>Free calculators, converters and text tools for everyone.</p>
+<label>Find a tool<input type="search" id="q"></label>
+<p id="c" aria-live="polite"></p>
+<div id="g"></div>
+<p class="privacy">These tools work in your browser. What you type is not uploaded or saved by them.</p>
+</main>
+<script>
+const n=v=>v.trim()===''?NaN:Number(v), f=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-CA',{maximumFractionDigits:d}):'Enter valid numbers';
+const day=s=>Date.parse(s+'T00:00:00Z'), today=()=>new Date().toLocaleDateString('en-CA');
+const rnd=m=>{const a=new Uint32Array(1),top=4294967296-4294967296%m;do crypto.getRandomValues(a);while(a[0]>=top);return a[0]%m};
+const conv=(a,b,k,o=0)=>[[a,'number'],['Direction','select',[a+' to '+b,b+' to '+a]]].concat([x=>f(x[1].startsWith(a)?n(x[0])*k+o:(n(x[0])-o)/k)+' '+(x[1].startsWith(a)?b:a)]);
+const T=[
+['Age calculator',['Date of birth','date'],x=>{if(!x[0])return'Pick a date';const b=new Date(x[0]+'T00:00'),t=new Date();let y=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))y--;return y<0?'Date is in the future':y+' years old'}],
+['Days between dates',['From','date'],['To','date'],x=>x[0]&&x[1]?f(Math.abs(day(x[1])-day(x[0]))/864e5)+' days':'Pick both dates'],
+['GST / HST calculator',['Price before tax','number'],['Tax rate %','number',13],x=>'Tax '+f(n(x[0])*n(x[1])/100)+', total '+f(n(x[0])*(1+n(x[1])/100))],
+['Discount',['Price','number'],['Percent off','number'],x=>'You pay '+f(n(x[0])*(1-n(x[1])/100))],
+['Percentage',['Part','number'],['Whole','number'],x=>n(x[1])?f(n(x[0])/n(x[1])*100)+'%':'Enter valid numbers'],
+['Tip and bill split',['Bill','number'],['Tip %','number',15],['People','number',2],x=>n(x[2])>=1?f(n(x[0])*(1+n(x[1])/100)/n(x[2]))+' each':'Enter at least 1 person'],
+['Loan payment (monthly compounding)',['Amount','number'],['Yearly interest %','number'],['Years','number'],x=>{const p=n(x[0]),r=n(x[1])/1200,m=n(x[2])*12;return m>0?f(r?p*r/(1-(1+r)**-m):p/m)+' per month (estimate)':'Enter valid numbers'}],
+['Savings growth',['Monthly deposit','number'],['Yearly interest %','number'],['Years','number'],x=>{const p=n(x[0]),r=n(x[1])/1200,m=n(x[2])*12;return f(r?p*((1+r)**m-1)/r:p*m)+' (estimate)'}],
+['Fuel cost',['Distance (km)','number'],['Litres per 100 km','number'],['Price per litre','number'],x=>'Trip fuel: '+f(n(x[0])*n(x[1])/100*n(x[2]))],
+['Length',...conv('cm','inches',1/2.54)],
+['Weight',...conv('kg','lb',2.2046226)],
+['Temperature',...conv('°C','°F',1.8,32)],
+['Distance',...conv('km','miles',0.62137119)],
+['Cooking volume',...conv('US cups','ml',236.588)],
+['Word counter',['Your text','textarea'],x=>(x[0].trim()?x[0].trim().split(/\s+/).length:0)+' words, '+x[0].length+' characters'],
+['Change letter case',['Your text','textarea'],['Style','select',['UPPERCASE','lowercase','Title Case']],x=>x[1]=='UPPERCASE'?x[0].toUpperCase():x[1]=='lowercase'?x[0].toLowerCase():x[0].toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())],
+['Remove duplicate lines',['Your list','textarea'],x=>[...new Set(x[0].split('\n'))].join('\n')],
+['Sort a list',['Your list','textarea'],x=>x[0].split('\n').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join('\n')],
+['Large text viewer',['Type or paste text','textarea'],x=>x[0],'big'],
+['Password generator',['Length (8 to 64)','number',16],x=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*?',l=Math.min(64,Math.max(8,Math.floor(n(x[0]))||16));return Array.from({length:l},()=>c[rnd(c.length)]).join('')}],
+['Random number',['Lowest','number',1],['Highest','number',100],x=>{const a=Math.ceil(n(x[0])),m=Math.floor(n(x[1]))-a+1;return m>0&&m<=4294967296?String(a+rnd(m)):'Check the range'}],
+['Coin flip and dice',['Choose','select',['Coin','Die']],x=>x[0]=='Coin'?['Heads','Tails'][rnd(2)]:String(rnd(6)+1)]
+];
+
+const g=document.getElementById('g');
+const I=['🎂','📅','%$','−%','%','÷','$','📈','⛽','📏','⚖','°C','km','🥣','123','Aa','≡','A–Z','A+','🔑','#','🎲'];
+const C=[['#ff8178','#ed443f'],['#7dd8b5','#25a77d'],['#ffd783','#efa62e'],['#5cc6d0','#0e7c86'],['#b8a2f5','#8060d5'],['#777f91','#343c50'],['#4da3ff','#0071e3']];
+T.forEach(([name,...r],i)=>{const big=r.at(-1)==='big';if(big)r.pop();const run=r.pop();const c=document.createElement('section');c.innerHTML='<h2>'+name+'</h2>';
+const els=r.map(([l,t,v])=>{const w=document.createElement('label');w.textContent=l;const e=document.createElement(t=='select'||t=='textarea'?t:'input');if(t=='select')v.forEach(o=>e.add(new Option(o)));else{if(e.tagName=='INPUT'){e.type=t;if(t=='number')e.step='any'}if(v!==undefined)e.value=v}w.append(e);c.append(w);return e});
+const b=document.createElement('button');b.textContent='Get result';const o=document.createElement('output');if(big)o.className='big';b.onclick=()=>o.textContent=run(els.map(e=>e.value));c.append(b,o);const d=document.createElement('dialog'),x=document.createElement('button');d.setAttribute('aria-label',name);x.textContent='Close';x.className='close';x.onclick=()=>d.close();c.prepend(x);d.append(c);document.body.append(d);
+const t=document.createElement('button');t.type='button';t.className='tile';t.innerHTML='<i aria-hidden="true" style="background:linear-gradient(145deg,'+C[i%7]+')">'+I[i]+'</i><span>'+name+'</span>';t.onclick=()=>d.showModal();g.append(t)});
+const q=document.getElementById('q'),count=document.getElementById('c');
+function find(){let v=0;for(const s of g.children){s.hidden=!s.textContent.toLowerCase().includes(q.value.toLowerCase().trim());v+=!s.hidden}count.textContent=v?v+' tools':'No tools found. Try another word.'}q.oninput=find;find();
+</script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
