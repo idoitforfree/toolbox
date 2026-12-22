@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<title>Free HTML Email Signature Generator — Gmail, Outlook &amp; Apple Mail | I Do It For Free</title>
+<meta name="description" content="Create a free, table-safe HTML email signature in seconds. Includes 11 industry templates, custom logo upload, optional social icons, and 100% local browser processing.">
+<link rel="canonical" href="https://idoitforfree.com/email-signature/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://idoitforfree.com/email-signature/">
+<meta property="og:site_name" content="I Do It For Free">
+<meta property="og:title" content="Free HTML Email Signature Generator | I Do It For Free">
+<meta property="og:description" content="Build clean, copy-ready HTML email signatures for Gmail, Outlook, and Apple Mail with zero sign-up and local processing.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free HTML Email Signature Generator">
+<meta name="twitter:description" content="11 category templates, logo support, and instant copy for Gmail, Outlook &amp; Apple Mail.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Studio Signature — Free HTML Email Signature Generator",
+      "url": "https://idoitforfree.com/email-signature/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+      "publisher": { "@type": "Organization", "name": "I Do It For Free", "url": "https://idoitforfree.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://idoitforfree.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Email Signature Generator", "item": "https://idoitforfree.com/email-signature/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I add an HTML email signature to Gmail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click Copy Signature (Gmail / Outlook), open Gmail Settings, scroll to Signature, paste into the editor, and save changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my logo or contact data get uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs locally in your browser with zero sign-up and no server uploads."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#0071e3;--accent-soft:#eef3fb;--ink:#1d1d1f;--muted:#86868b;--line:#e5eaf0;--canvas:#f5f5f7;--font:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:1rem 1.625rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-mark{width:2.25rem;height:2.25rem;border-radius:.65rem;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand h1{font-size:1.05rem;margin:0;letter-spacing:-.2px}
+.brand p{font-size:.75rem;color:var(--muted);margin:1px 0 0}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.container{max-width:1480px;margin:1.5rem auto;padding:0 1.25rem;display:grid;grid-template-columns:minmax(330px,440px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 8px 28px rgba(24,44,68,.055);padding:1.375rem}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.panel-head h2{font-size:1rem;margin:0}
+.panel-head span{font-size:.72rem;color:var(--muted)}
+.section{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.section:first-child{border-top:0;padding-top:0;margin-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:.5rem}
+.section-head h3{font-size:.7rem;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent);margin:0;font-weight:800}
+label{display:block;font-size:.75rem;font-weight:700;color:#526174;margin:.55rem 0 .24rem}
+input,select,textarea{width:100%;border:1px solid #dce3eb;border-radius:9px;padding:.58rem .7rem;font:inherit;font-size:.82rem;color:var(--ink);background:#fff;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+textarea{resize:vertical;min-height:58px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:.6rem .9rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;transition:filter .12s,transform .12s}
+button:hover{filter:brightness(.94)}
+button:active{transform:translateY(1px)}
+button.secondary{background:#edf1f5;color:#26364a}
+button.ghost{background:transparent;color:var(--accent);border:1px solid #d8e2ed}
+button.danger{background:#fff0f0;color:#bd3434}
+button.small{padding:.36rem .65rem;font-size:.72rem;border-radius:7px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;margin-top:.45rem}
+.toggle-row span{font-size:.78rem;font-weight:600;color:#334155}
+.toggle-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.logo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+input[type=range]{padding:0;border:0;box-shadow:none;accent-color:var(--accent)}
+.swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.swatch{width:25px;height:25px;border-radius:50%;padding:0;border:2px solid #fff;outline:1px solid #cbd5e1}
+.swatch.active{outline:2px solid var(--ink)}
+.preview-panel{background:#e9eef4;padding:1.375rem}
+.preview-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:.8rem;color:#526174}
+.preview-bar strong{color:var(--ink)}
+.preview-stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 28px;box-shadow:0 10px 30px rgba(24,44,68,.07);overflow-x:auto}
+.preview-stage.dark-bg{background:#18202c;border-color:#2c394d}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions button{flex:1}
+.code-wrap{margin-top:14px}
+.code-out{width:100%;min-height:145px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8fafc;color:#334155}
+.hint{font-size:.72rem;color:var(--muted);margin-top:8px}
+.copied-toast{color:#15803d;font-weight:700;font-size:.78rem}
+.disabled-group{opacity:.52;pointer-events:none}
+.seo-guide{max-width:1480px;margin:0 auto 2rem;padding:0 1.25rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.seo-card{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.15rem 1.25rem}
+.seo-card h2{font-size:.9rem;margin:0 0 .4rem;color:var(--ink)}
+.seo-card p,.seo-card li{font-size:.8rem;color:#526174;margin:0}
+.seo-card ol{padding-left:1.1rem;margin:0}
+@media(max-width:980px){.container{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.seo-guide{grid-template-columns:1fr}}
+@media print{.seo-guide,.topbar,.panel:first-child{display:none!important}}
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important}}
+</style>
+<style id="iff-shared-css">
+
+/* ==========================================================================
+   idoitforfree.com — Shared Master Header, 5-Color Wordmark & Footer
+   Namespaced with .iff- so page tool styles never collide.
+   ========================================================================== */
+.iff-skip {
+    position: absolute;
+    top: -120px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.65rem 1.1rem;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.iff-skip:focus {
+    top: 0.75rem;
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-topbar,
+.iff-topbar *,
+.iff-topbar *::before,
+.iff-topbar *::after,
+.iff-footer,
+.iff-footer *,
+.iff-footer *::before,
+.iff-footer *::after {
+    box-sizing: border-box;
+}
+
+.iff-topbar {
+    color-scheme: light;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba(245, 245, 247, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.10);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+}
+
+.iff-topbar-inner {
+    max-width: 1200px;
+    height: 62px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.iff-brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.45rem;
+    margin-left: -0.45rem;
+    border-radius: 10px;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.iff-brand:hover {
+    opacity: 0.85;
+}
+.iff-brand:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Distinct WCAG AA+ colors so "idoitforfree" reads clearly as "i do it for free" */
+.iff-wm-i    { color: #0066cc; margin-right: 0.04em; }
+.iff-wm-do   { color: #137a52; margin-right: 0.04em; }
+.iff-wm-it   { color: #c9342b; margin-right: 0.04em; }
+.iff-wm-for  { color: #a85200; margin-right: 0.04em; }
+.iff-wm-free { color: #6941c6; }
+.iff-wm-com  { color: #515158; font-weight: 600; font-size: 0.94em; }
+
+.iff-nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.iff-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li > a,
+.iff-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #515158;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 0.46rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.iff-nav-links > li > a:hover,
+.iff-more-btn:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.06);
+}
+
+.iff-nav-links > li > a.iff-active,
+.iff-nav-links > li > a[aria-current="page"],
+.iff-more-btn.iff-active,
+.iff-more-btn[aria-expanded="true"] {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.09);
+}
+
+.iff-nav-links a:focus-visible,
+.iff-more-btn:focus-visible,
+.iff-menu-btn:focus-visible,
+.iff-footer a:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-more-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+.iff-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.iff-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 950;
+}
+.iff-dropdown.open {
+    display: block;
+}
+.iff-dropdown a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #3a3a40;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iff-dropdown a:hover {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+.iff-dropdown a.iff-active,
+.iff-dropdown a[aria-current="page"] {
+    background: rgba(0, 113, 227, 0.10);
+    color: #0066cc;
+}
+
+.iff-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    background: #ffffff;
+    color: #1d1d1f;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.iff-menu-btn:hover {
+    background: #f5f5f7;
+}
+
+/* Shared Footer */
+.iff-footer {
+    color-scheme: light;
+    width: 100%;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(29, 29, 31, 0.10);
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+.iff-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+.iff-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.iff-footer-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.iff-footer-note {
+    font-size: 0.84rem;
+    color: #515158;
+    margin: 0;
+}
+.iff-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.iff-footer-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #515158;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.iff-footer-links a:hover {
+    color: #1d1d1f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.iff-footer-copy {
+    font-size: 0.82rem;
+    color: #515158;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+/* Prevent double sticky headers colliding on tool pages */
+div.topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+/* Responsive mobile navigation */
+@media (max-width: 900px) {
+    .iff-menu-btn {
+        display: inline-flex;
+    }
+    .iff-nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .iff-nav-links.open {
+        display: flex;
+    }
+    .iff-nav-links > li > a {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .iff-more-btn {
+        display: none;
+    }
+    .iff-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        position: static;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 0;
+        background: transparent;
+        padding: 0.45rem 0 0;
+        margin-top: 0.25rem;
+    }
+    .iff-dropdown a {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iff-topbar *, .iff-footer * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .iff-topbar, .iff-footer, .iff-skip {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+<body>
+<a href="#main-content" class="iff-skip">Skip to main content</a>
+<header class="iff-topbar no-print" role="banner">
+  <div class="iff-topbar-inner">
+    <a href="/" class="iff-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+    <div class="iff-nav-wrap">
+      <button class="iff-menu-btn" id="iffMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="iffNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="iff-nav-links" id="iffNavLinks">
+          <li><a href="/">Home</a></li><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoices</a></li><li><a href="/quote-generator/">Quotes</a></li><li><a href="/free-estimator/">Estimator</a></li>
+          <li>
+            <button type="button" class="iff-more-btn iff-active" id="iffMoreBtn" aria-expanded="false" aria-controls="iffMoreMenu">
+              <span>More Tools</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="iff-dropdown" id="iffMoreMenu" aria-label="More free tools">
+              <li><a href="/business-card-maker/">Business Card Maker</a></li><li><a href="/email-signature/" class="iff-active" aria-current="page">Email Signature</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">@</div>
+    <div>
+      <h1>Free HTML Email Signature Generator</h1>
+      <p>11 category templates · Custom logo &amp; optional social icons · Gmail, Outlook &amp; Apple Mail</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="secondary small" id="toggleStageBg">Toggle Dark Preview</button>
+    <button type="button" class="ghost small" id="resetSample">Load Category Sample</button>
+    <button type="button" class="danger small" id="clearAllBtn">Clear Fields</button>
+  </div>
+</div>
+
+<main id="main-content" class="container">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Signature editor</h2>
+      <span>● Live</span>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Template &amp; Style</h3></div>
+      <label for="tplSelect">Industry &amp; layout template</label>
+      <select id="tplSelect">
+        <option value="classic">1. Studio Classic — Clean side accent bar</option>
+        <option value="healthcare">2. Healthcare — Calm clinical teal card</option>
+        <option value="it">3. IT &amp; Managed Services — Tech slate + SLA note</option>
+        <option value="mechanic">4. Mechanic &amp; Auto Shop — Bay header &amp; details</option>
+        <option value="legal">5. Legal &amp; Advisory — Formal double rule</option>
+        <option value="realestate">6. Real Estate — Modern brokerage accent</option>
+        <option value="creative">7. Creative &amp; Agency — Soft tinted block</option>
+        <option value="construction">8. Construction &amp; Trades — License strip</option>
+        <option value="finance">9. Accounting &amp; Tax — Credentials badge</option>
+        <option value="minimal">10. Minimalist Mono — Hairline divider</option>
+        <option value="banner">11. Executive Dark — High-contrast card</option>
+      </select>
+
+      <div class="grid2">
+        <div>
+          <label for="fontFamily">Signature font</label>
+          <select id="fontFamily">
+            <option value="Arial,sans-serif">Arial (Universal)</option>
+            <option value="Calibri,Arial,sans-serif">Calibri (Outlook)</option>
+            <option value="Helvetica,Arial,sans-serif">Helvetica (Apple Mail)</option>
+            <option value="Georgia,serif">Georgia (Editorial Serif)</option>
+            <option value="Trebuchet MS,sans-serif">Trebuchet MS</option>
+          </select>
+        </div>
+        <div>
+          <label for="iconStyle">Social icon style</label>
+          <select id="iconStyle">
+            <option value="rounded">Rounded badges</option>
+            <option value="circle">Circle badges</option>
+            <option value="outline">Outline pills</option>
+            <option value="text">Text links</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Accent color</label>
+      <div class="swatches" id="swatches">
+        <button type="button" class="swatch active" style="background:#0071e3" data-c="#0071e3" aria-label="Blue"></button>
+        <button type="button" class="swatch" style="background:#0f766e" data-c="#0f766e" aria-label="Clinical Teal"></button>
+        <button type="button" class="swatch" style="background:#2563eb" data-c="#2563eb" aria-label="Tech Cobalt"></button>
+        <button type="button" class="swatch" style="background:#d97706" data-c="#d97706" aria-label="Garage Amber"></button>
+        <button type="button" class="swatch" style="background:#1e3a8a" data-c="#1e3a8a" aria-label="Legal Navy"></button>
+        <button type="button" class="swatch" style="background:#059669" data-c="#059669" aria-label="Emerald"></button>
+        <button type="button" class="swatch" style="background:#6d28d9" data-c="#6d28d9" aria-label="Violet"></button>
+        <button type="button" class="swatch" style="background:#c2410c" data-c="#c2410c" aria-label="Terracotta"></button>
+        <button type="button" class="swatch" style="background:#be185d" data-c="#be185d" aria-label="Rose"></button>
+        <button type="button" class="swatch" style="background:#111827" data-c="#111827" aria-label="Ink Black"></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Logo / Headshot</h3></div>
+      <div class="logo-row">
+        <input type="file" id="logoFile" accept="image/*" hidden>
+        <button type="button" class="ghost small" id="logoBtn">Upload image</button>
+        <button type="button" class="danger small" id="logoRemove" hidden>Remove</button>
+      </div>
+      <label for="logoUrl">Or image URL (HTTPS)</label>
+      <input id="logoUrl" placeholder="https://example.com/logo.png">
+      <div class="grid2">
+        <div>
+          <label for="logoSize">Size: <span id="logoSizeVal">64</span>px</label>
+          <input type="range" id="logoSize" min="36" max="110" value="64">
+        </div>
+        <div>
+          <label for="logoShape">Shape</label>
+          <select id="logoShape">
+            <option value="8px">Rounded square</option>
+            <option value="999px">Circle</option>
+            <option value="0px">Square</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Contact Details</h3></div>
+      <div class="grid2">
+        <div><label for="name">Full name</label><input id="name"></div>
+        <div><label for="role">Role / Title</label><input id="role"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="company">Company / Clinic / Shop</label><input id="company"></div>
+        <div><label for="badge">Badge / License / Cert</label><input id="badge" placeholder="e.g., 310S Tech, RPh, CPA"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="phone">Phone</label><input id="phone"></div>
+        <div><label for="email">Email</label><input id="email"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="web">Website</label><input id="web"></div>
+        <div><label for="loc">Location</label><input id="loc"></div>
+      </div>
+      <div class="toggle-row">
+        <span>Include action button (CTA)</span>
+        <input type="checkbox" id="showCta">
+      </div>
+      <div id="ctaFields" class="disabled-group">
+        <div class="grid2">
+          <div><label for="ctaLabel">Button label</label><input id="ctaLabel" placeholder="e.g., Book Appointment"></div>
+          <div><label for="ctaUrl">Button URL</label><input id="ctaUrl" placeholder="https://..."></div>
+        </div>
+      </div>
+      <label for="note">Disclaimer / Hours / Note</label>
+      <textarea id="note"></textarea>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h3>Social &amp; Web Icons</h3>
+        <button type="button" class="danger small" id="removeAllSocialsBtn">Remove all icons</button>
+      </div>
+      <div class="toggle-row">
+        <span>Show social &amp; web icon row</span>
+        <input type="checkbox" id="showSocials" checked>
+      </div>
+      <div id="socialFields">
+        <div class="grid2">
+          <div><label for="socLinkedin">LinkedIn URL</label><input id="socLinkedin" placeholder="https://linkedin.com/in/..."></div>
+          <div><label for="socInstagram">Instagram URL</label><input id="socInstagram" placeholder="https://instagram.com/..."></div>
+        </div>
+        <div class="grid2">
+          <div><label for="socX">X (Twitter) URL</label><input id="socX" placeholder="https://x.com/..."></div>
+          <div><label for="socWeb">Website Icon URL</label><input id="socWeb" placeholder="https://..."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel preview-panel">
+    <div class="preview-bar">
+      <div><strong id="tplTitle">Studio Classic</strong> · <span id="statusMsg">Ready to copy</span></div>
+      <span style="font-size:.72rem">Inline table HTML</span>
+    </div>
+
+    <div class="preview-stage" id="stage">
+      <div id="sigPreview"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="copyRendered">Copy Signature (Gmail / Outlook)</button>
+      <button type="button" class="secondary" id="copyHtml">Copy HTML Code</button>
+    </div>
+
+    <div class="code-wrap">
+      <textarea class="code-out" id="htmlOut" readonly aria-label="Generated HTML email signature code"></textarea>
+      <p class="hint">Tip: In Gmail, go to <strong>Settings → See all settings → Signature</strong> and paste directly using <strong>Copy Signature</strong>. Local base64 images work best in previews and Apple Mail; use an HTTPS URL for broadest webmail support.</p>
+    </div>
+  </section>
+</main>
+
+<section class="seo-guide" aria-label="Email signature setup guide">
+  <article class="seo-card">
+    <h2>How to install in Gmail &amp; Outlook</h2>
+    <ol>
+      <li>Customize your details and click <strong>Copy Signature</strong>.</li>
+      <li>Open Gmail Settings → Signature (or Outlook Options → Mail → Signatures).</li>
+      <li>Paste, assign to new emails/replies, and save.</li>
+    </ol>
+  </article>
+  <article class="seo-card">
+    <h2>Built for deliverability</h2>
+    <p>Uses inline table layout and web-safe email fonts so spacing stays intact across desktop and mobile clients without external stylesheets.</p>
+  </article>
+  <article class="seo-card">
+    <h2>Private local processing</h2>
+    <p>No accounts, tracking cookies, or server uploads. Local logo images stay inside your browser session.</p>
+  </article>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+let accent='#0071e3',currentTpl='classic',localLogoData='';
+const templates={
+  classic:{label:'Studio Classic',color:'#0071e3',name:'Jordan Patel',role:'Founder & Designer',company:'Studio North',badge:'Design Studio',phone:'(905) 555-0148',email:'jordan@studionorth.example',web:'https://idoitforfree.com',loc:'Brampton, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Mon–Fri · 9:00 AM – 5:30 PM EST'},
+  healthcare:{label:'Healthcare',color:'#0f766e',name:'Dr. Maya Singh, MD',role:'Family Physician',company:'Harborview Wellness & Clinic',badge:'CPSO Verified',phone:'(905) 555-0148',email:'care@harborviewclinic.example',web:'https://harborviewclinic.example',loc:'80 Medical Pkwy, Suite 210, Brampton, ON',showCta:true,ctaLabel:'Book Appointment',ctaUrl:'https://harborviewclinic.example/book',note:'Confidentiality notice: This email may contain protected health information.'},
+  it:{label:'IT & Managed Services',color:'#2563eb',name:'Devon Brooks',role:'Systems Engineer',company:'CloudPulse IT Support',badge:'SLA Tier 1–3',phone:'(416) 555-0188',email:'support@cloudpulse.example',web:'https://cloudpulse.example',loc:'Toronto & Peel Region',showCta:true,ctaLabel:'Support Ticket',ctaUrl:'https://cloudpulse.example/ticket',note:'24/7 emergency escalation desk available for contracted clients.'},
+  mechanic:{label:'Mechanic & Auto Shop',color:'#d97706',name:'Carlos Mendez',role:'Lead Master Technician',company:'Ironwood Auto & Tire',badge:'310S Licensed',phone:'(905) 555-0163',email:'service@ironwoodauto.example',web:'https://ironwoodauto.example',loc:'72 Industrial Way, Unit 5, Brampton, ON',showCta:true,ctaLabel:'Book Bay',ctaUrl:'https://ironwoodauto.example/book',note:'Diagnostics, brakes, alignments & Ontario Safety Inspections · Tue–Sat'},
+  legal:{label:'Legal & Advisory',color:'#1e3a8a',name:'Claire Bennett, JD',role:'Commercial Counsel',company:'Sterling & Vance LLP',badge:'Law Society Member',phone:'(416) 555-0174',email:'cbennett@sterlingvance.example',web:'https://sterlingvance.example',loc:'100 Bay St, Suite 2900, Toronto, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Privileged & confidential legal communication.'},
+  realestate:{label:'Real Estate',color:'#059669',name:'Priya Nair',role:'Sales Representative',company:'Oakridge Realty Group',badge:'Residential & Commercial',phone:'(905) 555-0194',email:'priya@oakridgerealty.example',web:'https://oakridgerealty.example',loc:'GTA & Brampton, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Not intended to solicit properties currently listed for sale.'},
+  creative:{label:'Creative & Agency',color:'#6d28d9',name:'Samira Chen',role:'Creative Director',company:'Kinetix Brand Lab',badge:'Brand & Motion',phone:'(416) 555-0139',email:'samira@kinetixbrand.example',web:'https://kinetixbrand.example',loc:'401 Richmond St W, Toronto, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Identity systems, packaging & web experiences.'},
+  construction:{label:'Construction & Trades',color:'#c2410c',name:'Owen Gallagher',role:'Project Estimator',company:'Northline Contracting',badge:'WSIB Insured',phone:'(905) 555-0122',email:'quotes@northlinebuild.example',web:'https://northlinebuild.example',loc:'Peel & Halton Regions',showCta:false,ctaLabel:'',ctaUrl:'',note:'Renovations, framing & commercial build-outs.'},
+  finance:{label:'Accounting & Tax',color:'#0f766e',name:'Hannah Kim, CPA',role:'Tax Advisory Lead',company:'LedgerWise Accounting',badge:'CPA, CGA',phone:'(416) 555-0151',email:'hannah@ledgerwise.example',web:'https://ledgerwise.example',loc:'Mississauga & Brampton, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Corporate filings, HST returns & bookkeeping.'},
+  minimal:{label:'Minimalist Mono',color:'#111827',name:'Alex Morgan',role:'Independent Consultant',company:'Morgan Advisory',badge:'',phone:'(905) 555-0110',email:'alex@morganadvisory.example',web:'https://morganadvisory.example',loc:'Ontario, Canada',showCta:false,ctaLabel:'',ctaUrl:'',note:''},
+  banner:{label:'Executive Dark',color:'#1e293b',name:'Marcus Reid',role:'VP of Operations',company:'Apex Logistics Group',badge:'North America',phone:'(416) 555-0169',email:'mreid@apexlogistics.example',web:'https://apexlogistics.example',loc:'Toronto, ON',showCta:false,ctaLabel:'',ctaUrl:'',note:'Precision freight & supply chain operations.'}
+};
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function syncToggleGroups(){ $('ctaFields').classList.toggle('disabled-group',!$('showCta').checked); $('socialFields').classList.toggle('disabled-group',!$('showSocials').checked); }
+function buildSocialRow(){
+  if(!$('showSocials').checked) return '';
+  const style=$('iconStyle').value;
+  const links=[{url:$('socLinkedin').value.trim(),label:'in',name:'LinkedIn',bg:'#0a66c2'},{url:$('socInstagram').value.trim(),label:'IG',name:'Instagram',bg:'#e1306c'},{url:$('socX').value.trim(),label:'X',name:'X',bg:'#0f172a'},{url:$('socWeb').value.trim(),label:'Web',name:'Website',bg:accent}].filter(i=>i.url);
+  if(!links.length) return '';
+  const badges=links.map(l=>{
+    const u=esc(l.url);
+    if(style==='text') return `<a href="${u}" style="color:${accent};font-size:11px;font-weight:700;text-decoration:none;margin-right:10px;">${l.name}</a>`;
+    const r=style==='circle'?'999px':'5px';
+    const css=style==='outline'?`display:inline-block;padding:2px 7px;border:1px solid ${l.bg};color:${l.bg};border-radius:${r};font-size:10px;font-weight:700;text-decoration:none;margin-right:5px;`:`display:inline-block;min-width:22px;height:22px;padding:0 5px;line-height:22px;text-align:center;border-radius:${r};background:${l.bg};color:#ffffff;font-size:10px;font-weight:700;text-decoration:none;margin-right:5px;`;
+    return `<a href="${u}" title="${l.name}" style="${css}">${l.label}</a>`;
+  }).join('');
+  return `<div style="margin-top:8px;">${badges}</div>`;
+}
+function getLogoHtml(){
+  const src=localLogoData||$('logoUrl').value.trim();
+  if(!src) return '';
+  const sz=$('logoSize').value||'64',rad=$('logoShape').value||'8px';
+  return `<td style="padding-right:14px;vertical-align:top;"><img src="${esc(src)}" alt="Logo" width="${sz}" height="${sz}" style="display:block;width:${sz}px;height:${sz}px;object-fit:cover;border-radius:${rad};border:0;"></td>`;
+}
+function loadSample(key){
+  const t=templates[key]||templates.classic;
+  currentTpl=key in templates?key:'classic';
+  $('tplSelect').value=currentTpl; $('tplTitle').textContent=t.label; accent=t.color;
+  document.documentElement.style.setProperty('--accent',accent);
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('active',s.dataset.c===accent));
+  $('name').value=t.name;$('role').value=t.role;$('company').value=t.company;$('badge').value=t.badge;
+  $('phone').value=t.phone;$('email').value=t.email;$('web').value=t.web;$('loc').value=t.loc;
+  $('showCta').checked=!!t.showCta;$('ctaLabel').value=t.ctaLabel;$('ctaUrl').value=t.ctaUrl;$('note').value=t.note;
+  $('showSocials').checked=true;$('socLinkedin').value='https://linkedin.com';$('socInstagram').value='https://instagram.com';$('socX').value='https://x.com';$('socWeb').value=t.web;
+  syncToggleGroups(); build();
+}
+function build(){
+  const font=$('fontFamily').value,n=esc($('name').value),r=esc($('role').value),co=esc($('company').value),bg=esc($('badge').value);
+  const ph=esc($('phone').value),em=esc($('email').value),web=esc($('web').value),loc=esc($('loc').value);
+  const ctaL=esc($('ctaLabel').value),ctaU=esc($('ctaUrl').value),note=esc($('note').value),cleanWeb=web.replace(/^https?:\/\//,'');
+  const contactLine=[ph,em?`<a href="mailto:${em}" style="color:#475569;text-decoration:none;">${em}</a>`:'',web?`<a href="${web}" style="color:${accent};text-decoration:none;">${cleanWeb}</a>`:''].filter(Boolean).join(' &nbsp;·&nbsp; ');
+  const badgeHtml=bg?`<span style="display:inline-block;background:${accent}18;color:${accent};font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;">${bg}</span>`:'';
+  const socialHtml=buildSocialRow(),logoCell=getLogoHtml();
+  const ctaHtml=($('showCta').checked&&ctaL&&ctaU)?`<div style="margin-top:9px;"><a href="${ctaU}" style="display:inline-block;background:${accent};color:#ffffff;text-decoration:none;font-size:11px;font-weight:700;padding:5px 11px;border-radius:6px;">${ctaL}</a></div>`:'';
+  const noteHtml=note?`<div style="margin-top:8px;font-size:10.5px;color:#64748b;line-height:1.4;">${note}</div>`:'';
+  let html='';
+  if(currentTpl==='healthcare') html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};background:#f0fdfa;border:1px solid #99f6e4;border-left:4px solid ${accent};border-radius:8px;padding:14px 18px;max-width:560px;color:#0f172a;"><tr>${logoCell}<td style="vertical-align:top;"><div style="font-size:15px;font-weight:700;">${n}${badgeHtml}</div><div style="font-size:12px;color:${accent};font-weight:700;margin:2px 0 6px;">${r} · ${co}</div><div style="font-size:11.5px;color:#334155;">${contactLine}</div>${loc?`<div style="font-size:11px;color:#475569;margin-top:3px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml}</td></tr></table>`;
+  else if(currentTpl==='mechanic') html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};max-width:560px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;"><tr><td style="background:#1e293b;color:#fff;padding:10px 16px;font-size:14px;font-weight:700;">${n} <span style="color:${accent};font-weight:600;">// ${co}</span></td></tr><tr><td style="padding:12px 16px;background:#fff;color:#1e293b;"><table cellpadding="0" cellspacing="0" border="0"><tr>${logoCell}<td style="vertical-align:top;"><div style="font-size:12px;font-weight:700;color:#475569;">${r}${badgeHtml}</div><div style="font-size:11.5px;margin-top:6px;">${contactLine}</div>${loc?`<div style="font-size:11px;color:#64748b;margin-top:3px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml}</td></tr></table></td></tr></table>`;
+  else if(currentTpl==='legal') html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:Georgia,serif;max-width:560px;border-top:2px solid ${accent};border-bottom:2px solid ${accent};padding:12px 0;color:#0f172a;"><tr>${logoCell}<td style="vertical-align:top;"><div style="font-size:16px;font-weight:700;">${n}</div><div style="font-family:${font};font-size:11.5px;color:${accent};font-weight:700;margin:2px 0 6px;">${r} — ${co}${badgeHtml}</div><div style="font-family:${font};font-size:11.5px;color:#334155;">${contactLine}</div>${loc?`<div style="font-family:${font};font-size:11px;color:#64748b;margin-top:3px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml}</td></tr></table>`;
+  else if(currentTpl==='banner') html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};max-width:560px;background:#0f172a;color:#f8fafc;border-radius:10px;padding:16px 20px;"><tr>${logoCell}<td style="vertical-align:top;"><div style="font-size:16px;font-weight:700;color:#fff;">${n}${badgeHtml}</div><div style="font-size:12px;color:#93c5fd;font-weight:600;margin:2px 0 8px;">${r} · ${co}</div><div style="font-size:11.5px;color:#cbd5e1;">${contactLine.replace(/#475569/g,'#cbd5e1')}</div>${loc?`<div style="font-size:11px;color:#94a3b8;margin-top:3px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml.replace(/#64748b/g,'#94a3b8')}</td></tr></table>`;
+  else if(currentTpl==='minimal') html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};max-width:560px;color:#111827;"><tr>${logoCell}<td style="border-left:1px solid #111827;padding-left:12px;vertical-align:top;"><div style="font-size:14px;font-weight:700;">${n} <span style="font-weight:400;color:#6b7280;">/ ${r}</span></div><div style="font-size:11.5px;color:#374151;margin:3px 0 6px;">${co}</div><div style="font-size:11.5px;color:#4b5563;">${contactLine}</div>${loc?`<div style="font-size:11px;color:#6b7280;margin-top:2px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml}</td></tr></table>`;
+  else {
+    const pad=currentTpl==='creative'?'background:#faf5ff;border-left:4px solid '+accent+';padding:14px 18px;border-radius:8px;':'border-left:3px solid '+accent+';padding-left:14px;';
+    html=`<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};max-width:560px;color:#1d1d1f;"><tr>${logoCell}<td style="${pad}vertical-align:top;"><div style="font-size:16px;font-weight:700;">${n}${badgeHtml}</div><div style="font-size:12px;color:${accent};font-weight:700;margin:2px 0 6px;">${r}${co?' · '+co:''}</div><div style="font-size:11.5px;color:#475569;">${contactLine}</div>${loc?`<div style="font-size:11px;color:#64748b;margin-top:3px;">${loc}</div>`:''}${socialHtml}${ctaHtml}${noteHtml}</td></tr></table>`;
+  }
+  $('sigPreview').innerHTML=html; $('htmlOut').value=html; $('tplTitle').textContent=(templates[currentTpl]||templates.classic).label;
+}
+$('removeAllSocialsBtn').addEventListener('click',()=>{$('showSocials').checked=false;['socLinkedin','socInstagram','socX','socWeb'].forEach(id=>$(id).value='');syncToggleGroups();build();});
+$('clearAllBtn').addEventListener('click',()=>{['name','role','company','badge','phone','email','web','loc','ctaLabel','ctaUrl','note','socLinkedin','socInstagram','socX','socWeb','logoUrl'].forEach(id=>$(id).value='');localLogoData='';$('logoFile').value='';$('logoRemove').hidden=true;$('showCta').checked=false;$('showSocials').checked=false;syncToggleGroups();build();});
+$('logoBtn').addEventListener('click',()=>$('logoFile').click());
+$('logoFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{localLogoData=r.result;$('logoRemove').hidden=false;build();};r.readAsDataURL(f);});
+$('logoRemove').addEventListener('click',()=>{localLogoData='';$('logoFile').value='';$('logoUrl').value='';$('logoRemove').hidden=true;build();});
+$('logoSize').addEventListener('input',()=>{$('logoSizeVal').textContent=$('logoSize').value;build();});
+$('copyRendered').addEventListener('click',()=>{const r=document.createRange();r.selectNodeContents($('sigPreview'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();$('statusMsg').innerHTML='<span class="copied-toast">Copied rendered signature!</span>';setTimeout(()=>$('statusMsg').textContent='Ready to copy',1800);});
+$('copyHtml').addEventListener('click',()=>{navigator.clipboard?.writeText($('htmlOut').value);$('statusMsg').innerHTML='<span class="copied-toast">Copied HTML source!</span>';setTimeout(()=>$('statusMsg').textContent='Ready to copy',1800);});
+$('toggleStageBg').addEventListener('click',()=>$('stage').classList.toggle('dark-bg'));
+$('tplSelect').addEventListener('change',()=>loadSample($('tplSelect').value));
+$('resetSample').addEventListener('click',()=>loadSample(currentTpl));
+$('showCta').addEventListener('change',()=>{syncToggleGroups();build();});
+$('showSocials').addEventListener('change',()=>{syncToggleGroups();build();});
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{accent=s.dataset.c;document.documentElement.style.setProperty('--accent',accent);document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===s));build();}));
+['fontFamily','iconStyle','logoUrl','logoShape','name','role','company','badge','phone','email','web','loc','ctaLabel','ctaUrl','note','socLinkedin','socInstagram','socX','socWeb'].forEach(id=>$(id).addEventListener('input',build));
+loadSample('classic');
+</script>
+<footer class="iff-footer no-print">
+  <div class="iff-footer-inner">
+    <div class="iff-footer-top">
+      <a href="/" class="iff-footer-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+      <p class="iff-footer-note">Free browser-based tools. No sign-up, no paid APIs, local processing.</p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <ul class="iff-footer-links"><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li><li><a href="/quote-generator/">Quote Generator</a></li><li><a href="/free-estimator/">Free Estimator</a></li><li><a href="/business-card-maker/">Business Cards</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li></ul>
+    </nav>
+    <p class="iff-footer-copy">&copy; 2026 idoitforfree.com. All rights reserved.</p>
+  </div>
+</footer>
+<script id="iff-shared-js">
+
+(function () {
+    var menuBtn = document.getElementById('iffMenuBtn');
+    var navLinks = document.getElementById('iffNavLinks');
+    var moreBtn = document.getElementById('iffMoreBtn');
+    var moreMenu = document.getElementById('iffMoreMenu');
+    if (!menuBtn || !navLinks) return;
+
+    function closeMore() {
+        if (moreBtn && moreMenu) {
+            moreMenu.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function closeMobile() {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = moreMenu.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', String(open));
+        });
+    }
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            closeMore();
+            closeMobile();
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.iff-topbar')) {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            closeMobile();
+        }
+    });
+})();
+
+</script>
+</body>
+</html>
