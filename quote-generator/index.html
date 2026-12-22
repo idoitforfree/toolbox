@@ -4,7 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f5f7">
-<title>Studio Quote — Quote Generator</title>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Free Quote Generator — Create Professional Client Quotes &amp; PDF Proposals | I Do It For Free</title>
+<meta name="description" content="Build polished, itemized business quotes and client proposals with automatic totals, taxes, discounts, and instant PDF export. Free local browser processing.">
+<link rel="canonical" href="https://idoitforfree.com/quote-generator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="I Do It For Free">
+<meta property="og:url" content="https://idoitforfree.com/quote-generator/">
+<meta property="og:title" content="Free Quote Generator — Create Professional Client Quotes &amp; PDF Proposals | I Do It For Free">
+<meta property="og:description" content="Build polished, itemized business quotes and client proposals with automatic totals, taxes, discounts, and instant PDF export. Free local browser processing.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Quote Generator — Create Professional Client Quotes &amp; PDF Proposals | I Do It For Free">
+<meta name="twitter:description" content="Build polished, itemized business quotes and client proposals with automatic totals, taxes, discounts, and instant PDF export. Free local browser processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Studio Quote Generator",
+      "url": "https://idoitforfree.com/quote-generator/",
+      "description": "Build polished, itemized business quotes and client proposals with automatic totals, taxes, discounts, and instant PDF export. Free local browser processing.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "I Do It For Free",
+        "url": "https://idoitforfree.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://idoitforfree.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Quote Generator",
+          "item": "https://idoitforfree.com/quote-generator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<meta name="theme-color" content="#f5f5f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -221,10 +280,404 @@ input[type=range]:focus{box-shadow:none}
   .q-footer{left:.6in;right:.6in;bottom:.25in}
   @page{size:letter;margin:0}
 }
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important}}
+</style>
+<style id="iff-shared-css">
+
+/* ==========================================================================
+   idoitforfree.com — Shared Master Header, 5-Color Wordmark & Footer
+   Namespaced with .iff- so page tool styles never collide.
+   ========================================================================== */
+.iff-skip {
+    position: absolute;
+    top: -120px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.65rem 1.1rem;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.iff-skip:focus {
+    top: 0.75rem;
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-topbar,
+.iff-topbar *,
+.iff-topbar *::before,
+.iff-topbar *::after,
+.iff-footer,
+.iff-footer *,
+.iff-footer *::before,
+.iff-footer *::after {
+    box-sizing: border-box;
+}
+
+.iff-topbar {
+    color-scheme: light;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba(245, 245, 247, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.10);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+}
+
+.iff-topbar-inner {
+    max-width: 1200px;
+    height: 62px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.iff-brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.45rem;
+    margin-left: -0.45rem;
+    border-radius: 10px;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.iff-brand:hover {
+    opacity: 0.85;
+}
+.iff-brand:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Distinct WCAG AA+ colors so "idoitforfree" reads clearly as "i do it for free" */
+.iff-wm-i    { color: #0066cc; margin-right: 0.04em; }
+.iff-wm-do   { color: #137a52; margin-right: 0.04em; }
+.iff-wm-it   { color: #c9342b; margin-right: 0.04em; }
+.iff-wm-for  { color: #a85200; margin-right: 0.04em; }
+.iff-wm-free { color: #6941c6; }
+.iff-wm-com  { color: #515158; font-weight: 600; font-size: 0.94em; }
+
+.iff-nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.iff-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li > a,
+.iff-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #515158;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 0.46rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.iff-nav-links > li > a:hover,
+.iff-more-btn:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.06);
+}
+
+.iff-nav-links > li > a.iff-active,
+.iff-nav-links > li > a[aria-current="page"],
+.iff-more-btn.iff-active,
+.iff-more-btn[aria-expanded="true"] {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.09);
+}
+
+.iff-nav-links a:focus-visible,
+.iff-more-btn:focus-visible,
+.iff-menu-btn:focus-visible,
+.iff-footer a:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-more-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+.iff-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.iff-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 950;
+}
+.iff-dropdown.open {
+    display: block;
+}
+.iff-dropdown a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #3a3a40;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iff-dropdown a:hover {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+.iff-dropdown a.iff-active,
+.iff-dropdown a[aria-current="page"] {
+    background: rgba(0, 113, 227, 0.10);
+    color: #0066cc;
+}
+
+.iff-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    background: #ffffff;
+    color: #1d1d1f;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.iff-menu-btn:hover {
+    background: #f5f5f7;
+}
+
+/* Shared Footer */
+.iff-footer {
+    color-scheme: light;
+    width: 100%;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(29, 29, 31, 0.10);
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+.iff-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+.iff-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.iff-footer-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.iff-footer-note {
+    font-size: 0.84rem;
+    color: #515158;
+    margin: 0;
+}
+.iff-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.iff-footer-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #515158;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.iff-footer-links a:hover {
+    color: #1d1d1f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.iff-footer-copy {
+    font-size: 0.82rem;
+    color: #515158;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+/* Prevent double sticky headers colliding on tool pages */
+div.topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+/* Responsive mobile navigation */
+@media (max-width: 900px) {
+    .iff-menu-btn {
+        display: inline-flex;
+    }
+    .iff-nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .iff-nav-links.open {
+        display: flex;
+    }
+    .iff-nav-links > li > a {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .iff-more-btn {
+        display: none;
+    }
+    .iff-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        position: static;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 0;
+        background: transparent;
+        padding: 0.45rem 0 0;
+        margin-top: 0.25rem;
+    }
+    .iff-dropdown a {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iff-topbar *, .iff-footer * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .iff-topbar, .iff-footer, .iff-skip {
+        display: none !important;
+    }
+}
+
 </style>
 </head>
 <body>
-<header class="topbar">
+<a href="#main-content" class="iff-skip">Skip to main content</a>
+<header class="iff-topbar no-print" role="banner">
+  <div class="iff-topbar-inner">
+    <a href="/" class="iff-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+    <div class="iff-nav-wrap">
+      <button class="iff-menu-btn" id="iffMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="iffNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="iff-nav-links" id="iffNavLinks">
+          <li><a href="/">Home</a></li><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoices</a></li><li><a href="/quote-generator/" class="iff-active" aria-current="page">Quotes</a></li><li><a href="/free-estimator/">Estimator</a></li>
+          <li>
+            <button type="button" class="iff-more-btn" id="iffMoreBtn" aria-expanded="false" aria-controls="iffMoreMenu">
+              <span>More Tools</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="iff-dropdown" id="iffMoreMenu" aria-label="More free tools">
+              <li><a href="/business-card-maker/">Business Card Maker</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="topbar">
   <div class="brand">
     <div class="brand-mark">Q</div>
     <div>
@@ -241,9 +694,9 @@ input[type=range]:focus{box-shadow:none}
   <div class="top-actions">
     <button class="secondary small-btn" type="button" onclick="window.print()" data-i18n="print">Print / Save PDF</button>
   </div>
-</header>
+</div>
 
-<main class="container">
+<main id="main-content" class="container">
   <section class="panel form-panel">
     <div class="panel-heading">
       <div>
@@ -878,6 +1331,82 @@ $('language').addEventListener('change', () => { applyLanguage(); render(); });
 buildFontPicker();
 applyLanguage();
 applyTemplate('classic', true);
+</script>
+<footer class="iff-footer no-print">
+  <div class="iff-footer-inner">
+    <div class="iff-footer-top">
+      <a href="/" class="iff-footer-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+      <p class="iff-footer-note">Free browser-based tools. No sign-up, no paid APIs, local processing.</p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <ul class="iff-footer-links"><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li><li><a href="/quote-generator/">Quote Generator</a></li><li><a href="/free-estimator/">Free Estimator</a></li><li><a href="/business-card-maker/">Business Cards</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li></ul>
+    </nav>
+    <p class="iff-footer-copy">&copy; 2026 idoitforfree.com. All rights reserved.</p>
+  </div>
+</footer>
+<script id="iff-shared-js">
+
+(function () {
+    var menuBtn = document.getElementById('iffMenuBtn');
+    var navLinks = document.getElementById('iffNavLinks');
+    var moreBtn = document.getElementById('iffMoreBtn');
+    var moreMenu = document.getElementById('iffMoreMenu');
+    if (!menuBtn || !navLinks) return;
+
+    function closeMore() {
+        if (moreBtn && moreMenu) {
+            moreMenu.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function closeMobile() {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = moreMenu.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', String(open));
+        });
+    }
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            closeMore();
+            closeMobile();
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.iff-topbar')) {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            closeMobile();
+        }
+    });
+})();
+
 </script>
 </body>
 </html>
