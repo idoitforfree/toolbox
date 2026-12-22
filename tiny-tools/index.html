@@ -2,61 +2,770 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinyTools: Free Calculators, Converters &amp; Text Tools</title>
-<meta name="description" content="Free calculators, unit converters, text tools and a password generator on one page. No sign-up.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>TinyTools — 100+ Free Calculators, Unit Converters &amp; Text Tools | I Do It For Free</title>
+<meta name="description" content="Over 100 free calculators, unit converters, date tools, text utilities, random generators, and a password generator on one fast page. Runs locally with no sign-up.">
 <link rel="canonical" href="https://idoitforfree.com/tiny-tools/">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="I Do It For Free">
+<meta property="og:url" content="https://idoitforfree.com/tiny-tools/">
+<meta property="og:title" content="TinyTools — 100+ Free Calculators, Unit Converters &amp; Text Tools | I Do It For Free">
+<meta property="og:description" content="Over 100 free calculators, unit converters, date tools, text utilities, random generators, and a password generator on one fast page. Runs locally with no sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TinyTools — 100+ Free Calculators, Unit Converters &amp; Text Tools | I Do It For Free">
+<meta name="twitter:description" content="Over 100 free calculators, unit converters, date tools, text utilities, random generators, and a password generator on one fast page. Runs locally with no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TinyTools \u2014 Free Calculators &amp; Converters",
+      "url": "https://idoitforfree.com/tiny-tools/",
+      "description": "Over 100 free calculators, unit converters, date tools, text utilities, random generators, and a password generator on one fast page. Runs locally with no sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "I Do It For Free",
+        "url": "https://idoitforfree.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://idoitforfree.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TinyTools",
+          "item": "https://idoitforfree.com/tiny-tools/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
-body{margin:0;background:#f5f5f7;color:#1d1d1f;font:17px/1.5 Inter,system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:20px}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
-section{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:18px}
-section[hidden]{display:none}
-h2{font-size:19px;margin:0 0 10px}
-label{display:block;font-weight:600;margin-bottom:10px}
-input,select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #86868b;border-radius:10px;background:#fff;color:inherit}
-button{font:600 17px Inter,system-ui,sans-serif;padding:11px 18px;border:0;border-radius:10px;background:#0066cc;color:#fff;cursor:pointer}
-output{display:block;margin-top:10px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
-output.big{font-size:40px;line-height:1.3}
-body.tool-page{background:radial-gradient(ellipse at 50% -20%,#fff 0,transparent 65%),#f5f5f7}
-body .sm{background:rgba(245,245,247,.9);border-color:rgba(0,0,0,.08)}
-main{max-width:1040px}
-h1{font:700 34px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.03em;margin:8px 0}
-main>label{max-width:420px}
-#g{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;background:none;color:#1d1d1f;font:600 16px 'Plus Jakarta Sans',Inter,sans-serif;text-align:center;transition:transform .15s}
-.tile:hover{transform:translateY(-3px)}
-.tile[hidden]{display:none}
-.tile i{width:104px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center;font:700 34px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);box-shadow:0 6px 14px rgba(0,0,0,.1)}
-dialog{width:min(440px,92vw);border:0;border-radius:22px;padding:0;color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog section{border:0}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-.close{background:#e8e8ed;color:#1d1d1f;float:right}
-.privacy{margin-top:40px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:14px 18px;font-size:15px}
-@media(max-width:820px){#g{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.tile i{width:80px;height:80px;border-radius:22px;font-size:27px}.tile{font-size:14px}}
-#cats{display:flex;flex-wrap:wrap;gap:8px}
-#cats button{background:#fff;color:#1d1d1f;border:1px solid #c7c7cc;border-radius:99px}
-#cats button[aria-pressed="true"]{background:#0066cc;color:#fff}
-dialog button{margin:10px 8px 0 0}
-.tile i{font-style:normal}
-.tile i.pair{font-size:19px;line-height:1.35;white-space:pre;text-align:center}
-@media(max-width:520px){.tile i.pair{font-size:15px}}
+:root {
+    --tt-bg: #f5f5f7;
+    --tt-surface: #ffffff;
+    --tt-text: #1d1d1f;
+    --tt-secondary: #515158;
+    --tt-border: rgba(29, 29, 31, 0.10);
+    --tt-border-strong: rgba(29, 29, 31, 0.18);
+    --tt-blue: #0066cc;
+    --tt-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.04);
+    --tt-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --tt-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse 90% 420px at 50% -120px, #ffffff 0%, transparent 70%), var(--tt-bg);
+    color: var(--tt-text);
+    font-family: var(--tt-font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 1.5rem;
+    flex: 1;
+}
+.tt-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+}
+h1 {
+    font-family: var(--tt-font-display);
+    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+    line-height: 1.18;
+}
+.tt-sub {
+    margin: 0.35rem 0 0;
+    color: var(--tt-secondary);
+    font-size: 0.98rem;
+}
+.tt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    background: var(--tt-surface);
+    border: 1px solid var(--tt-border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--tt-text);
+    box-shadow: var(--tt-shadow);
+}
+.tt-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+.tt-search-wrap {
+    position: relative;
+    max-width: 460px;
+}
+.tt-search-wrap label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+.tt-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #64646c;
+    pointer-events: none;
+}
+#q {
+    display: block;
+    width: 100%;
+    height: 48px;
+    font: 400 0.96rem var(--tt-font-body);
+    padding: 0 1rem 0 2.75rem;
+    border: 1px solid var(--tt-border-strong);
+    border-radius: 14px;
+    background: var(--tt-surface);
+    color: var(--tt-text);
+    box-shadow: var(--tt-shadow);
+}
+#q:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+}
+#cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+#cats button {
+    font-family: var(--tt-font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.48rem 0.92rem;
+    background: var(--tt-surface);
+    color: var(--tt-secondary);
+    border: 1px solid var(--tt-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#cats button:hover {
+    color: var(--tt-text);
+    border-color: var(--tt-border-strong);
+}
+#cats button[aria-pressed="true"] {
+    background: var(--tt-text);
+    color: #ffffff;
+    border-color: var(--tt-text);
+}
+#c {
+    margin: 0 0 1.25rem;
+    font-size: 0.88rem;
+    color: var(--tt-secondary);
+}
+#g {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    padding: 1rem 0.7rem;
+    background: var(--tt-surface);
+    border: 1px solid var(--tt-border);
+    border-radius: 18px;
+    box-shadow: var(--tt-shadow);
+    color: var(--tt-text);
+    font: 600 0.86rem/1.3 var(--tt-font-display);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--tt-border-strong);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+.tile[hidden] { display: none; }
+.tile i {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 24px var(--tt-font-body);
+    font-style: normal;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+.tile i.pair {
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: pre;
+    text-align: center;
+}
+dialog {
+    width: min(480px, 92vw);
+    border: 1px solid var(--tt-border);
+    border-radius: 22px;
+    padding: 0;
+    color: var(--tt-text);
+    background: var(--tt-surface);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+}
+dialog::backdrop { background: rgba(15, 15, 20, 0.45); backdrop-filter: blur(4px); }
+dialog section { padding: 1.35rem 1.45rem 1.5rem; }
+.tt-dlg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.tt-dlg-head h2 {
+    margin: 0;
+    font-family: var(--tt-font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+}
+dialog label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tt-text);
+    margin-bottom: 0.85rem;
+}
+dialog input, dialog select, dialog textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    font: 400 1rem var(--tt-font-body);
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--tt-border-strong);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--tt-text);
+}
+dialog output {
+    display: block;
+    margin-top: 0.9rem;
+    padding: 0.85rem 1rem;
+    background: #f5f5f7;
+    border: 1px solid var(--tt-border);
+    border-radius: 12px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+dialog button {
+    font: 600 0.9rem var(--tt-font-display);
+    padding: 0.62rem 1.05rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tt-blue);
+    color: #ffffff;
+    cursor: pointer;
+    margin: 0.85rem 0.5rem 0 0;
+}
+dialog button:hover { opacity: 0.92; }
+dialog .close {
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+    background: #e8e8ed;
+    color: var(--tt-text);
+}
+.privacy {
+    margin-top: 2rem;
+    background: var(--tt-surface);
+    border: 1px solid var(--tt-border);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--tt-secondary);
+    box-shadow: var(--tt-shadow);
+}
+:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+@media (max-width: 520px) {
+    #g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .tile { padding: 0.9rem 0.6rem; }
+    .tile i { width: 56px; height: 56px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+<style id="iff-shared-css">
+
+/* ==========================================================================
+   idoitforfree.com — Shared Master Header, 5-Color Wordmark & Footer
+   Namespaced with .iff- so page tool styles never collide.
+   ========================================================================== */
+.iff-skip {
+    position: absolute;
+    top: -120px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.65rem 1.1rem;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.iff-skip:focus {
+    top: 0.75rem;
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-topbar,
+.iff-topbar *,
+.iff-topbar *::before,
+.iff-topbar *::after,
+.iff-footer,
+.iff-footer *,
+.iff-footer *::before,
+.iff-footer *::after {
+    box-sizing: border-box;
+}
+
+.iff-topbar {
+    color-scheme: light;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba(245, 245, 247, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.10);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+}
+
+.iff-topbar-inner {
+    max-width: 1200px;
+    height: 62px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.iff-brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.45rem;
+    margin-left: -0.45rem;
+    border-radius: 10px;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.iff-brand:hover {
+    opacity: 0.85;
+}
+.iff-brand:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Distinct WCAG AA+ colors so "idoitforfree" reads clearly as "i do it for free" */
+.iff-wm-i    { color: #0066cc; margin-right: 0.04em; }
+.iff-wm-do   { color: #137a52; margin-right: 0.04em; }
+.iff-wm-it   { color: #c9342b; margin-right: 0.04em; }
+.iff-wm-for  { color: #a85200; margin-right: 0.04em; }
+.iff-wm-free { color: #6941c6; }
+.iff-wm-com  { color: #515158; font-weight: 600; font-size: 0.94em; }
+
+.iff-nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.iff-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li > a,
+.iff-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #515158;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 0.46rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.iff-nav-links > li > a:hover,
+.iff-more-btn:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.06);
+}
+
+.iff-nav-links > li > a.iff-active,
+.iff-nav-links > li > a[aria-current="page"],
+.iff-more-btn.iff-active,
+.iff-more-btn[aria-expanded="true"] {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.09);
+}
+
+.iff-nav-links a:focus-visible,
+.iff-more-btn:focus-visible,
+.iff-menu-btn:focus-visible,
+.iff-footer a:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-more-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+.iff-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.iff-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 950;
+}
+.iff-dropdown.open {
+    display: block;
+}
+.iff-dropdown a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #3a3a40;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iff-dropdown a:hover {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+.iff-dropdown a.iff-active,
+.iff-dropdown a[aria-current="page"] {
+    background: rgba(0, 113, 227, 0.10);
+    color: #0066cc;
+}
+
+.iff-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    background: #ffffff;
+    color: #1d1d1f;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.iff-menu-btn:hover {
+    background: #f5f5f7;
+}
+
+/* Shared Footer */
+.iff-footer {
+    color-scheme: light;
+    width: 100%;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(29, 29, 31, 0.10);
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+.iff-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+.iff-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.iff-footer-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.iff-footer-note {
+    font-size: 0.84rem;
+    color: #515158;
+    margin: 0;
+}
+.iff-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.iff-footer-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #515158;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.iff-footer-links a:hover {
+    color: #1d1d1f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.iff-footer-copy {
+    font-size: 0.82rem;
+    color: #515158;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+/* Prevent double sticky headers colliding on tool pages */
+div.topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+/* Responsive mobile navigation */
+@media (max-width: 900px) {
+    .iff-menu-btn {
+        display: inline-flex;
+    }
+    .iff-nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .iff-nav-links.open {
+        display: flex;
+    }
+    .iff-nav-links > li > a {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .iff-more-btn {
+        display: none;
+    }
+    .iff-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        position: static;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 0;
+        background: transparent;
+        padding: 0.45rem 0 0;
+        margin-top: 0.25rem;
+    }
+    .iff-dropdown a {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iff-topbar *, .iff-footer * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .iff-topbar, .iff-footer, .iff-skip {
+        display: none !important;
+    }
+}
+
 </style>
 </head>
 <body class="tool-page">
-<main>
-<h1>TinyTools</h1>
-<p>Free calculators, converters and text tools for everyone.</p>
-<label>Find a tool<input type="search" id="q"></label>
-<div id="cats" role="group" aria-label="Categories"></div>
-<p id="c" aria-live="polite"></p>
-<div id="g"></div>
-<p class="privacy">These tools work in your browser. What you type is not uploaded or saved by them.</p>
+<a href="#main-content" class="iff-skip">Skip to main content</a>
+<header class="iff-topbar no-print" role="banner">
+  <div class="iff-topbar-inner">
+    <a href="/" class="iff-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+    <div class="iff-nav-wrap">
+      <button class="iff-menu-btn" id="iffMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="iffNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="iff-nav-links" id="iffNavLinks">
+          <li><a href="/">Home</a></li><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoices</a></li><li><a href="/quote-generator/">Quotes</a></li><li><a href="/free-estimator/">Estimator</a></li>
+          <li>
+            <button type="button" class="iff-more-btn iff-active" id="iffMoreBtn" aria-expanded="false" aria-controls="iffMoreMenu">
+              <span>More Tools</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="iff-dropdown" id="iffMoreMenu" aria-label="More free tools">
+              <li><a href="/business-card-maker/">Business Card Maker</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/" class="iff-active" aria-current="page">TinyTools</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="tt-intro" aria-labelledby="tt-title">
+    <div>
+      <h1 id="tt-title">TinyTools</h1>
+      <p class="tt-sub">100+ free calculators, unit converters, date helpers, text tools, and generators.</p>
+    </div>
+    <span class="tt-badge">Runs locally in your browser</span>
+  </section>
+
+  <div class="tt-controls">
+    <div class="tt-search-wrap">
+      <label for="q">Find a tool</label>
+      <svg class="tt-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path>
+      </svg>
+      <input type="search" id="q" placeholder="Search tools (e.g. kg to lb, tip, password, BMI)..." autocomplete="off">
+    </div>
+    <div id="cats" role="group" aria-label="Categories"></div>
+  </div>
+
+  <p id="c" aria-live="polite"></p>
+  <div id="g"></div>
+  <p class="privacy"><strong>Your privacy is protected:</strong> These tools run completely inside your browser. Nothing you type is uploaded, stored, or shared.</p>
 </main>
 <script>
+
 const f=x=>typeof x!='number'?x:Number.isFinite(x)?x.toLocaleString('en-CA',{maximumSignificantDigits:10}):'Check your numbers';
 const rnd=m=>{const a=new Uint32Array(1),top=2**32-2**32%m;do crypto.getRandomValues(a);while(a[0]>=top);return a[0]%m};
 const pick=s=>s[rnd(s.length)], gen=(c,l)=>Array.from({length:l},()=>pick(c)).join('');
@@ -95,9 +804,9 @@ add('Percent of a number','#Percent|#Number',(p,n)=>p*n/100);
 add('What percent','#Part|#Whole',(a,b)=>f(a/b*100)+'%');
 add('Percent change','#Old|#New',(a,b)=>f((b-a)/a*100)+'%');
 add('Add percent','#Number|#Percent',(n,p)=>n*(1+p/100));
-add('Average','~Numbers, separated by spaces',s=>{const a=W(s.replace(/,/g,' ')).map(Number);return a.reduce((x,y)=>x+y,0)/a.length});
-add('Median','~Numbers, separated by spaces',s=>{const a=W(s.replace(/,/g,' ')).map(Number).sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2});
-add('Sum of a list','~Numbers, separated by spaces',s=>W(s.replace(/,/g,' ')).reduce((x,y)=>x+Number(y),0));
+add('Average','~Numbers, separated by spaces',s=>{const p=W(s.replace(/,/g,' '));if(!p.length)return'Enter some numbers';const a=p.map(Number);if(a.some(x=>!Number.isFinite(x)))return'Use numbers only';return a.reduce((x,y)=>x+y,0)/a.length});
+add('Median','~Numbers, separated by spaces',s=>{const p=W(s.replace(/,/g,' '));if(!p.length)return'Enter some numbers';const a=p.map(Number);if(a.some(x=>!Number.isFinite(x)))return'Use numbers only';a.sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2});
+add('Sum of a list','~Numbers, separated by spaces',s=>{const p=W(s.replace(/,/g,' '));if(!p.length)return'Enter some numbers';const a=p.map(Number);if(a.some(x=>!Number.isFinite(x)))return'Use numbers only';return a.reduce((x,y)=>x+y,0)});
 add('Ratio simplifier','#First whole number|#Second whole number',(a,b)=>a%1||b%1?'Use whole numbers':`${a/gcd(a,b)} : ${b/gcd(a,b)}`);
 add('GCD and LCM','#First whole number|#Second whole number',(a,b)=>a%1||b%1?'Use whole numbers':`GCD ${gcd(a,b)}, LCM ${Math.abs(a*b)/gcd(a,b)}`);
 add('Prime checker','#Whole number',n=>{if(n%1||n<2||n>1e12)return n>1e12?'Too large':'Not prime';for(let i=2;i*i<=n;i++)if(n%i==0)return'Not prime, divisible by '+i;return'Prime'});
@@ -143,7 +852,7 @@ add('Days between dates','@From|@To',(a,b)=>Math.abs(D(b)-D(a)));
 add('Add days to a date','@Start|#Days',(a,n)=>iso(D(a)+n));
 add('Days until','@Date',a=>D(a)-now());
 add('Day of the week','@Date',a=>new Date(a+'T12:00').toLocaleDateString('en-CA',{weekday:'long'}));
-add('Working days (Mon to Fri)','@From|@To',(a,b)=>{let x=D(a),y=D(b),n=0;if(y-x>40000)return'Range too long';for(;x<=y;x++)n+=(x+4)%7%6?1:0;return n});
+add('Working days (Mon to Fri)','@From|@To',(a,b)=>{let x=D(a),y=D(b),n=0;if(x>y)[x,y]=[y,x];if(y-x>40000)return'Range too long';for(;x<=y;x++)n+=(x+4)%7%6?1:0;return n});
 add('Leap year','#Year',y=>y%4==0&&y%100||y%400==0?'Leap year':'Not a leap year');
 add('Add up time','#Hours|#Minutes|#More hours|#More minutes',(a,b,c,d)=>{const m=a*60+b+c*60+d;return`${Math.floor(m/60)} h ${m%60} min`});
 
@@ -170,7 +879,7 @@ tx('Make a web slug',s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 tx('Large text viewer',s=>s);
 tx('Encode URL',s=>encodeURIComponent(s));
 tx('Decode URL',s=>decodeURIComponent(s));
-tx('Base64 encode',s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))));
+tx('Base64 encode',s=>{const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(bin)});
 tx('Base64 decode',s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
 tx('ROT13',s=>s.replace(/[a-z]/gi,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26)));
 add('Find and replace','~Your text|Find|Replace with',(s,a,b)=>a?s.split(a).join(b):s);
@@ -205,22 +914,98 @@ const S={tonne:'t',micrometre:'µm',nanometre:'nm',inch:'in',foot:'ft',yard:'yd'
 const short=u=>S[u]||u;
 let k=0;for(const t of T)if(t.cat!='Quick conversions')t.icon=I[k++];else{const[a,b]=t.n.split(' to ');t.icon=short(a)+'\n→'+short(b)}
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
-const d=el('dialog','',document.body);
-function open(t){d.textContent='';d.setAttribute('aria-label',t.n);const s=el('section','',d),x=el('button','Close',s);x.className='close';x.onclick=()=>d.close();el('h2',t.n,s);
+const d=el('dialog','',document.body);d.addEventListener('click',e=>{if(e.target===d)d.close()});
+function open(t){d.textContent='';d.setAttribute('aria-label',t.n);const s=el('section','',d),hd=el('div','',s);hd.className='tt-dlg-head';el('h2',t.n,hd);const x=el('button','Close',hd);x.type='button';x.className='close';x.setAttribute('aria-label','Close '+t.n);x.onclick=()=>d.close();
 const inputs=t.f.map((l,i)=>{const k='#@~'.includes(l[0])?l[0]:'',list=t.units&&i>0,w=el('label',k?l.slice(1):l,s),e=el(list?'select':k=='~'?'textarea':'input','',w);if(list){t.units.forEach(u=>e.add(new Option(u)));e.selectedIndex=i-1}else if(k!='~'){e.type=k=='#'?'number':k=='@'?'date':'text';if(k=='#')e.step='any'}return e});
-const out=el('output','',null||s);
+const out=el('output','',s);
 const run=()=>{const needs=inputs.some((e,i)=>e.value===''&&'#@~'.includes(t.f[i][0]));if(needs){out.textContent='Fill in the boxes to see the result.';return}
 try{out.textContent=f(t.run(...inputs.map((e,i)=>t.f[i][0]=='#'?Number(e.value):e.value)))}catch{out.textContent='Please check what you entered.'}};
 inputs.forEach(e=>e.oninput=run);
 if(t.units){const b=el('button','Swap units',s);b.onclick=()=>{[inputs[1].value,inputs[2].value]=[inputs[2].value,inputs[1].value];run()}}
 if(!t.f.length){el('button','Try again',s).onclick=run}
-const copy=el('button','Copy result',s);copy.onclick=()=>navigator.clipboard.writeText(out.textContent).then(()=>copy.textContent='Copied');
+const copy=el('button','Copy result',s);copy.type='button';copy.className='tt-copy';copy.onclick=()=>{const txt=out.textContent;const done=(msg)=>{copy.textContent=msg;setTimeout(()=>copy.textContent='Copy result',1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>done('Copied!')).catch(()=>done('Select & copy manually'))}else{done('Select & copy manually')}};
 run();d.showModal()}
 T.forEach(t=>{const i=cats.indexOf(t.cat),b=el('button','',g);b.type='button';b.className='tile';const ic=el('i',t.icon,b);if(t.cat=='Quick conversions')ic.className='pair';ic.setAttribute('aria-hidden','true');ic.style.background=`linear-gradient(145deg,${C[T.indexOf(t)%7]})`;el('span',t.n,b);b.onclick=()=>open(t);t.el=b});
 function find(){const s=q.value.toLowerCase().trim();let v=0;for(const t of T){const ok=(now_=='All'&&(s||t.cat!='Quick conversions')||t.cat==now_)&&(t.n+' '+t.cat+' '+(t.units||'')).toLowerCase().includes(s);t.el.hidden=!ok;v+=ok}$('c').textContent=v?v+' tools shown. '+T.length+' available: search, for example kg to lb.':'No tools found. Try another word or choose All.'}
 ['All',...cats].forEach(n=>{const b=el('button',n,$('cats'));b.type='button';b.setAttribute('aria-pressed',n=='All');b.onclick=()=>{now_=n;for(const x of $('cats').children)x.setAttribute('aria-pressed',x==b);find()}});
 q.oninput=find;find();
+
 </script>
-<script src="/assets/site.js"></script>
+<footer class="iff-footer no-print">
+  <div class="iff-footer-inner">
+    <div class="iff-footer-top">
+      <a href="/" class="iff-footer-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+      <p class="iff-footer-note">Free browser-based tools. No sign-up, no paid APIs, local processing.</p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <ul class="iff-footer-links"><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li><li><a href="/quote-generator/">Quote Generator</a></li><li><a href="/free-estimator/">Free Estimator</a></li><li><a href="/business-card-maker/">Business Cards</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li></ul>
+    </nav>
+    <p class="iff-footer-copy">&copy; 2026 idoitforfree.com. All rights reserved.</p>
+  </div>
+</footer>
+<script id="iff-shared-js">
+
+(function () {
+    var menuBtn = document.getElementById('iffMenuBtn');
+    var navLinks = document.getElementById('iffNavLinks');
+    var moreBtn = document.getElementById('iffMoreBtn');
+    var moreMenu = document.getElementById('iffMoreMenu');
+    if (!menuBtn || !navLinks) return;
+
+    function closeMore() {
+        if (moreBtn && moreMenu) {
+            moreMenu.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function closeMobile() {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = moreMenu.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', String(open));
+        });
+    }
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            closeMore();
+            closeMobile();
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.iff-topbar')) {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            closeMobile();
+        }
+    });
+})();
+
+</script>
 </body>
 </html>
