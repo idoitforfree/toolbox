@@ -4,9 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f5f7">
-<title>PDF Tools — idoitforfree.com</title>
-<meta name="description" content="Free local browser PDF tools: merge, split, rotate, reorder, delete, fill & sign, add photo, add/delete text, watermark, page numbers, compress, convert, extract text, grayscale, crop margins, reverse pages, header & footer, sanitize metadata.">
-
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Free PDF Tools — Merge, Split, Compress, Sign &amp; Edit Online | I Do It For Free</title>
+<meta name="description" content="Use free browser-based PDF tools to merge, split, compress, rotate, sign, edit, redact, watermark, and convert PDF files locally with no uploads or sign-up.">
+<link rel="canonical" href="https://idoitforfree.com/pdf-tools/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="I Do It For Free">
+<meta property="og:url" content="https://idoitforfree.com/pdf-tools/">
+<meta property="og:title" content="Free PDF Tools — Merge, Split, Compress, Sign &amp; Edit Online | I Do It For Free">
+<meta property="og:description" content="Use free browser-based PDF tools to merge, split, compress, rotate, sign, edit, redact, watermark, and convert PDF files locally with no uploads or sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF Tools — Merge, Split, Compress, Sign &amp; Edit Online | I Do It For Free">
+<meta name="twitter:description" content="Use free browser-based PDF tools to merge, split, compress, rotate, sign, edit, redact, watermark, and convert PDF files locally with no uploads or sign-up.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Free PDF Tools",
+      "url": "https://idoitforfree.com/pdf-tools/",
+      "description": "Use free browser-based PDF tools to merge, split, compress, rotate, sign, edit, redact, watermark, and convert PDF files locally with no uploads or sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "I Do It For Free",
+        "url": "https://idoitforfree.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://idoitforfree.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "https://idoitforfree.com/pdf-tools/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -995,18 +1048,410 @@ footer {
     }
 }
 </style>
+<style>html:root{--accent:#0071e3;--accent-soft:#e8f1fc}</style>
+<style id="iff-shared-css">
+
+/* ==========================================================================
+   idoitforfree.com — Shared Master Header, 5-Color Wordmark & Footer
+   Namespaced with .iff- so page tool styles never collide.
+   ========================================================================== */
+.iff-skip {
+    position: absolute;
+    top: -120px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.65rem 1.1rem;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.iff-skip:focus {
+    top: 0.75rem;
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-topbar,
+.iff-topbar *,
+.iff-topbar *::before,
+.iff-topbar *::after,
+.iff-footer,
+.iff-footer *,
+.iff-footer *::before,
+.iff-footer *::after {
+    box-sizing: border-box;
+}
+
+.iff-topbar {
+    color-scheme: light;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba(245, 245, 247, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.10);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+}
+
+.iff-topbar-inner {
+    max-width: 1200px;
+    height: 62px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.iff-brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.45rem;
+    margin-left: -0.45rem;
+    border-radius: 10px;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.iff-brand:hover {
+    opacity: 0.85;
+}
+.iff-brand:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Distinct WCAG AA+ colors so "idoitforfree" reads clearly as "i do it for free" */
+.iff-wm-i    { color: #0066cc; margin-right: 0.04em; }
+.iff-wm-do   { color: #137a52; margin-right: 0.04em; }
+.iff-wm-it   { color: #c9342b; margin-right: 0.04em; }
+.iff-wm-for  { color: #a85200; margin-right: 0.04em; }
+.iff-wm-free { color: #6941c6; }
+.iff-wm-com  { color: #515158; font-weight: 600; font-size: 0.94em; }
+
+.iff-nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.iff-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li > a,
+.iff-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #515158;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 0.46rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.iff-nav-links > li > a:hover,
+.iff-more-btn:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.06);
+}
+
+.iff-nav-links > li > a.iff-active,
+.iff-nav-links > li > a[aria-current="page"],
+.iff-more-btn.iff-active,
+.iff-more-btn[aria-expanded="true"] {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.09);
+}
+
+.iff-nav-links a:focus-visible,
+.iff-more-btn:focus-visible,
+.iff-menu-btn:focus-visible,
+.iff-footer a:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-more-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+.iff-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.iff-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 950;
+}
+.iff-dropdown.open {
+    display: block;
+}
+.iff-dropdown a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #3a3a40;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iff-dropdown a:hover {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+.iff-dropdown a.iff-active,
+.iff-dropdown a[aria-current="page"] {
+    background: rgba(0, 113, 227, 0.10);
+    color: #0066cc;
+}
+
+.iff-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    background: #ffffff;
+    color: #1d1d1f;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.iff-menu-btn:hover {
+    background: #f5f5f7;
+}
+
+/* Shared Footer */
+.iff-footer {
+    color-scheme: light;
+    width: 100%;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(29, 29, 31, 0.10);
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+.iff-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+.iff-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.iff-footer-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.iff-footer-note {
+    font-size: 0.84rem;
+    color: #515158;
+    margin: 0;
+}
+.iff-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.iff-footer-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #515158;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.iff-footer-links a:hover {
+    color: #1d1d1f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.iff-footer-copy {
+    font-size: 0.82rem;
+    color: #515158;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+/* Prevent double sticky headers colliding on tool pages */
+div.topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+/* Responsive mobile navigation */
+@media (max-width: 900px) {
+    .iff-menu-btn {
+        display: inline-flex;
+    }
+    .iff-nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .iff-nav-links.open {
+        display: flex;
+    }
+    .iff-nav-links > li > a {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .iff-more-btn {
+        display: none;
+    }
+    .iff-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        position: static;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 0;
+        background: transparent;
+        padding: 0.45rem 0 0;
+        margin-top: 0.25rem;
+    }
+    .iff-dropdown a {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iff-topbar *, .iff-footer * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .iff-topbar, .iff-footer, .iff-skip {
+        display: none !important;
+    }
+}
+
+</style>
 </head>
 
-<body>
+<body class="tool-page">
+<a href="#main-content" class="iff-skip">Skip to main content</a>
+<header class="iff-topbar no-print" role="banner">
+  <div class="iff-topbar-inner">
+    <a href="/" class="iff-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+    <div class="iff-nav-wrap">
+      <button class="iff-menu-btn" id="iffMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="iffNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="iff-nav-links" id="iffNavLinks">
+          <li><a href="/">Home</a></li><li><a href="/pdf-tools/" class="iff-active" aria-current="page">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoices</a></li><li><a href="/quote-generator/">Quotes</a></li><li><a href="/free-estimator/">Estimator</a></li>
+          <li>
+            <button type="button" class="iff-more-btn" id="iffMoreBtn" aria-expanded="false" aria-controls="iffMoreMenu">
+              <span>More Tools</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="iff-dropdown" id="iffMoreMenu" aria-label="More free tools">
+              <li><a href="/business-card-maker/">Business Card Maker</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
 
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-<header class="topbar">
+<div class="topbar">
     <div class="topbar-main">
         <a class="brand" onclick="closeWorkspace()">
             <div class="brand-logo">PDF</div>
             <div>
-                <h1>idoitforfree.com</h1>
+                <h1>Free PDF Tools</h1>
                 <p>All-in-one local PDF toolkit</p>
             </div>
         </a>
@@ -1031,7 +1476,7 @@ footer {
             </button>
         </div>
     </div>
-</header>
+</div>
 
 <div class="hero-controls" id="heroControls">
     <div class="search-wrap">
@@ -1053,7 +1498,7 @@ footer {
     </div>
 </div>
 
-<main class="container">
+<main id="main-content" class="container">
 
     <!-- 6-COLUMN ELEGANT COMPACT TOOL GRID -->
     <div class="tool-grid" id="toolGrid">
@@ -1371,7 +1816,7 @@ try {
 
 /* ================= SEARCH & CATEGORY FILTER ================= */
 const searchInput = document.getElementById('toolSearch');
-const cards = document.querySelectorAll('.tool-card');
+const cards = document.getElementById('toolGrid').getElementsByClassName('tool-card');
 const noResults = document.getElementById('noResults');
 const pills = document.querySelectorAll('.pill');
 let activeCategory = 'all';
@@ -1379,7 +1824,7 @@ let activeCategory = 'all';
 function filterTools() {
     const query = searchInput.value.toLowerCase().trim();
     let visible = 0;
-    cards.forEach(card => {
+    [...cards].forEach(card => {
         const cat = card.dataset.cat;
         const text = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
         const matchCat = activeCategory === 'all' || cat === activeCategory;
@@ -1537,7 +1982,7 @@ function openTool(tool, preset) {
         crop: ['Crop / Trim Margins', 'Adjust top, bottom, left, and right margins with a live preview.', initCrop],
         reverse: ['Reverse & Reorder Pages', 'Flip the entire PDF back-to-front in one click or drag & drop individual pages to reorder.', initReverse],
         headerfooter: ['Header & Footer', 'Add custom top header and bottom footer text with alignment and font size.', initHeaderFooter],
-        sanitize: ['Encrypt / Info Cleaner', 'Strip metadata and annotations cleanly to create a fresh sanitized PDF copy.', initSanitize],
+        sanitize: ['Info Cleaner', 'Strip metadata and annotations cleanly to create a fresh sanitized PDF copy.', initSanitize],
         deletepages: ['Delete Pages', 'Select and remove unwanted pages with visual thumbnail previews.', initDeletePages],
         rotate: ['Rotate Pages', 'Rotate individual pages or all pages 90° left, 90° right, or 180°.', initRotate],
         extractpages: ['Extract Pages', 'Click page thumbnails to extract selected pages into a brand-new PDF.', initExtractPages],
@@ -4010,6 +4455,181 @@ function initFlatten() {
 
     wsBody.append(dz, preview.box, bar);
 }
+
+</script>
+
+<nav class="site-links" aria-label="All tools" style="padding:20px;text-align:center;font:16px/2.4 system-ui,sans-serif;background:#fff;color:#111"><style>.site-links a{color:#0058b0;margin:0 8px;display:inline-block}@media print{.site-links{display:none!important}}</style><a href="/">Home</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/img-to-pdf/">Image to PDF</a> <a href="/pdf-to-img/">PDF to Image</a> <a href="/photo-tools/">Photo Tools</a> <a href="/invoice-generator/">Invoice Generator</a> <a href="/quote-generator/">Quote Generator</a> <a href="/qr-code/">QR Code Generator</a> <a href="/free-estimator/">Job Estimator</a> <a href="/business-card-maker/">Business Card Maker</a> <a href="/email-signature/">Email Signature Generator</a> <a href="/wallpaper-maker/">Wallpaper Maker</a> </nav>
+<script>
+/* Extra tools. Each: [id, category, name, description, run, options, needsFile] */
+(()=>{
+const range=n=>Array.from({length:n},(_,i)=>i), font=d=>d.embedFont(StandardFonts.Helvetica), gray=rgb(.2,.2,.2);
+const load=f=>f.arrayBuffer().then(b=>PDFDocument.load(b));
+const save=async(d,name)=>downloadBlob(new Blob([await d.save()],{type:'application/pdf'}),name+'.pdf');
+const pickPages=async(src,ids)=>{const o=await PDFDocument.create();if(!ids.length)throw Error('No pages match.');(await o.copyPages(src,ids)).forEach(p=>o.addPage(p));return o};
+const subset=name=>fn=>async c=>{const s=await load(c.file);await save(await pickPages(s,range(s.getPageCount()).filter(i=>fn(i,s.getPageCount()))),c.base+'-'+name)};
+const zipDocs=async(c,groups)=>{const s=await load(c.file),z=new JSZip();for(let i=0;i<groups.length;i++)z.file(`${c.base}-part-${i+1}.pdf`,await(await pickPages(s,groups[i])).save());downloadBlob(await z.generateAsync({type:'blob'}),c.base+'-parts.zip')};
+const stamp=(name,draw)=>async c=>{const d=await load(c.file),f=await font(d),ps=d.getPages();ps.forEach((p,i)=>draw(p,i,f,c.v,ps.length));await save(d,c.base+'-'+name)};
+// draws each source page onto new sheets
+const sheets=async(src,order,cols,rows,w,h)=>{const o=await PDFDocument.create(),n=cols*rows;let page;for(let k=0;k<order.length;k++){if(k%n==0)page=o.addPage([w,h]);const i=order[k];if(i<0||!src.getPage(i).node.Contents())continue;const e=await o.embedPage(src.getPage(i)),cw=w/cols,ch=h/rows,s=Math.min(cw/e.width,ch/e.height);page.drawPage(e,{x:(k%cols)*cw+(cw-e.width*s)/2,y:h-(Math.floor(k%n/cols)+1)*ch+(ch-e.height*s)/2,xScale:s,yScale:s})}return o};
+const redraw=async(src,paint)=>{const o=await PDFDocument.create();for(const sp of src.getPages()){const{width:w,height:h}=sp.getSize(),e=sp.node.Contents()?await o.embedPage(sp):null;paint(o,e,w,h)}return o};
+const render=async(c,each,scale=1.5)=>{const pdf=await pdfjsLib.getDocument({data:await c.file.arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){setStatus(`Working on page ${i} of ${pdf.numPages}...`);const p=await pdf.getPage(i),vp=p.getViewport({scale}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;await each(cv,i,p.getViewport({scale:1}),pdf.numPages)}};
+const raster=(name,change)=>async c=>{const o=await PDFDocument.create();await render(c,async(cv,i,vp)=>{if(change)change(cv);const img=await o.embedJpg(cv.toDataURL('image/jpeg',.9));o.addPage([vp.width,vp.height]).drawImage(img,{x:0,y:0,width:vp.width,height:vp.height})});await save(o,c.base+'-'+name)};
+const texts=async c=>{const pdf=await pdfjsLib.getDocument({data:await c.file.arrayBuffer()}).promise,a=[];for(let i=1;i<=pdf.numPages;i++)a.push((await(await pdf.getPage(i)).getTextContent()).items.map(t=>t.str).join(' '));return a};
+const txtFile=(s,name,type='text/plain')=>downloadBlob(new Blob([s],{type:type+';charset=utf-8'}),name);
+const toBlob=(cv,type)=>new Promise(r=>cv.toBlob(r,type,.9));
+
+const reorder=(name,order)=>async c=>{const s=await load(c.file);await save(await pickPages(s,order(s.getPageCount())),c.base+'-'+name)};
+const filter=(cv,f)=>{const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;t.getContext('2d').drawImage(cv,0,0);const g=cv.getContext('2d');g.filter=f;g.drawImage(t,0,0);g.filter='none'};
+const paper=(name,draw)=>async c=>{const d=await PDFDocument.create();range(Math.min(100,Math.max(1,parseInt(c.v[0])||1))).forEach(()=>draw(d.addPage([595,842])));await save(d,name)};
+
+const X=[
+['odd','organize','Odd Pages','Keep pages 1, 3, 5…',subset('odd')(i=>i%2==0)],
+['even','organize','Even Pages','Keep pages 2, 4, 6…',subset('even')(i=>i%2==1)],
+['nofirst','organize','Remove First Page','Drop a cover page',subset('no-first')(i=>i>0)],
+['nolast','organize','Remove Last Page','Drop the final page',subset('no-last')((i,n)=>i<n-1)],
+['halves','organize','Split in Half','Two files in a ZIP',async c=>{const n=(await load(c.file)).getPageCount(),m=Math.ceil(n/2);await zipDocs(c,[range(m),range(n-m).map(i=>i+m)].filter(g=>g.length))}],
+['everyn','organize','Split Every N Pages','Equal parts in a ZIP',async c=>{const n=(await load(c.file)).getPageCount(),k=Math.max(1,parseInt(c.v[0])||1);await zipDocs(c,range(Math.ceil(n/k)).map(g=>range(Math.min(k,n-g*k)).map(i=>g*k+i)))},[['Pages per part',2]]],
+['blanks','organize','Insert Blank Pages','A blank after every page',async c=>{const d=await load(c.file);for(let i=d.getPageCount();i>0;i--){const{width,height}=d.getPage(i-1).getSize();d.insertPage(i,[width,height])}await save(d,c.base+'-blanks')}],
+['interleave','organize','Interleave Two PDFs','Mix front and back scans',async c=>{if(c.files.length!=2)throw Error('Choose exactly 2 PDFs together.');const[a,b]=await Promise.all(c.files.map(load)),o=await PDFDocument.create(),A=await o.copyPages(a,a.getPageIndices()),B=await o.copyPages(b,b.getPageIndices());range(Math.max(A.length,B.length)).forEach(i=>{A[i]&&o.addPage(A[i]);B[i]&&o.addPage(B[i])});await save(o,'interleaved')},[],'multi'],
+['spread','organize','Split Double Pages','Cut scanned spreads down the middle',async c=>{const s=await load(c.file),o=await PDFDocument.create();for(let i=0;i<s.getPageCount();i++)for(const side of[0,1]){const[p]=await o.copyPages(s,[i]),b=p.getCropBox();p.setCropBox(b.x+side*b.width/2,b.y,b.width/2,b.height);o.addPage(p)}await save(o,c.base+'-split-spreads')}],
+['2up','optimize','2 Pages per Sheet','Save paper when printing',async c=>{const s=await load(c.file);await save(await sheets(s,s.getPageIndices(),2,1,842,595),c.base+'-2up')}],
+['4up','optimize','4 Pages per Sheet','Compact handouts',async c=>{const s=await load(c.file);await save(await sheets(s,s.getPageIndices(),2,2,595,842),c.base+'-4up')}],
+['booklet','optimize','Booklet Maker','Print double-sided and fold',async c=>{const s=await load(c.file),n=s.getPageCount(),t=Math.ceil(n/4)*4,at=i=>i<n?i:-1,order=[];for(let i=0;i<t/2;i++)order.push(...(i%2?[at(i),at(t-1-i)]:[at(t-1-i),at(i)]));await save(await sheets(s,order,2,1,842,595),c.base+'-booklet')}],
+['margins','edit','Add Margins','White space around pages',async c=>{const m=Math.max(0,Number(c.v[0])||0);await save(await redraw(await load(c.file),(o,e,w,h)=>{const p=o.addPage([w+2*m,h+2*m]);e&&p.drawPage(e,{x:m,y:m})}),c.base+'-margins')},[['Margin (points)',36]]],
+['bg','edit','Background Colour','Tint every page',async c=>{const n=parseInt(c.v[0].slice(1),16),col=rgb((n>>16)/255,(n>>8&255)/255,(n&255)/255);await save(await redraw(await load(c.file),(o,e,w,h)=>{const p=o.addPage([w,h]);p.drawRectangle({x:0,y:0,width:w,height:h,color:col});e&&p.drawPage(e)}),c.base+'-background')},[['Colour','#fff8e1','color']]],
+['mirror','edit','Mirror Pages','Flip left to right',async c=>{await save(await redraw(await load(c.file),(o,e,w,h)=>{const p=o.addPage([w,h]);e&&p.drawPage(e,{x:w,y:0,xScale:-1})}),c.base+'-mirrored')}],
+['border','edit','Page Border','Frame every page',stamp('border',p=>{const{width,height}=p.getSize();p.drawRectangle({x:18,y:18,width:width-36,height:height-36,borderColor:gray,borderWidth:1.5})})],
+['bates','edit','Bates Numbering','Legal page references',stamp('bates',(p,i,f,v)=>{const t=v[0]+String((parseInt(v[1])||1)+i).padStart(6,'0');p.drawText(t,{x:p.getWidth()-f.widthOfTextAtSize(t,10)-24,y:18,size:10,font:f})}),[['Prefix','DOC-'],['Start at',1]]],
+['date','edit','Date Stamp','Add a date to each page',stamp('dated',(p,i,f,v)=>p.drawText(v[0],{x:24,y:p.getHeight()-24,size:11,font:f})),[['Date',new Date().toLocaleDateString('en-CA'),'date']]],
+['label','edit','Approval Stamp','APPROVED, PAID and more',stamp('stamped',(p,i,f,v)=>{if(i)return;const t=v[0],w=f.widthOfTextAtSize(t,28),x=p.getWidth()-w-48,y=p.getHeight()-64,color=rgb(.75,.1,.1);p.drawRectangle({x:x-10,y:y-10,width:w+20,height:44,borderColor:color,borderWidth:2.5});p.drawText(t,{x,y,size:28,font:f,color})}),[['Stamp text','APPROVED']]],
+['logo','edit','Logo Watermark','Faded image on each page',async c=>{const img=c.v[0];if(!img)throw Error('Choose a PNG or JPG logo.');const d=await load(c.file),b=await img.arrayBuffer(),e=img.type=='image/png'?await d.embedPng(b):await d.embedJpg(b);d.getPages().forEach(p=>{const w=p.getWidth()*.4,h=w*e.height/e.width;p.drawImage(e,{x:(p.getWidth()-w)/2,y:(p.getHeight()-h)/2,width:w,height:h,opacity:.2})});await save(d,c.base+'-logo')},[['Logo image','','file']]],
+['noannot','optimize','Remove Annotations','Delete comments and links',async c=>{const d=await load(c.file);d.getPages().forEach(p=>p.node.delete(PDFLib.PDFName.of('Annots')));await save(d,c.base+'-no-annotations')}],
+['invert','optimize','Invert Colours','Dark pages for easier reading',raster('inverted',cv=>{const g=cv.getContext('2d');g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height)})],
+['raster','optimize','Image-only PDF','Make text non-selectable',raster('image-only')],
+['noblank','optimize','Remove Blank Pages','Finds all-white pages',async c=>{const keep=[];await render(c,(cv,i)=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;for(let k=0;k<d.length;k+=4)if(d[k]+d[k+1]+d[k+2]<720){keep.push(i-1);break}},.5);await save(await pickPages(await load(c.file),keep),c.base+'-no-blanks')}],
+['webp','convert','PDF to WebP','Small web images in a ZIP',async c=>{const z=new JSZip();await render(c,async(cv,i)=>{const b=await toBlob(cv,'image/webp');z.file(`page-${i}.${b.type=='image/webp'?'webp':'png'}`,b)});downloadBlob(await z.generateAsync({type:'blob'}),c.base+'-webp.zip')}],
+['long','convert','PDF to Long Image','All pages in one PNG',async c=>{const a=[];await render(c,(cv,i,vp,n)=>{if(n>20)throw Error('Use 20 pages or fewer.');a.push(cv)},1);const o=document.createElement('canvas');o.width=Math.max(...a.map(x=>x.width));o.height=a.reduce((s,x)=>s+x.height,0);let y=0;for(const x of a){o.getContext('2d').drawImage(x,0,y);y+=x.height}downloadBlob(await toBlob(o,'image/png'),c.base+'.png')}],
+['html','convert','PDF to HTML','Plain text web page',async c=>{const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');txtFile('<!DOCTYPE html><meta charset="utf-8">'+(await texts(c)).map(t=>'<p>'+esc(t)+'</p>').join('\n'),c.base+'.html','text/html')}],
+['count','convert','PDF Word Count','Words and characters',async c=>{const s=(await texts(c)).join(' ');return`${s.split(/\s+/).filter(Boolean).length} words, ${s.length} characters`}],
+['find','convert','Find in PDF','Which pages have a word',async c=>{const q=c.v[0].trim().toLowerCase();if(!q)throw Error('Type a word to find.');const hit=(await texts(c)).flatMap((t,i)=>t.toLowerCase().includes(q)?[i+1]:[]);return hit.length?'Found on page '+hit.join(', '):'Not found (scanned pages cannot be searched).'},[['Word or phrase','']]],
+['info','convert','PDF Info','Pages, size and author',async c=>{const d=await load(c.file),{width,height}=d.getPage(0).getSize();return`${d.getPageCount()} pages · ${fmtSize(c.file.size)} · first page ${Math.round(width*.3528)} × ${Math.round(height*.3528)} mm · title: ${d.getTitle()||'none'} · author: ${d.getAuthor()||'none'}`}],
+['txt2pdf','convert','Text to PDF','Type or paste, then save',async c=>{const d=await PDFDocument.create(),f=await font(d),lines=[];for(const para of c.v[0].replace(/\t/g,' ').split(/\r?\n/)){let l='';for(const word of para.split(' ')){const t=l?l+' '+word:word;if(f.widthOfTextAtSize(t,12)>495&&l){lines.push(l);l=word}else l=t}lines.push(l)}let p;lines.forEach((l,i)=>{if(i%48==0)p=d.addPage([595,842]);p.drawText(l,{x:50,y:792-(i%48)*15.5,size:12,font:f})});await save(d,'text')},[['Your text','','textarea']],'none'],
+['newpdf','convert','Blank PDF','Create empty A4 pages',async c=>{const d=await PDFDocument.create();range(Math.min(500,Math.max(1,parseInt(c.v[0])||1))).forEach(()=>d.addPage([595,842]));await save(d,'blank')},[['Number of pages',1]],'none'],
+['swap','organize','Swap Page Pairs','2,1,4,3 order',reorder('swapped',n=>range(n).map(i=>i%2?i-1:i+1<n?i+1:i))],
+['lastfirst','organize','Last Page to Front','Move the back page forward',reorder('last-first',n=>[n-1,...range(n-1)])],
+['repeat','organize','Repeat Document','Several copies in one file',async c=>{const n=(await load(c.file)).getPageCount(),k=Math.min(50,Math.max(1,parseInt(c.v[0])||1));await reorder('repeated',()=>range(n*k).map(i=>i%n))(c)},[['Copies',2]]],
+['fixduplex','organize','Flip Even Pages','Fix upside-down backs',async c=>{const d=await load(c.file);d.getPages().forEach((p,i)=>{if(i%2)p.setRotation(degrees((p.getRotation().angle+180)%360))});await save(d,c.base+'-flipped')}],
+['cover','edit','Add Cover Page','A title page at the front',async c=>{const d=await load(c.file),f=await font(d),p=d.insertPage(0,[595,842]),t=c.v[0],s=Math.min(32,495/f.widthOfTextAtSize(t||' ',1));p.drawText(t,{x:(595-f.widthOfTextAtSize(t,s))/2,y:500,size:s,font:f});await save(d,c.base+'-cover')},[['Title','My Document']]],
+['tile','edit','Tiled Watermark','Repeat text across pages',stamp('tiled',(p,i,f,v)=>{for(let y=40;y<p.getHeight();y+=140)for(let x=20;x<p.getWidth();x+=200)p.drawText(v[0],{x,y,size:22,font:f,color:gray,opacity:.15,rotate:degrees(30)})}),[['Text','COPY']]],
+['signline','edit','Signature Line','Sign and date space, last page',stamp('sign-line',(p,i,f,v,n)=>{if(i<n-1)return;p.drawText('Signature: ______________________    Date: ____________',{x:40,y:48,size:12,font:f})})],
+['notes','edit','Note Space','Blank column for writing',async c=>{await save(await redraw(await load(c.file),(o,e,w,h)=>{const p=o.addPage([w+180,h]);e&&p.drawPage(e)}),c.base+'-note-space')}],
+['9up','optimize','9 Pages per Sheet','Thumbnail handouts',async c=>{const s=await load(c.file);await save(await sheets(s,s.getPageIndices(),3,3,595,842),c.base+'-9up')}],
+['sepia','optimize','Sepia Tone','Warm, easy-on-eyes pages',raster('sepia',cv=>filter(cv,'sepia(1)'))],
+['darken','optimize','Darken Faded Scan','Make faint text clearer',raster('darkened',cv=>filter(cv,'contrast(1.5) brightness(.92)'))],
+['brighten','optimize','Brighten Pages','Lighten dark scans',raster('brightened',cv=>filter(cv,'brightness(1.25)'))],
+['lined','convert','Lined Paper','Printable ruled sheets',paper('lined',p=>{for(let y=60;y<780;y+=24)p.drawLine({start:{x:40,y},end:{x:555,y},thickness:.5,color:gray})}),[['Number of pages',1]],'none'],
+['graph','convert','Graph Paper','Printable square grid',paper('graph',p=>{for(let x=40;x<=554;x+=14.17)p.drawLine({start:{x,y:40},end:{x,y:805},thickness:.3,color:gray});for(let y=40;y<=806;y+=14.17)p.drawLine({start:{x:40,y},end:{x:550,y},thickness:.3,color:gray})}),[['Number of pages',1]],'none'],
+['md','convert','PDF to Markdown','Text with page headings',async c=>txtFile((await texts(c)).map((t,i)=>`## Page ${i+1}\n\n${t}`).join('\n\n'),c.base+'.md')],
+['sizes','convert','Page Size Report','Dimensions of every page',async c=>(await load(c.file)).getPages().map((p,i)=>`Page ${i+1}: ${Math.round(p.getWidth()*.3528)} × ${Math.round(p.getHeight()*.3528)} mm`).join(' | ')]
+];
+
+function start([id,cat,name,desc,run,opts=[],need]){
+  toolGrid.style.display=heroControls.style.display=noResults.style.display='none';
+  workspace.classList.add('active');wsBody.innerHTML='';clearStatus();wsTitle.textContent=name;wsDesc.textContent=desc;
+  let files=[];
+  const box=document.createElement('div');box.className='controls';
+  const els=opts.map(([label,val,type])=>{const w=document.createElement('div');w.className='field';w.innerHTML=`<label>${label}</label>`;const e=document.createElement(type=='textarea'?'textarea':'input');if(type!='textarea')e.type=type||(typeof val=='number'?'number':'text');else e.rows=10;if(type=='file')e.accept='image/png,image/jpeg';else e.value=val;e.setAttribute('aria-label',label);w.append(e);box.append(w);return e});
+  const bar=document.createElement('div');bar.className='actions-bar';const b=document.createElement('button');b.className='btn btn-primary';b.textContent=name;bar.append(b);
+  if(need!='none'){const dz=createDropzone(need?'Choose 2 PDFs':'Drop a PDF here','Stays on your device','application/pdf',!!need,f=>{files=f;setStatus('Ready: '+f.map(x=>x.name).join(', '))});wsBody.append(dz)}
+  wsBody.append(box,bar);
+  b.onclick=async()=>{if(need!='none'&&!files.length)return setStatus('Choose a PDF first.','error');b.disabled=true;setStatus('Working...');
+    try{const msg=await run({file:files[0],files,base:files[0]?stripExt(files[0].name):'document',v:els.map(e=>e.type=='file'?e.files[0]:e.value)});setStatus(msg||'Done. Your file has downloaded.','success')}
+    catch(e){setStatus('Could not finish: '+e.message,'error')}b.disabled=false};
+  window.scrollTo({top:0});
+}
+const original=window.openTool;
+window.openTool=(id,preset)=>{const t=X.find(x=>x[0]===id);t?start(t):original(id,preset)};
+X.forEach(t=>{const[id,cat,name,desc]=t,b=document.createElement('button');b.type='button';b.className='tool-card';b.dataset.cat=cat;b.dataset.search=(name+' '+desc).toLowerCase();b.innerHTML=`<div class="tool-visual"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 15h8M12 11v8"/></svg></div><h2>${name}</h2><p>${desc}</p>`;b.onclick=()=>window.openTool(id);toolGrid.append(b)});
+const total=toolGrid.querySelectorAll('.tool-card').length;
+document.querySelector('.pill[data-cat="all"]').textContent=`All Tools (${total})`;
+searchInput.placeholder=`Search ${total} PDF tools`;
+const p=document.querySelector('.privacy p');if(p)p.textContent=p.textContent.replace('24',total);
+})();
+</script>
+<footer class="iff-footer no-print">
+  <div class="iff-footer-inner">
+    <div class="iff-footer-top">
+      <a href="/" class="iff-footer-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+      <p class="iff-footer-note">Free browser-based tools. No sign-up, no paid APIs, local processing.</p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <ul class="iff-footer-links"><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li><li><a href="/quote-generator/">Quote Generator</a></li><li><a href="/free-estimator/">Free Estimator</a></li><li><a href="/business-card-maker/">Business Cards</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li></ul>
+    </nav>
+    <p class="iff-footer-copy">&copy; 2026 idoitforfree.com. All rights reserved.</p>
+  </div>
+</footer>
+<script id="iff-shared-js">
+
+(function () {
+    var menuBtn = document.getElementById('iffMenuBtn');
+    var navLinks = document.getElementById('iffNavLinks');
+    var moreBtn = document.getElementById('iffMoreBtn');
+    var moreMenu = document.getElementById('iffMoreMenu');
+    if (!menuBtn || !navLinks) return;
+
+    function closeMore() {
+        if (moreBtn && moreMenu) {
+            moreMenu.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function closeMobile() {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = moreMenu.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', String(open));
+        });
+    }
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            closeMore();
+            closeMobile();
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.iff-topbar')) {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            closeMobile();
+        }
+    });
+})();
 
 </script>
 </body>
