@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<title>Free Business Card Maker — Designer Styles, Textures &amp; Print PDF | I Do It For Free</title>
+<meta name="description" content="Create executive, Apple-inspired, textured paper, linen, dot-grid, foil, and editorial business cards with open-source fonts, custom sizes, logo upload, and color-accurate local PDF export.">
+<link rel="canonical" href="https://idoitforfree.com/business-card-maker/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://idoitforfree.com/business-card-maker/">
+<meta property="og:site_name" content="I Do It For Free">
+<meta property="og:title" content="Free Business Card Maker — Designer Styles &amp; Textured Surfaces">
+<meta property="og:description" content="Executive keynote, textured cotton, linen weave, architectural grid, and dark aluminum business cards with 100% local processing.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Business Card Maker — Designer Styles &amp; Textures">
+<meta name="twitter:description" content="High-craft business cards with open-source fonts, zero sign-up, and print-ready PDF sheets.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Studio Card — Free Business Card Maker",
+      "url": "https://idoitforfree.com/business-card-maker/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+      "publisher": { "@type": "Organization", "name": "I Do It For Free", "url": "https://idoitforfree.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://idoitforfree.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Business Card Maker", "item": "https://idoitforfree.com/business-card-maker/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@500;600;700&family=Merriweather:wght@400;700&family=Outfit:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#111827;--bg-card:#ffffff;--ink-card:#111827;--muted-card:#6b7280;
+  --ui-bg:#f5f5f7;--ui-surface:#ffffff;--ui-ink:#111827;--ui-muted:#6b7280;--ui-line:#e5e7eb;
+  --card-w:3.5in;--card-h:2in;--card-font:'Inter',-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ui-line);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:40}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-mark{width:2.1rem;height:2.1rem;border-radius:.6rem;background:#111827;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.brand h1{font-size:1rem;margin:0;font-weight:700;letter-spacing:-.02em}
+.brand p{font-size:.72rem;color:var(--ui-muted);margin:1px 0 0}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.layout{max-width:1520px;margin:1.25rem auto;padding:0 1.25rem;display:grid;grid-template-columns:368px minmax(0,1fr);gap:1.25rem;align-items:start}
+.panel{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:14px;padding:1.15rem}
+.section{border-top:1px solid var(--ui-line);padding-top:.9rem;margin-top:.9rem}
+.section:first-child{border-top:0;padding-top:0;margin-top:0}
+.section-title{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted);margin:0 0 .5rem;display:flex;justify-content:space-between}
+label{display:block;font-size:.73rem;font-weight:600;color:#374151;margin:.48rem 0 .2rem}
+input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:8px;padding:.5rem .65rem;font:inherit;font-size:.81rem;color:var(--ui-ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+textarea{resize:vertical;min-height:48px}
+input[type=color]{padding:2px;height:34px;cursor:pointer}
+input[type=range]{padding:0;border:0;box-shadow:none;accent-color:#111827}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+button{border:0;border-radius:8px;padding:.52rem .85rem;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;background:#111827;color:#fff}
+button:hover{opacity:.92}
+button.secondary{background:#f3f4f6;color:#111827;border:1px solid #e5e7eb}
+button.ghost{background:#fff;color:#111827;border:1px solid #d1d5db}
+button.danger{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+button.small{padding:.36rem .62rem;font-size:.72rem}
+
+.filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.45rem}
+.pill{background:#f3f4f6;color:#374151;font-size:.68rem;font-weight:600;padding:4px 8px;border-radius:999px}
+.pill.active{background:#111827;color:#fff}
+
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.swatch{width:22px;height:22px;border-radius:999px;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.swatch.active{box-shadow:0 0 0 2px #111827}
+
+.toggle{display:flex;align-items:center;justify-content:space-between;background:#f9fafb;border:1px solid var(--ui-line);border-radius:8px;padding:.45rem .65rem;margin-top:.45rem;font-size:.75rem;font-weight:600;color:#374151}
+.toggle input{width:15px;height:15px;accent-color:#111827;cursor:pointer}
+
+.print-tip{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:.55rem .85rem;font-size:.76rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Stage */
+.stage-panel{background:#eceef2;padding:1.35rem;min-height:560px}
+.stage-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:1rem;font-size:.78rem;color:var(--ui-muted)}
+.stage-meta strong{color:var(--ui-ink)}
+.cards-row{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center;padding:12px 0}
+.card-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.card-col span{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-muted)}
+
+/* Refined Print-Grade Card */
+.card{
+  width:var(--card-w);height:var(--card-h);
+  background-color:var(--bg-card);color:var(--ink-card);
+  font-family:var(--card-font);
+  position:relative;overflow:hidden;
+  border-radius:3px;
+  box-shadow:0 18px 40px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.06);
+  padding:.26in .28in;
+  display:flex;flex-direction:column;justify-content:space-between;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.card > *{position:relative;z-index:1}
+.card.guides::after{content:"";position:absolute;inset:.12in;border:.75pt dashed rgba(15,23,42,.22);pointer-events:none;z-index:5}
+.card.dark.guides::after{border-color:rgba(255,255,255,.28)}
+
+/* Surface textures */
+.tex-none{}
+.tex-cotton{background-image:radial-gradient(rgba(17,24,39,.07) .75px,transparent .75px),radial-gradient(rgba(17,24,39,.045) .55px,transparent .55px);background-size:6px 6px,11px 11px;background-position:0 0,3px 4px}
+.tex-linen{background-image:repeating-linear-gradient(0deg,rgba(17,24,39,.055) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(17,24,39,.055) 0 1px,transparent 1px 4px)}
+.tex-dots{background-image:radial-gradient(rgba(17,24,39,.18) .9px,transparent .9px);background-size:9px 9px}
+.tex-grid{background-image:linear-gradient(rgba(17,24,39,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.1) 1px,transparent 1px);background-size:12px 12px}
+.tex-aluminum{background-image:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%,rgba(255,255,255,.1) 75%,rgba(255,255,255,0) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.tex-foil{background-image:linear-gradient(135deg,rgba(234,179,8,.28) 0%,rgba(255,255,255,.08) 45%,rgba(180,130,30,.28) 100%)}
+.tex-wave{background-image:radial-gradient(circle at 100% 0%,rgba(56,189,248,.26) 0%,transparent 58%)}
+
+.card.dark .tex-cotton,.card.dark.tex-cotton{background-image:radial-gradient(rgba(255,255,255,.08) .75px,transparent .75px),radial-gradient(rgba(255,255,255,.05) .55px,transparent .55px)}
+.card.dark.tex-linen{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.065) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.065) 0 1px,transparent 1px 4px)}
+.card.dark.tex-dots{background-image:radial-gradient(rgba(255,255,255,.2) .9px,transparent .9px)}
+.card.dark.tex-grid{background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px)}
+
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.c-logo{object-fit:cover;flex-shrink:0}
+.c-name{font-size:12.5pt;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+.c-role{font-size:7.2pt;font-weight:500;color:var(--muted-card);margin-top:2px}
+.c-org{font-size:7.6pt;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.c-lines{font-size:6.8pt;line-height:1.48;color:var(--muted-card)}
+
+/* Layout families */
+.card.l-plain{border:1px solid rgba(15,23,42,.08)}
+.card.l-hairline{border-top:2.5pt solid var(--accent)}
+.card.l-editorial .c-name{font-size:15.2pt;font-weight:700;letter-spacing:-.01em}
+.card.l-center{align-items:center;text-align:center;justify-content:center;gap:6px}
+.card.l-center .c-top{flex-direction:column;align-items:center;gap:4px}
+.card.l-leftbar{padding-left:.36in}
+.card.l-leftbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.07in;background-color:var(--accent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card.l-colorblock{padding:0;flex-direction:row}
+.card.l-colorblock .cb-rail{width:34%;background-color:var(--accent);color:#fff;padding:.24in .2in;display:flex;flex-direction:column;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card.l-colorblock .cb-main{width:66%;padding:.24in .26in;display:flex;flex-direction:column;justify-content:space-between}
+.card.l-colorblock .c-org{color:#fff}
+.card.l-fullcolor{background-color:var(--accent);color:#fff;--ink-card:#fff;--muted-card:rgba(255,255,255,.84);--accent:#fff}
+.card.l-dark{background-color:#111827;color:#f9fafb;--ink-card:#f9fafb;--muted-card:#9ca3af}
+.card.l-paper{background-color:#faf8f5;color:#1c1917;--ink-card:#1c1917;--muted-card:#78716c}
+.card.l-keynote{background-color:#000000;color:#f5f5f7;--ink-card:#f5f5f7;--muted-card:#a1a1a6;border:1px solid rgba(255,255,255,.12)}
+.card.l-keynote .c-org{color:#f5f5f7;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.card.l-keynote .c-name{font-size:14pt;font-weight:600;letter-spacing:-.025em}
+.card.l-swiss{border-top:3pt solid var(--accent);padding-top:.22in}
+.card.l-swiss .c-top{border-bottom:.5pt solid rgba(15,23,42,.14);padding-bottom:6px}
+
+/* Back layouts */
+.card.back-plain{align-items:center;justify-content:center;text-align:center;gap:6px;border:1px solid rgba(15,23,42,.08)}
+.card.back-accent{background-color:var(--accent);color:#fff;--ink-card:#fff;--muted-card:rgba(255,255,255,.84);align-items:center;justify-content:center;text-align:center;gap:6px}
+.card.back-dark{background-color:#111827;color:#f9fafb;--ink-card:#f9fafb;--muted-card:#9ca3af;align-items:center;justify-content:center;text-align:center;gap:6px}
+.card.back-keynote{background-color:#000000;color:#f5f5f7;--ink-card:#f5f5f7;--muted-card:#a1a1a6;align-items:center;justify-content:center;text-align:center;gap:6px}
+.card.back-paper{background-color:#faf8f5;color:#1c1917;--ink-card:#1c1917;--muted-card:#78716c;align-items:center;justify-content:center;text-align:center;gap:6px}
+.back-title{font-size:12pt;font-weight:700;letter-spacing:-.01em}
+.back-sub{font-size:7.2pt;color:var(--muted-card);max-width:82%}
+
+.seo-strip{max-width:1520px;margin:0 auto 2rem;padding:0 1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.seo-box{background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:1rem 1.2rem}
+.seo-box h2{font-size:.86rem;margin:0 0 .3rem}
+.seo-box p,.seo-box li{font-size:.78rem;color:var(--ui-muted);margin:0}
+.seo-box ol{padding-left:1.1rem;margin:0}
+
+.print-sheet{display:none}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.seo-strip{grid-template-columns:1fr}}
+@media print{
+  @page{margin:.35in;size:letter portrait}
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff!important}
+  .topbar,.layout,.seo-strip{display:none!important}
+  .print-sheet{display:grid!important;grid-template-columns:repeat(2,auto);gap:.16in;justify-content:center}
+  .print-sheet .card{box-shadow:none!important;border:.5pt solid rgba(15,23,42,.18)}
+  .print-sheet .card.guides::after{display:none}
+}
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important}}
+</style>
+<style id="iff-shared-css">
+
+/* ==========================================================================
+   idoitforfree.com — Shared Master Header, 5-Color Wordmark & Footer
+   Namespaced with .iff- so page tool styles never collide.
+   ========================================================================== */
+.iff-skip {
+    position: absolute;
+    top: -120px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.65rem 1.1rem;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.iff-skip:focus {
+    top: 0.75rem;
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-topbar,
+.iff-topbar *,
+.iff-topbar *::before,
+.iff-topbar *::after,
+.iff-footer,
+.iff-footer *,
+.iff-footer *::before,
+.iff-footer *::after {
+    box-sizing: border-box;
+}
+
+.iff-topbar {
+    color-scheme: light;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba(245, 245, 247, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.10);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+}
+
+.iff-topbar-inner {
+    max-width: 1200px;
+    height: 62px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.iff-brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.45rem;
+    margin-left: -0.45rem;
+    border-radius: 10px;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.iff-brand:hover {
+    opacity: 0.85;
+}
+.iff-brand:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Distinct WCAG AA+ colors so "idoitforfree" reads clearly as "i do it for free" */
+.iff-wm-i    { color: #0066cc; margin-right: 0.04em; }
+.iff-wm-do   { color: #137a52; margin-right: 0.04em; }
+.iff-wm-it   { color: #c9342b; margin-right: 0.04em; }
+.iff-wm-for  { color: #a85200; margin-right: 0.04em; }
+.iff-wm-free { color: #6941c6; }
+.iff-wm-com  { color: #515158; font-weight: 600; font-size: 0.94em; }
+
+.iff-nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.iff-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.iff-nav-links > li > a,
+.iff-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #515158;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 0.46rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.iff-nav-links > li > a:hover,
+.iff-more-btn:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.06);
+}
+
+.iff-nav-links > li > a.iff-active,
+.iff-nav-links > li > a[aria-current="page"],
+.iff-more-btn.iff-active,
+.iff-more-btn[aria-expanded="true"] {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.09);
+}
+
+.iff-nav-links a:focus-visible,
+.iff-more-btn:focus-visible,
+.iff-menu-btn:focus-visible,
+.iff-footer a:focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+.iff-more-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+.iff-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.iff-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 950;
+}
+.iff-dropdown.open {
+    display: block;
+}
+.iff-dropdown a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #3a3a40;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iff-dropdown a:hover {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+.iff-dropdown a.iff-active,
+.iff-dropdown a[aria-current="page"] {
+    background: rgba(0, 113, 227, 0.10);
+    color: #0066cc;
+}
+
+.iff-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    background: #ffffff;
+    color: #1d1d1f;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.iff-menu-btn:hover {
+    background: #f5f5f7;
+}
+
+/* Shared Footer */
+.iff-footer {
+    color-scheme: light;
+    width: 100%;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(29, 29, 31, 0.10);
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+.iff-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+.iff-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.iff-footer-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.iff-footer-note {
+    font-size: 0.84rem;
+    color: #515158;
+    margin: 0;
+}
+.iff-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.iff-footer-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #515158;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.iff-footer-links a:hover {
+    color: #1d1d1f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.iff-footer-copy {
+    font-size: 0.82rem;
+    color: #515158;
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+}
+
+/* Prevent double sticky headers colliding on tool pages */
+div.topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+/* Responsive mobile navigation */
+@media (max-width: 900px) {
+    .iff-menu-btn {
+        display: inline-flex;
+    }
+    .iff-nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .iff-nav-links.open {
+        display: flex;
+    }
+    .iff-nav-links > li > a {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .iff-more-btn {
+        display: none;
+    }
+    .iff-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        position: static;
+        box-shadow: none;
+        border: 0;
+        border-top: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 0;
+        background: transparent;
+        padding: 0.45rem 0 0;
+        margin-top: 0.25rem;
+    }
+    .iff-dropdown a {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iff-topbar *, .iff-footer * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .iff-topbar, .iff-footer, .iff-skip {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+<body>
+<a href="#main-content" class="iff-skip">Skip to main content</a>
+<header class="iff-topbar no-print" role="banner">
+  <div class="iff-topbar-inner">
+    <a href="/" class="iff-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+    <div class="iff-nav-wrap">
+      <button class="iff-menu-btn" id="iffMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="iffNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="iff-nav-links" id="iffNavLinks">
+          <li><a href="/">Home</a></li><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoices</a></li><li><a href="/quote-generator/">Quotes</a></li><li><a href="/free-estimator/">Estimator</a></li>
+          <li>
+            <button type="button" class="iff-more-btn iff-active" id="iffMoreBtn" aria-expanded="false" aria-controls="iffMoreMenu">
+              <span>More Tools</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="iff-dropdown" id="iffMoreMenu" aria-label="More free tools">
+              <li><a href="/business-card-maker/" class="iff-active" aria-current="page">Business Card Maker</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BC</div>
+    <div>
+      <h1>Free Business Card Maker</h1>
+      <p>38 designer templates · Keynote, textures &amp; open-source fonts · Color-accurate PDF</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="secondary small" id="print8Btn">Print 8-Up Fronts</button>
+    <button type="button" class="ghost small" id="printPairBtn">Print Front &amp; Back</button>
+    <button type="button" class="small" id="savePdfBtn">Save PDF</button>
+  </div>
+</div>
+
+<main id="main-content" class="layout">
+  <aside class="panel" aria-label="Card editor">
+    <div class="section">
+      <div class="section-title"><span>1. Template (38 Designs)</span><span id="tplCount">38</span></div>
+      <div class="filters" id="filters">
+        <button type="button" class="pill active" data-cat="All">All</button>
+        <button type="button" class="pill" data-cat="Executive">Executive</button>
+        <button type="button" class="pill" data-cat="Textured">Textured</button>
+        <button type="button" class="pill" data-cat="Plain">Plain</button>
+        <button type="button" class="pill" data-cat="Editorial">Editorial</button>
+        <button type="button" class="pill" data-cat="Color">Color</button>
+        <button type="button" class="pill" data-cat="Dark">Dark</button>
+      </div>
+      <label for="tplSelect">Industry &amp; designer style</label>
+      <select id="tplSelect"></select>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>2. Surface Texture, Size &amp; Fonts</span></div>
+      <div class="grid2">
+        <div>
+          <label for="texSelect">Paper / finish texture</label>
+          <select id="texSelect">
+            <option value="tex-none">Smooth matte</option>
+            <option value="tex-cotton">Cotton rag grain</option>
+            <option value="tex-linen">Linen weave</option>
+            <option value="tex-dots">Architectural dot grid</option>
+            <option value="tex-grid">Drafting grid</option>
+            <option value="tex-aluminum">Brushed anodized</option>
+            <option value="tex-foil">Warm gold sheen</option>
+            <option value="tex-wave">Soft ambient glow</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardSize">Size</label>
+          <select id="cardSize">
+            <option value="3.5in|2in">US / CA (3.5" × 2")</option>
+            <option value="85mm|55mm">EU / UK (85 × 55 mm)</option>
+            <option value="2.5in|2.5in">Square (2.5" × 2.5")</option>
+            <option value="2in|3.5in">Vertical (2" × 3.5")</option>
+            <option value="90mm|55mm">AU / NZ (90 × 55 mm)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="fontCat">Font category</label>
+          <select id="fontCat">
+            <option value="all">All open-source (14)</option>
+            <option value="sans">Sans-Serif</option>
+            <option value="serif">Editorial Serif</option>
+            <option value="mono">Monospace</option>
+            <option value="display">Display &amp; Script</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardFont">Open-source typeface</label>
+          <select id="cardFont">
+            <optgroup label="Sans-Serif">
+              <option value="'Inter',sans-serif" data-cat="sans">Inter</option>
+              <option value="'DM Sans',sans-serif" data-cat="sans">DM Sans</option>
+              <option value="'Plus Jakarta Sans',sans-serif" data-cat="sans">Plus Jakarta Sans</option>
+              <option value="'IBM Plex Sans',sans-serif" data-cat="sans">IBM Plex Sans</option>
+              <option value="'Space Grotesk',sans-serif" data-cat="sans">Space Grotesk</option>
+              <option value="'Outfit',sans-serif" data-cat="sans">Outfit</option>
+            </optgroup>
+            <optgroup label="Editorial Serif">
+              <option value="'Cormorant Garamond',serif" data-cat="serif">Cormorant Garamond</option>
+              <option value="'Playfair Display',serif" data-cat="serif">Playfair Display</option>
+              <option value="'Lora',serif" data-cat="serif">Lora</option>
+              <option value="'Libre Baskerville',serif" data-cat="serif">Libre Baskerville</option>
+              <option value="'Merriweather',serif" data-cat="serif">Merriweather</option>
+            </optgroup>
+            <optgroup label="Monospace">
+              <option value="'IBM Plex Mono',monospace" data-cat="mono">IBM Plex Mono</option>
+            </optgroup>
+            <optgroup label="Display &amp; Script">
+              <option value="'Fraunces',serif" data-cat="display">Fraunces</option>
+              <option value="'Pacifico',cursive" data-cat="display">Pacifico</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div><label for="accentPick">Accent</label><input type="color" id="accentPick" value="#111827"></div>
+        <div><label for="bgPick">Surface</label><input type="color" id="bgPick" value="#000000"></div>
+        <div><label for="inkPick">Text</label><input type="color" id="inkPick" value="#f5f5f7"></div>
+      </div>
+      <div class="swatches" id="swatches">
+        <button type="button" class="swatch active" style="background:#111827" data-c="#111827" aria-label="Charcoal"></button>
+        <button type="button" class="swatch" style="background:#0f766e" data-c="#0f766e" aria-label="Teal"></button>
+        <button type="button" class="swatch" style="background:#1d4ed8" data-c="#1d4ed8" aria-label="Cobalt"></button>
+        <button type="button" class="swatch" style="background:#1e3a8a" data-c="#1e3a8a" aria-label="Navy"></button>
+        <button type="button" class="swatch" style="background:#047857" data-c="#047857" aria-label="Emerald"></button>
+        <button type="button" class="swatch" style="background:#9a3412" data-c="#9a3412" aria-label="Terracotta"></button>
+        <button type="button" class="swatch" style="background:#5b21b6" data-c="#5b21b6" aria-label="Plum"></button>
+        <button type="button" class="swatch" style="background:#9d174d" data-c="#9d174d" aria-label="Rosewood"></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>3. Logo / Photo</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="file" id="logoFile" accept="image/*" hidden>
+        <button type="button" class="ghost small" id="logoBtn">Upload image</button>
+        <button type="button" class="danger small" id="logoClear" hidden>Remove</button>
+      </div>
+      <div class="grid2">
+        <div><label for="logoSize">Size: <span id="logoSizeLbl">34</span>px</label><input type="range" id="logoSize" min="20" max="64" value="34"></div>
+        <div><label for="logoRadius">Shape</label><select id="logoRadius"><option value="6px">Soft square</option><option value="999px">Circle</option><option value="0px">Sharp</option></select></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>4. Contact Details</span></div>
+      <div class="grid2">
+        <div><label for="fName">Name</label><input id="fName"></div>
+        <div><label for="fRole">Title</label><input id="fRole"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="fOrg">Company</label><input id="fOrg"></div>
+        <div><label for="fPhone">Phone</label><input id="fPhone"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="fEmail">Email</label><input id="fEmail"></div>
+        <div><label for="fWeb">Website</label><input id="fWeb"></div>
+      </div>
+      <label for="fLoc">Location</label><input id="fLoc">
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>5. Back Side &amp; Guides</span></div>
+      <label for="fTag">Back tagline</label><textarea id="fTag"></textarea>
+      <div class="grid2">
+        <div>
+          <label for="backTheme">Back finish</label>
+          <select id="backTheme">
+            <option value="back-keynote">Keynote Black</option>
+            <option value="back-plain">Plain White</option>
+            <option value="back-paper">Warm Paper</option>
+            <option value="back-accent">Solid Accent</option>
+            <option value="back-dark">Obsidian Dark</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <label class="toggle" style="width:100%;margin:0"><span>Safe guides</span><input type="checkbox" id="guidesChk" checked></label>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="panel stage-panel" aria-label="Live preview">
+    <div class="print-tip">
+      <span><strong>PDF Tip:</strong> In the print dialog, check <strong>Background graphics</strong> so dark fills, colors, and textures export cleanly.</span>
+    </div>
+    <div class="stage-meta">
+      <div><strong id="activeName">Keynote Black — CEO Minimal</strong> · <span id="activeSize">3.5" × 2"</span> · <span id="activeFontLbl">Inter</span></div>
+      <span>100% local · Zero uploads</span>
+    </div>
+    <div class="cards-row">
+      <div class="card-col"><span>Front</span><div id="frontSlot"></div></div>
+      <div class="card-col"><span>Back</span><div id="backSlot"></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+<section class="seo-strip">
+  <article class="seo-box">
+    <h2>How to print</h2>
+    <ol>
+      <li>Pick a designer template, paper texture, and font.</li>
+      <li>Click <strong>Save PDF</strong>, <strong>Print 8-Up Fronts</strong>, or <strong>Print Front &amp; Back</strong>.</li>
+      <li>Enable <strong>Background graphics</strong> and print at 100% scale.</li>
+    </ol>
+  </article>
+  <article class="seo-box">
+    <h2>Designer finishes</h2>
+    <p>Keynote black, brushed aluminum, cotton rag, linen weave, architectural dots, drafting grids, and warm gold sheen.</p>
+  </article>
+  <article class="seo-box">
+    <h2>Private by design</h2>
+    <p>All customization and PDF exports run locally in your browser with no sign-up or server uploads.</p>
+  </article>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+let logoSrc='', printMode='8up';
+
+const templates=[
+  {id:'k1',cat:'Executive',name:'Keynote Black — CEO Minimal',layout:'l-keynote',tex:'tex-none',color:'#f5f5f7',bg:'#000000',ink:'#f5f5f7',font:"'Inter',sans-serif",nameV:'Jordan Patel',role:'Chief Executive Officer',org:'Cupertino Labs',phone:'+1 (408) 555-0190',email:'jordan@cupertinolabs.example',web:'cupertinolabs.example',loc:'Cupertino, CA',tag:'Think different. Ship quietly.'},
+  {id:'k2',cat:'Executive',name:'Titanium Matte — Hardware Lead',layout:'l-keynote',tex:'tex-aluminum',color:'#a1a1aa',bg:'#18181b',ink:'#f4f4f5',font:"'Inter',sans-serif",nameV:'Maya Lin',role:'VP, Industrial Design',org:'FormFactor Studio',phone:'(416) 555-0148',email:'maya@formfactor.example',web:'formfactor.example',loc:'Toronto, ON',tag:'Precision in every millimeter.'},
+  {id:'k3',cat:'Executive',name:'Studio White — Product Keynote',layout:'l-plain',tex:'tex-wave',color:'#0071e3',bg:'#ffffff',ink:'#1d1d1f',font:"'Inter',sans-serif",nameV:'Alex Morgan',role:'Head of Product',org:'Northbridge',phone:'(905) 555-0110',email:'alex@northbridge.example',web:'northbridge.example',loc:'Brampton, ON',tag:'Designed for clarity.'},
+  {id:'k4',cat:'Executive',name:'Swiss Grid — Design Director',layout:'l-swiss',tex:'tex-grid',color:'#111827',bg:'#ffffff',ink:'#111827',font:"'IBM Plex Sans',sans-serif",nameV:'Hannah Kim',role:'Design Director',org:'Grid & Type',phone:'(416) 555-0151',email:'hannah@gridtype.example',web:'gridtype.example',loc:'Toronto, ON',tag:'Order, proportion, restraint.'},
+  {id:'k5',cat:'Executive',name:'Obsidian Glow — AI Founder',layout:'l-dark',tex:'tex-wave',color:'#38bdf8',bg:'#0b0f19',ink:'#f8fafc',font:"'Plus Jakarta Sans',sans-serif",nameV:'Devon Brooks',role:'Founder & CTO',org:'CloudPulse',phone:'(416) 555-0188',email:'devon@cloudpulse.example',web:'cloudpulse.example',loc:'Toronto, ON',tag:'Local-first intelligence.'},
+  {id:'k6',cat:'Executive',name:'Founder Note — Editorial Serif',layout:'l-editorial',tex:'tex-cotton',color:'#111827',bg:'#faf8f5',ink:'#111827',font:"'Cormorant Garamond',serif",nameV:'Claire Bennett',role:'Managing Partner',org:'Sterling & Vance',phone:'(416) 555-0174',email:'cbennett@sterlingvance.example',web:'sterlingvance.example',loc:'Toronto, ON',tag:'Counsel with conviction.'},
+  {id:'k7',cat:'Executive',name:'Monolith — Venture Partner',layout:'l-keynote',tex:'tex-none',color:'#e4e4e7',bg:'#09090b',ink:'#fafafa',font:"'Space Grotesk',sans-serif",nameV:'Marcus Reid',role:'General Partner',org:'Monolith Capital',phone:'(416) 555-0169',email:'mreid@monolith.example',web:'monolith.example',loc:'Toronto, ON',tag:'Backing enduring builders.'},
+  {id:'k8',cat:'Executive',name:'Quiet Aluminum — Studio Lead',layout:'l-plain',tex:'tex-aluminum',color:'#334155',bg:'#f1f5f9',ink:'#0f172a',font:"'DM Sans',sans-serif",nameV:'Samira Chen',role:'Principal',org:'Kinetix Lab',phone:'(416) 555-0139',email:'samira@kinetixlab.example',web:'kinetixlab.example',loc:'Toronto, ON',tag:'Systems over noise.'},
+  {id:'t1',cat:'Textured',name:'Cotton Rag — Warm Ivory',layout:'l-paper',tex:'tex-cotton',color:'#1c1917',bg:'#faf8f5',ink:'#1c1917',font:"'Lora',serif",nameV:'Owen Gallagher',role:'Architect',org:'Northline Studio',phone:'(905) 555-0122',email:'owen@northlinestudio.example',web:'northlinestudio.example',loc:'Toronto, ON',tag:'Tactile spaces.'},
+  {id:'t2',cat:'Textured',name:'Linen Weave — Atelier',layout:'l-hairline',tex:'tex-linen',color:'#78350f',bg:'#fdfbf7',ink:'#292524',font:"'Playfair Display',serif",nameV:'Marco Rossi',role:'Roaster',org:'Roast & Crumb',phone:'(905) 555-0136',email:'hello@roastcrumb.example',web:'roastcrumb.example',loc:'Brampton, ON',tag:'Small-batch craft.'},
+  {id:'t3',cat:'Textured',name:'Dot Grid — Product Studio',layout:'l-plain',tex:'tex-dots',color:'#0f766e',bg:'#ffffff',ink:'#111827',font:"'IBM Plex Mono',monospace",nameV:'Rohan Desai',role:'Systems Architect',org:'PeakMotion',phone:'(905) 555-0166',email:'rohan@peakmotion.example',web:'peakmotion.example',loc:'Brampton, ON',tag:'Measured in millimeters.'},
+  {id:'t4',cat:'Textured',name:'Drafting Grid — Engineering',layout:'l-swiss',tex:'tex-grid',color:'#1d4ed8',bg:'#ffffff',ink:'#0f172a',font:"'Space Grotesk',sans-serif",nameV:'Trevor Singh',role:'Lead Engineer',org:'VoltPro',phone:'(416) 555-0129',email:'trevor@voltpro.example',web:'voltpro.example',loc:'GTA, ON',tag:'Built to spec.'},
+  {id:'t5',cat:'Textured',name:'Brushed Slate — Auto Atelier',layout:'l-dark',tex:'tex-aluminum',color:'#f59e0b',bg:'#1e293b',ink:'#f8fafc',font:"'IBM Plex Sans',sans-serif",nameV:'Carlos Mendez',role:'Master Technician',org:'Ironwood Auto',phone:'(905) 555-0163',email:'service@ironwoodauto.example',web:'ironwoodauto.example',loc:'Brampton, ON',tag:'Precision diagnostics.'},
+  {id:'t6',cat:'Textured',name:'Gold Sheen — Private Dining',layout:'l-dark',tex:'tex-foil',color:'#eab308',bg:'#14120e',ink:'#fefce8',font:"'Cormorant Garamond',serif",nameV:'Daniel Park',role:'Chef Patron',org:'Ember Table',phone:'(416) 555-0144',email:'events@embertable.example',web:'embertable.example',loc:'Toronto, ON',tag:'Seasonal tasting menus.'},
+  {id:'t7',cat:'Textured',name:'Cotton Rose — Bridal & Spa',layout:'l-center',tex:'tex-cotton',color:'#9d174d',bg:'#fdf2f8',ink:'#4c0519',font:"'Fraunces',serif",nameV:'Sofia Laurent',role:'Founder',org:'Velvet & Bloom',phone:'(416) 555-0142',email:'studio@velvetbloom.example',web:'velvetbloom.example',loc:'Toronto, ON',tag:'Unrushed care.'},
+  {id:'t8',cat:'Textured',name:'Linen Sage — Wellness',layout:'l-leftbar',tex:'tex-linen',color:'#047857',bg:'#f7faf8',ink:'#14532d',font:"'Outfit',sans-serif",nameV:'Nadia Patel, RMT',role:'Registered Therapist',org:'Stillwater',phone:'(905) 555-0131',email:'relax@stillwater.example',web:'stillwater.example',loc:'Brampton, ON',tag:'Restorative bodywork.'},
+  {id:'p1',cat:'Plain',name:'Plain White — Executive',layout:'l-plain',tex:'tex-none',color:'#111827',bg:'#ffffff',ink:'#111827',font:"'Inter',sans-serif",nameV:'Jordan Patel',role:'Managing Director',org:'Northbridge Group',phone:'(905) 555-0148',email:'jordan@northbridge.example',web:'northbridge.example',loc:'Brampton, ON',tag:'Advisory & Operations'},
+  {id:'p2',cat:'Plain',name:'Top Hairline — CPA Practice',layout:'l-hairline',tex:'tex-none',color:'#0f766e',bg:'#ffffff',ink:'#111827',font:"'IBM Plex Sans',sans-serif",nameV:'Hannah Kim, CPA',role:'Tax Partner',org:'LedgerWise',phone:'(416) 555-0151',email:'hannah@ledgerwise.example',web:'ledgerwise.example',loc:'Mississauga, ON',tag:'Tax & Assurance'},
+  {id:'p3',cat:'Plain',name:'Centered Minimal — Advisor',layout:'l-center',tex:'tex-none',color:'#111827',bg:'#ffffff',ink:'#111827',font:"'DM Sans',sans-serif",nameV:'Alex Morgan',role:'Advisor',org:'Morgan Advisory',phone:'(905) 555-0110',email:'alex@morganadvisory.example',web:'morganadvisory.example',loc:'Ontario',tag:'Strategy & Governance'},
+  {id:'p4',cat:'Plain',name:'Left Rule — Dental Clinic',layout:'l-leftbar',tex:'tex-none',color:'#0f766e',bg:'#ffffff',ink:'#111827',font:"'Plus Jakarta Sans',sans-serif",nameV:'Dr. Elena Rostova, DDS',role:'Dentist',org:'BrightSmile Dental',phone:'(905) 555-0158',email:'care@brightsmile.example',web:'brightsmile.example',loc:'Brampton, ON',tag:'Preventive & Cosmetic Care'},
+  {id:'p5',cat:'Plain',name:'Plain Ivory — Tutor',layout:'l-paper',tex:'tex-none',color:'#1e3a8a',bg:'#faf8f5',ink:'#1c1917',font:"'Lora',serif",nameV:'Ananya Sharma, MSc',role:'Tutor',org:'Maple Leaf Tutoring',phone:'(905) 555-0182',email:'hello@mapletutor.example',web:'mapletutor.example',loc:'Online & Local',tag:'Math & Sciences'},
+  {id:'p6',cat:'Plain',name:'Clean Grid — Insurance',layout:'l-plain',tex:'tex-none',color:'#1d4ed8',bg:'#ffffff',ink:'#111827',font:"'Inter',sans-serif",nameV:'David Okafor',role:'Broker',org:'ShieldPoint',phone:'(905) 555-0192',email:'david@shieldpoint.example',web:'shieldpoint.example',loc:'Peel Region',tag:'Commercial & Liability'},
+  {id:'e1',cat:'Editorial',name:'Editorial Serif — Law Counsel',layout:'l-editorial',tex:'tex-none',color:'#1e3a8a',bg:'#ffffff',ink:'#111827',font:"'Libre Baskerville',serif",nameV:'Claire Bennett, JD',role:'Partner',org:'Sterling & Vance LLP',phone:'(416) 555-0174',email:'cbennett@sterlingvance.example',web:'sterlingvance.example',loc:'Toronto, ON',tag:'Corporate & Real Estate'},
+  {id:'e2',cat:'Editorial',name:'Editorial Rule — Real Estate',layout:'l-hairline',tex:'tex-none',color:'#047857',bg:'#ffffff',ink:'#111827',font:"'Playfair Display',serif",nameV:'Priya Nair',role:'Broker',org:'Oakridge Realty',phone:'(905) 555-0194',email:'priya@oakridgerealty.example',web:'oakridgerealty.example',loc:'GTA, ON',tag:'Private Client Advisory'},
+  {id:'e3',cat:'Editorial',name:'Editorial Left — Photography',layout:'l-leftbar',tex:'tex-none',color:'#111827',bg:'#ffffff',ink:'#111827',font:"'Cormorant Garamond',serif",nameV:'Ethan Brooks',role:'Photographer',org:'FrameCraft',phone:'(416) 555-0115',email:'ethan@framecraft.example',web:'framecraft.example',loc:'Toronto',tag:'Portraits & Commissions'},
+  {id:'e4',cat:'Editorial',name:'Editorial Warm — Catering',layout:'l-paper',tex:'tex-none',color:'#9a3412',bg:'#faf8f5',ink:'#1c1917',font:"'Lora',serif",nameV:'Daniel Park',role:'Chef',org:'Ember Table',phone:'(416) 555-0144',email:'events@embertable.example',web:'embertable.example',loc:'Toronto & Peel',tag:'Events'},
+  {id:'e5',cat:'Editorial',name:'Editorial Plum — Brand Lab',layout:'l-editorial',tex:'tex-none',color:'#5b21b6',bg:'#ffffff',ink:'#111827',font:"'Merriweather',serif",nameV:'Samira Chen',role:'Founder',org:'Kinetix Lab',phone:'(416) 555-0139',email:'samira@kinetixlab.example',web:'kinetixlab.example',loc:'Toronto',tag:'Brand Systems'},
+  {id:'c1',cat:'Color',name:'Color Rail — Cobalt Tech',layout:'l-colorblock',tex:'tex-none',color:'#1d4ed8',bg:'#ffffff',ink:'#111827',font:"'IBM Plex Mono',monospace",nameV:'Devon Brooks',role:'Engineer',org:'CloudPulse',phone:'(416) 555-0188',email:'devon@cloudpulse.example',web:'cloudpulse.example',loc:'Toronto, ON',tag:'Cloud Infrastructure'},
+  {id:'c2',cat:'Color',name:'Color Rail — Emerald Realty',layout:'l-colorblock',tex:'tex-none',color:'#047857',bg:'#ffffff',ink:'#111827',font:"'Plus Jakarta Sans',sans-serif",nameV:'Priya Nair',role:'Sales Rep',org:'Oakridge Realty',phone:'(905) 555-0194',email:'priya@oakridgerealty.example',web:'oakridgerealty.example',loc:'Brampton, ON',tag:'Residential Sales'},
+  {id:'c3',cat:'Color',name:'Full Color — Teal Studio',layout:'l-fullcolor',tex:'tex-wave',color:'#0f766e',bg:'#0f766e',ink:'#ffffff',font:"'DM Sans',sans-serif",nameV:'Rohan Desai, PT',role:'Physiotherapist',org:'PeakMotion',phone:'(905) 555-0166',email:'care@peakmotion.example',web:'peakmotion.example',loc:'Brampton, ON',tag:'Rehab'},
+  {id:'c4',cat:'Color',name:'Full Color — Plum Design',layout:'l-fullcolor',tex:'tex-dots',color:'#5b21b6',bg:'#5b21b6',ink:'#ffffff',font:"'Outfit',sans-serif",nameV:'Samira Chen',role:'Creative Director',org:'Kinetix Lab',phone:'(416) 555-0139',email:'samira@kinetixlab.example',web:'kinetixlab.example',loc:'Toronto, ON',tag:'Identity'},
+  {id:'c5',cat:'Color',name:'Color Rail — Terracotta Build',layout:'l-colorblock',tex:'tex-none',color:'#9a3412',bg:'#ffffff',ink:'#111827',font:"'Space Grotesk',sans-serif",nameV:'Owen Gallagher',role:'Estimator',org:'Northline Build',phone:'(905) 555-0122',email:'quotes@northlinebuild.example',web:'northlinebuild.example',loc:'Peel Region',tag:'Renovations'},
+  {id:'c6',cat:'Color',name:'Color Rail — Rosewood Care',layout:'l-colorblock',tex:'tex-none',color:'#9d174d',bg:'#ffffff',ink:'#111827',font:"'Pacifico',cursive",nameV:'Jessica Moore',role:'Groomer',org:'HappyPaws',phone:'(905) 555-0161',email:'hello@happypaws.example',web:'happypaws.example',loc:'Brampton, ON',tag:'Pet Care'},
+  {id:'d1',cat:'Dark',name:'Obsidian — Executive',layout:'l-dark',tex:'tex-none',color:'#f59e0b',bg:'#111827',ink:'#f9fafb',font:"'Plus Jakarta Sans',sans-serif",nameV:'Marcus Reid',role:'CEO',org:'Apex Holdings',phone:'(416) 555-0169',email:'mreid@apexholdings.example',web:'apexholdings.example',loc:'Toronto, ON',tag:'Capital'},
+  {id:'d2',cat:'Dark',name:'Obsidian Serif — Luxury',layout:'l-dark',tex:'tex-cotton',color:'#e5e7eb',bg:'#111827',ink:'#f9fafb',font:"'Cormorant Garamond',serif",nameV:'Daniel Park',role:'Chef',org:'Ember Table',phone:'(416) 555-0144',email:'events@embertable.example',web:'embertable.example',loc:'Toronto, ON',tag:'Dining'},
+  {id:'d3',cat:'Dark',name:'Obsidian — Engineering',layout:'l-dark',tex:'tex-grid',color:'#60a5fa',bg:'#111827',ink:'#f9fafb',font:"'IBM Plex Mono',monospace",nameV:'Devon Brooks',role:'Staff Engineer',org:'CloudPulse',phone:'(416) 555-0188',email:'devon@cloudpulse.example',web:'cloudpulse.example',loc:'Toronto, ON',tag:'Systems'},
+  {id:'d4',cat:'Dark',name:'Obsidian — Fitness',layout:'l-dark',tex:'tex-none',color:'#f87171',bg:'#111827',ink:'#f9fafb',font:"'Space Grotesk',sans-serif",nameV:'Darius Cole',role:'Coach',org:'IronCore',phone:'(416) 555-0190',email:'coach@ironcore.example',web:'ironcore.example',loc:'Toronto, ON',tag:'Strength'},
+  {id:'d5',cat:'Dark',name:'Obsidian — Realty',layout:'l-dark',tex:'tex-none',color:'#34d399',bg:'#111827',ink:'#f9fafb',font:"'Fraunces',serif",nameV:'Priya Nair',role:'Broker',org:'Oakridge Realty',phone:'(905) 555-0194',email:'priya@oakridgerealty.example',web:'oakridgerealty.example',loc:'GTA, ON',tag:'Brokerage'}
+];
+
+let active=templates[0];
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function filterFonts(cat){
+  const cur=$('cardFont').value;
+  $('cardFont').querySelectorAll('optgroup').forEach(grp=>{
+    let any=false;
+    grp.querySelectorAll('option').forEach(opt=>{const show=cat==='all'||opt.dataset.cat===cat;opt.hidden=!show;if(show)any=true;});
+    grp.hidden=!any;
+  });
+  if($('cardFont').selectedOptions[0]?.hidden){
+    const first=[...$('cardFont').options].find(o=>!o.hidden);
+    if(first) $('cardFont').value=first.value;
+  } else $('cardFont').value=cur;
+}
+
+function fillSelect(cat='All'){
+  const list=cat==='All'?templates:templates.filter(t=>t.cat===cat);
+  $('tplSelect').innerHTML=list.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  $('tplCount').textContent=list.length;
+  if(list.length) loadTpl(list[0].id);
+}
+
+function loadTpl(id){
+  active=templates.find(t=>t.id===id)||templates[0];
+  $('tplSelect').value=active.id;
+  $('activeName').textContent=active.name;
+  $('texSelect').value=active.tex||'tex-none';
+  $('accentPick').value=active.color;
+  $('bgPick').value=active.bg;
+  $('inkPick').value=active.ink;
+  $('fontCat').value='all';
+  filterFonts('all');
+  $('cardFont').value=active.font;
+  $('fName').value=active.nameV;
+  $('fRole').value=active.role;
+  $('fOrg').value=active.org;
+  $('fPhone').value=active.phone;
+  $('fEmail').value=active.email;
+  $('fWeb').value=active.web;
+  $('fLoc').value=active.loc;
+  $('fTag').value=active.tag;
+  $('backTheme').value=active.layout==='l-keynote'?'back-keynote':active.layout==='l-dark'?'back-dark':'back-plain';
+  render();
+}
+
+function logoHtml(extra=''){
+  if(!logoSrc) return '';
+  const sz=$('logoSize').value||34, rad=$('logoRadius').value||'6px';
+  return `<img src="${logoSrc}" alt="Logo" class="c-logo" style="width:${sz}px;height:${sz}px;border-radius:${rad};${extra}">`;
+}
+
+function frontHtml(){
+  const n=esc($('fName').value), r=esc($('fRole').value), o=esc($('fOrg').value);
+  const lines=[$('fPhone').value,$('fEmail').value,$('fWeb').value,$('fLoc').value].filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
+  const g=$('guidesChk').checked?'guides':'';
+  const tex=$('texSelect').value;
+  const darkCls=(active.layout==='l-dark'||active.layout==='l-fullcolor'||active.layout==='l-keynote')?'dark':'';
+  const vars=`--accent:${$('accentPick').value};--bg-card:${$('bgPick').value};--ink-card:${$('inkPick').value};--card-font:${$('cardFont').value};`;
+
+  if(active.layout==='l-colorblock'){
+    return `<div class="card ${active.layout} ${tex} ${g}" style="${vars}">
+      <div class="cb-rail">${logoHtml('background:rgba(255,255,255,.15)')}<div class="c-org">${o}</div></div>
+      <div class="cb-main"><div><div class="c-name">${n}</div><div class="c-role">${r}</div></div><div class="c-lines">${lines}</div></div>
+    </div>`;
+  }
+  if(active.layout==='l-center'){
+    return `<div class="card ${active.layout} ${tex} ${darkCls} ${g}" style="${vars}">
+      <div class="c-top">${logoHtml()}<div class="c-org">${o}</div><div class="c-name">${n}</div><div class="c-role">${r}</div></div>
+      <div class="c-lines">${lines}</div>
+    </div>`;
+  }
+  return `<div class="card ${active.layout} ${tex} ${darkCls} ${g}" style="${vars}">
+    <div class="c-top"><div><div class="c-org">${o}</div><div class="c-name">${n}</div><div class="c-role">${r}</div></div>${logoHtml()}</div>
+    <div class="c-lines">${lines}</div>
+  </div>`;
+}
+
+function backHtml(){
+  const o=esc($('fOrg').value), tag=esc($('fTag').value), web=esc($('fWeb').value);
+  const theme=$('backTheme').value;
+  const tex=$('texSelect').value;
+  const g=$('guidesChk').checked?'guides':'';
+  const darkCls=(theme==='back-dark'||theme==='back-accent'||theme==='back-keynote')?'dark':'';
+  const vars=`--accent:${$('accentPick').value};--card-font:${$('cardFont').value};`;
+  return `<div class="card ${theme} ${tex} ${darkCls} ${g}" style="${vars}">
+    ${logoHtml('margin-bottom:2px')}
+    <div class="back-title">${o}</div>
+    ${tag?`<div class="back-sub">${tag}</div>`:''}
+    ${web?`<div class="c-lines" style="margin-top:2px">${web}</div>`:''}
+  </div>`;
+}
+
+function render(){
+  const [w,h]=$('cardSize').value.split('|');
+  document.documentElement.style.setProperty('--card-w',w);
+  document.documentElement.style.setProperty('--card-h',h);
+  $('activeSize').textContent=$('cardSize').options[$('cardSize').selectedIndex].text.match(/\((.*?)\)/)?.[1]||`${w} × ${h}`;
+  $('activeFontLbl').textContent=$('cardFont').selectedOptions[0]?.text.trim()||'Inter';
+  const f=frontHtml(), b=backHtml();
+  $('frontSlot').innerHTML=f;
+  $('backSlot').innerHTML=b;
+  $('printSheet').innerHTML=printMode==='8up'?Array(8).fill(f).join(''):Array(4).fill(f+b).join('');
+}
+
+async function triggerPrint(mode){
+  printMode=mode;
+  render();
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));
+}
+
+document.querySelectorAll('#filters .pill').forEach(p=>p.addEventListener('click',()=>{
+  document.querySelectorAll('#filters .pill').forEach(x=>x.classList.toggle('active',x===p));
+  fillSelect(p.dataset.cat);
+}));
+$('tplSelect').addEventListener('change',()=>loadTpl($('tplSelect').value));
+$('fontCat').addEventListener('change',()=>{filterFonts($('fontCat').value);render();});
+document.querySelectorAll('#swatches .swatch').forEach(s=>s.addEventListener('click',()=>{
+  $('accentPick').value=s.dataset.c;
+  document.querySelectorAll('#swatches .swatch').forEach(x=>x.classList.toggle('active',x===s));
+  render();
+}));
+$('logoBtn').addEventListener('click',()=>$('logoFile').click());
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files?.[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{logoSrc=r.result;$('logoClear').hidden=false;render();}; r.readAsDataURL(f);
+});
+$('logoClear').addEventListener('click',()=>{logoSrc='';$('logoFile').value='';$('logoClear').hidden=true;render();});
+$('logoSize').addEventListener('input',()=>{$('logoSizeLbl').textContent=$('logoSize').value;render();});
+$('print8Btn').addEventListener('click',()=>triggerPrint('8up'));
+$('printPairBtn').addEventListener('click',()=>triggerPrint('pair'));
+$('savePdfBtn').addEventListener('click',()=>triggerPrint('8up'));
+['texSelect','cardSize','cardFont','accentPick','bgPick','inkPick','logoRadius','fName','fRole','fOrg','fPhone','fEmail','fWeb','fLoc','fTag','backTheme','guidesChk'].forEach(id=>$(id).addEventListener('input',render));
+fillSelect('All');
+</script>
+<footer class="iff-footer no-print">
+  <div class="iff-footer-inner">
+    <div class="iff-footer-top">
+      <a href="/" class="iff-footer-brand" aria-label="idoitforfree.com home"><span class="iff-wm-i">i</span><span class="iff-wm-do">do</span><span class="iff-wm-it">it</span><span class="iff-wm-for">for</span><span class="iff-wm-free">free</span><span class="iff-wm-com">.com</span></a>
+      <p class="iff-footer-note">Free browser-based tools. No sign-up, no paid APIs, local processing.</p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <ul class="iff-footer-links"><li><a href="/pdf-tools/">PDF Tools</a></li><li><a href="/photo-tools/">Photo Tools</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li><li><a href="/quote-generator/">Quote Generator</a></li><li><a href="/free-estimator/">Free Estimator</a></li><li><a href="/business-card-maker/">Business Cards</a></li><li><a href="/email-signature/">Email Signature</a></li><li><a href="/wallpaper-maker/">Wallpaper Maker</a></li><li><a href="/tiny-tools/">TinyTools</a></li><li><a href="/resume-maker/">Resume Maker</a></li><li><a href="/qr-code/">QR Code</a></li></ul>
+    </nav>
+    <p class="iff-footer-copy">&copy; 2026 idoitforfree.com. All rights reserved.</p>
+  </div>
+</footer>
+<script id="iff-shared-js">
+
+(function () {
+    var menuBtn = document.getElementById('iffMenuBtn');
+    var navLinks = document.getElementById('iffNavLinks');
+    var moreBtn = document.getElementById('iffMoreBtn');
+    var moreMenu = document.getElementById('iffMoreMenu');
+    if (!menuBtn || !navLinks) return;
+
+    function closeMore() {
+        if (moreBtn && moreMenu) {
+            moreMenu.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function closeMobile() {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = moreMenu.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', String(open));
+        });
+    }
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            closeMore();
+            closeMobile();
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.iff-topbar')) {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMore();
+            closeMobile();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) {
+            closeMobile();
+        }
+    });
+})();
+
+</script>
+</body>
+</html>
