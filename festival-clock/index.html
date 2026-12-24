@@ -421,6 +421,22 @@
       overflow: visible;
     }
 
+    /* Second hand visibility across all analog styles */
+    #hand-sec-g {
+      opacity: 1;
+      visibility: visible;
+    }
+    .analog-clock.style-minimal #hand-sec-g line {
+      stroke-width: 2.6;
+    }
+    .analog-clock.style-crystal #hand-sec-g line,
+    .analog-clock.style-luxury #hand-sec-g line,
+    .analog-clock.style-steampunk #hand-sec-g line,
+    .analog-clock.style-festival #hand-sec-g line {
+      stroke: var(--accent);
+      stroke-width: 2.6;
+    }
+
     /* Clock face style variations */
     .analog-clock.style-minimal {
       background: color-mix(in srgb, var(--glass-bg) 82%, transparent);
@@ -1141,6 +1157,34 @@
     #font-select option { background: var(--bg-1); color: var(--text-main); }
     .location-pill { cursor: pointer; }
     .weather-card { flex-wrap: wrap; }
+    .location-temp-chip {
+      position: fixed;
+      top: 76px;
+      left: 24px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    body.clock-only .location-temp-chip {
+      opacity: 0;
+      visibility: hidden;
+    }
+    @media (max-width: 820px) {
+      .location-temp-chip {
+        top: auto;
+        bottom: 84px;
+        left: 14px;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 <body data-theme="dark">
@@ -1224,6 +1268,13 @@
     </div>
   </header>
 
+  <!-- Subtle Always-Visible Location & Temperature Chip -->
+  <div class="location-temp-chip glass" id="location-temp-chip" aria-live="polite">
+    <span id="chip-location">Brampton, Canada</span>
+    <span class="weather-divider"></span>
+    <span id="chip-temp">—°C</span>
+  </div>
+
   <!-- Hero Stage: Analog Clock / 3D Flip Clock + Digital Time -->
   <main class="stage">
     <div class="clock-aura">
@@ -1254,8 +1305,9 @@
               <path id="hand-min-path" d="M 196.5 218 L 198 66 L 200 50 L 202 66 L 203.5 218 Z" fill="var(--hand-min)" />
             </g>
             <g id="hand-sec-g" transform="rotate(0 200 200)">
-              <line x1="200" y1="242" x2="200" y2="38" stroke="var(--hand-sec)" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)" />
-              <circle cx="200" cy="236" r="5" fill="none" stroke="var(--hand-sec)" stroke-width="2" />
+              <line x1="200" y1="248" x2="200" y2="32" stroke="var(--hand-sec)" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)" />
+              <line x1="200" y1="248" x2="200" y2="212" stroke="var(--accent)" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="200" cy="240" r="6" fill="var(--primary)" stroke="#101521" stroke-width="1.6" />
             </g>
             <circle cx="200" cy="200" r="9.5" fill="var(--primary)" />
             <circle cx="200" cy="200" r="4" fill="#101521" />
@@ -1614,6 +1666,76 @@
        2. APPLICATION STATE & LOCALSTORAGE
        ===================================================================== */
     const STORAGE_KEY = "world_festival_time_v2";
+    const MONTH_MAP = {
+      january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+      july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
+    };
+    const FESTIVAL_SCALE_WEIGHTS = {
+      "Christmas": 100,
+      "New Year’s Eve / Hogmanay": 98,
+      "Diwali – Festival of Lights": 96,
+      "Chinese New Year / Spring Festival": 95,
+      "Eid al-Fitr": 93,
+      "Easter": 92,
+      "Holi – Festival of Colors": 90,
+      "Rio Carnival": 89,
+      "Oktoberfest": 87,
+      "Hanukkah": 86,
+      "Eid al-Adha": 85,
+      "Kumbh Mela": 84,
+      "Día de los Muertos": 82,
+      "Songkran": 80,
+      "Ramadan Nights": 79,
+      "Mardi Gras": 78,
+      "Cherry Blossom Festival (Hanami)": 77,
+      "Halloween": 75,
+      "Thanksgiving": 74,
+      "Independence Day (4th of July)": 72,
+      "Glastonbury Festival": 70,
+      "Tomorrowland": 69,
+      "Coachella": 68,
+      "Burning Man": 67,
+      "Venice Carnival": 66,
+      "Vesak (Buddha’s Birthday)": 65,
+      "Nowruz (Persian New Year)": 64,
+      "Durga Puja": 63,
+      "Navaratri": 62,
+      "Mid-Autumn Festival": 61
+    };
+
+    function parseFestivalAnchorDayOfYear(dateStr) {
+      const lower = String(dateStr || "").toLowerCase();
+      const monthMatch = Object.entries(MONTH_MAP).find(([name]) => lower.includes(name));
+      const monthIdx = monthMatch ? monthMatch[1] : 10;
+      const dayMatch = lower.match(/\b(\d{1,2})\b/);
+      let day = dayMatch ? Number(dayMatch[1]) : 15;
+      if (lower.includes("lunar") || lower.includes("varies") || lower.includes("210 days")) day = 15;
+      const approx = new Date(Date.UTC(2024, monthIdx, Math.min(28, Math.max(1, day))));
+      const start = Date.UTC(2024, 0, 0);
+      return Math.floor((approx - start) / 86400000);
+    }
+
+    function getClosestBiggerFestivalIndex(refDate = new Date()) {
+      const start = Date.UTC(refDate.getUTCFullYear(), 0, 0);
+      const todayDoy = Math.floor((Date.UTC(refDate.getUTCFullYear(), refDate.getUTCMonth(), refDate.getUTCDate()) - start) / 86400000);
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      let bestWeight = -Infinity;
+
+      FESTIVALS.forEach((fest, idx) => {
+        const festDoy = parseFestivalAnchorDayOfYear(fest[3]);
+        const rawDiff = Math.abs(todayDoy - festDoy);
+        const dist = Math.min(rawDiff, 365 - rawDiff);
+        const baseWeight = FESTIVAL_SCALE_WEIGHTS[fest[0]] ?? (fest[1] === "Global" ? 60 : fest[2] === "Religious" ? 52 : fest[2] === "Cultural" ? 48 : 40);
+        if (dist < bestDist || (dist === bestDist && baseWeight > bestWeight)) {
+          bestDist = dist;
+          bestWeight = baseWeight;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
     const defaultState = {
       themePreset: "festival", // dark | light | auto | festival | seasonal
       clockStyle: "festival",  // classic | minimal | luxury | steampunk | crystal | festival | flip
@@ -1625,16 +1747,24 @@
       clockOnly: false,
       particlesOn: true,
       soundOn: false,
-      festivalIndex: 2, // Default: Diwali – Festival of Lights
+      festivalIndex: getClosestBiggerFestivalIndex(),
       city: null, // null = my location
       font: ""
     };
 
     let state = { ...defaultState };
+    let hasSavedFestivalIndex = false;
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("world_festival_time_v1"));
-      if (saved && typeof saved === "object") state = { ...state, ...saved };
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("world_festival_time_v1");
+      const saved = JSON.parse(raw || "null");
+      if (saved && typeof saved === "object") {
+        hasSavedFestivalIndex = typeof saved.festivalIndex === "number" && Number.isFinite(saved.festivalIndex);
+        state = { ...state, ...saved };
+      }
     } catch (_) {}
+    if (!hasSavedFestivalIndex) {
+      state.festivalIndex = getClosestBiggerFestivalIndex();
+    }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -1693,6 +1823,8 @@
       wxCond: document.getElementById("wx-cond"),
       wxHumidity: document.getElementById("wx-humidity"),
       wxWind: document.getElementById("wx-wind"),
+      chipLocation: document.getElementById("chip-location"),
+      chipTemp: document.getElementById("chip-temp"),
       seasonBadge: document.getElementById("season-badge"),
       brandMark: document.getElementById("brand-mark"),
       backdrop: document.getElementById("backdrop"),
@@ -2118,9 +2250,12 @@
 
     function updateWeatherUI() {
       const place = [weatherState.city, weatherState.country].filter(Boolean).join(", ");
+      const tempText = weatherState.temp !== null ? `${Math.round(weatherState.temp)}°C` : "—";
       el.locationText.textContent = `📍 ${place}`;
-      document.getElementById("wx-temp").textContent = weatherState.temp !== null ? `${Math.round(weatherState.temp)}°C` : "—";
+      document.getElementById("wx-temp").textContent = tempText;
       el.wxCity.textContent = place;
+      if (el.chipLocation) el.chipLocation.textContent = place || "—";
+      if (el.chipTemp) el.chipTemp.textContent = tempText;
       el.weatherIcon.textContent = weatherState.icon;
       el.weatherTemp.textContent = weatherState.temp !== null ? `${Math.round(weatherState.temp)}°C` : "--°";
       el.wxCond.textContent = `${weatherState.icon} ${weatherState.label}`;
@@ -2140,7 +2275,7 @@
     async function fetchLocationAndWeather() {
       const id = ++wxRequest;
       const next = { ...weatherState };
-      if (!state.city)       try {
+      if (!state.city) try {
         const geoRes = await fetch("https://ipapi.co/json/", { cache: "no-store" });
         if (geoRes.ok) {
           const geo = await geoRes.json();
@@ -2796,7 +2931,7 @@
 
     Object.assign(weatherState, cityFields(state.city));
     setCityZone();
-    if (!FESTIVALS[state.festivalIndex]) state.festivalIndex = defaultState.festivalIndex;
+    if (!FESTIVALS[state.festivalIndex]) state.festivalIndex = getClosestBiggerFestivalIndex(cityNow());
     resizeCanvas();
     applyTheme();
     window.matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", applyTheme);
