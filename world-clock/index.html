@@ -1,0 +1,2189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Online Clock – Flip, Digital, Mechanical, Analog, World, Focus &amp; NightStand</title>
+<meta name="description" content="Free online clock: split-flap flip clock, digital, mechanical, analog, world clock with live weather, Pomodoro focus timer and a deep-red fullscreen NightStand. Dark and light themes. No account.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23888' stroke-width='7'/%3E%3Cpath d='M50 28v24l16 10' stroke='%23888' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+html,body{height:100%}
+body{font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0071e3;outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:20;border-bottom:1px solid transparent;transition:background .5s,border-color .5s,opacity .4s}
+nav{display:flex;align-items:center;height:52px;padding:0 10px 0 6px;gap:4px}
+#themeBtn{flex:none}
+#homeBtn{flex:none;color:inherit;text-decoration:none}
+.logo{display:flex;align-items:center;padding:0 8px;flex:none}
+.logo svg{width:21px;height:21px}
+.nav-scroll{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center;-webkit-overflow-scrolling:touch}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-btn{font-size:13px;font-weight:450;letter-spacing:.01em;padding:7px 11px;border-radius:99px;opacity:.55;transition:opacity .25s,background .25s;white-space:nowrap;min-height:34px;flex:none}
+.nav-btn:hover{opacity:.92}
+.nav-btn[aria-pressed="true"]{opacity:1;font-weight:600}
+.tools{display:flex;align-items:center;gap:2px;flex:none}
+.tool-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:99px;opacity:.65;font-size:11.5px;font-weight:600;letter-spacing:.03em}
+.tool-btn:hover{opacity:1}
+.tool-btn svg{width:16px;height:16px}
+#themeBtn .moon{display:none}
+body[data-theme="light"] #themeBtn .sun{display:none}
+body[data-theme="light"] #themeBtn .moon{display:block}
+
+/* ---------- Stage ---------- */
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:58px 16px calc(16px + var(--bottom-pad));position:relative;overflow-y:auto;overflow-x:hidden;z-index:1}
+.design{display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:auto;animation:fade .45s ease;flex:none}
+.design.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.date-line{font-size:15px;font-weight:450;letter-spacing:.01em}
+.exit-fs{display:none;position:fixed;top:12px;right:12px;z-index:40;width:38px;height:38px;border-radius:99px;font-size:14px;opacity:.14;background:rgba(127,127,127,.3);transition:opacity .45s}
+.exit-fs:hover{opacity:1!important}
+body.fs{cursor:none}
+body.fs.exit-awake{cursor:auto}
+body.fs .exit-fs{display:block}
+body.fs.exit-awake .exit-fs{opacity:.9}
+/* Fullscreen: ONLY the clock remains — nav, theme dots, controls, cards,
+   search, switcher and hints all disappear. Exception: if the user has
+   enabled weather on this page, the widget stays visible and draggable
+   in fullscreen too, with its hide button and a faint unhide toggle. */
+body.fs header,body.fs .design-switcher,body.fs .city-badge,
+body.fs .flip-controls,body.fs .flip-labels,body.fs .analog-palette,body.fs .mech-dots,
+body.fs .analog-extras,body.fs .analog-add,body.fs .analog-search-wrap,
+body.fs .world-palette,body.fs .world-search-wrap,body.fs .wcard .wdel,
+body.fs .focus-cards,body.fs .stopwatch,body.fs .focus-note,body.fs .night-hint,
+body.fs .date-line,body.fs .focus-date,body.fs .focus-greet{display:none!important}
+body.fs main{padding:0;height:100dvh;overflow:hidden}
+body.fs .design{height:100dvh;margin:0;justify-content:center}
+body.fs .flip-digit{--dw:min(11.8vw,54dvh,280px)}
+body.fs .flip-housing{padding:clamp(14px,3dvh,30px) clamp(12px,2.4vw,34px)}
+body.fs .apple-time{font-size:min(23vw,58dvh,420px)}
+body.fs .analog-svg,body.fs .analog-panel.has-extras .analog-svg{width:min(94dvh,94vw,900px)}
+/* World fullscreen: the local clock on top, then EVERY added city clock in a
+   grid scaled to fit the screen (cols/rows/scale set by layoutWorldFs).
+   Only nav, search, colour dots and remove buttons disappear. */
+body.fs[data-design="world"] .design{padding:clamp(12px,2.4dvh,26px) clamp(12px,2.4vw,30px)}
+body.fs .world-wrap{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(10px,2dvh,20px);width:100%;max-width:none;height:100%}
+body.fs .world-local{flex-direction:row;align-items:center;gap:clamp(12px,2.4vw,26px);flex:none}
+body.fs .world-svg{width:min(15dvh,26vw,150px)}
+body.fs .world-local-meta{align-items:flex-start}
+body.fs .world-local-date{margin-top:0}
+body.fs .world-local-time{font-size:min(9.5dvh,13vw,92px);line-height:1.05}
+body.fs .world-side{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;min-width:0}
+body.fs .world-grid{flex:1;min-height:0;display:grid;gap:clamp(8px,1.4vmin,14px);
+  grid-template-columns:repeat(var(--wfs-cols,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+body.fs .wcard{min-height:0;overflow:hidden;align-items:center;cursor:default;
+  padding:calc(14px*var(--wfs-scale,1)) calc(16px*var(--wfs-scale,1))}
+body.fs .wcard .wn{font-size:calc(17px*var(--wfs-scale,1))}
+body.fs .wcard .wc{font-size:calc(12px*var(--wfs-scale,1))}
+body.fs .wcard .wt{font-size:calc(38px*var(--wfs-scale,1));margin-top:calc(4px*var(--wfs-scale,1))}
+body.fs .wcard .wd{font-size:calc(13px*var(--wfs-scale,1))}
+body.fs .wcard .wo{font-size:calc(11.5px*var(--wfs-scale,1))}
+body.fs .wcard .wtemp{font-size:calc(15px*var(--wfs-scale,1));margin-top:calc(5px*var(--wfs-scale,1))}
+body.fs .wcard .wtemp svg{width:calc(22px*var(--wfs-scale,1));height:calc(22px*var(--wfs-scale,1))}
+body.fs .wcard .wdiff{top:calc(10px*var(--wfs-scale,1));right:calc(14px*var(--wfs-scale,1));font-size:calc(12px*var(--wfs-scale,1))}
+body.fs .wcard .wmini{width:calc(92px*var(--wfs-scale,1));height:calc(92px*var(--wfs-scale,1))}
+body.fs .world-empty{grid-column:1/-1;align-self:center;font-size:16px}
+@media (max-width:640px){
+  /* Phone fullscreen: city + time + date + temperature, nothing clipped */
+  body.fs .wcard .wmini,body.fs .wcard .wc,body.fs .wcard .wo{display:none}
+  body.fs .world-svg{width:min(12dvh,24vw,110px)}
+}
+body.fs .focus-time{font-size:min(25vw,62dvh,460px)}
+body.fs .night-time{font-size:min(27vw,62dvh,480px)}
+/* Weather add/hide widget (every clock except NightStand, which stays
+   pure maroon-on-black). Draggable anywhere on screen once enabled. */
+#weatherToggleBtn{display:none}
+body[data-design="flip"] #weatherToggleBtn,body[data-design="digital"] #weatherToggleBtn,body[data-design="mechanical"] #weatherToggleBtn,body[data-design="analog"] #weatherToggleBtn,body[data-design="world"] #weatherToggleBtn,body[data-design="focus"] #weatherToggleBtn{display:flex}
+#weatherToggleBtn[aria-pressed="true"]{opacity:1;background:rgba(127,127,140,.28)}
+#weatherWidget{position:fixed;top:62px;right:14px;z-index:18;width:min(252px,calc(100vw - 20px));border-radius:22px;padding:18px 18px 14px;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 24px 54px rgba(0,0,0,.35);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#weatherWidget::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:99px;background:rgba(140,140,160,.55);pointer-events:none}
+#weatherWidget.dragging{cursor:grabbing;box-shadow:0 32px 70px rgba(0,0,0,.5)}
+#weatherWidget input{cursor:text;touch-action:auto;user-select:text;-webkit-user-select:text}
+#weatherWidget button{cursor:pointer}
+#weatherWidget[hidden]{display:none}
+#weatherWidget.ww-up .ww-results{top:auto;bottom:calc(100% + 6px)}
+/* Fullscreen weather hide/unhide: faint like the exit button, wakes with it.
+   Only armed once weather is enabled (or was hidden during this fullscreen),
+   and never on NightStand. */
+#fsWeatherBtn{display:none;position:fixed;top:12px;left:12px;z-index:40;width:38px;height:38px;border-radius:99px;align-items:center;justify-content:center;opacity:.14;background:rgba(127,127,127,.3);transition:opacity .45s}
+#fsWeatherBtn svg{width:19px;height:19px;pointer-events:none}
+#fsWeatherBtn:hover{opacity:1!important}
+body.fs.wx-fs-armed:not([data-design="nightstand"]) #fsWeatherBtn{display:flex}
+body.fs.exit-awake #fsWeatherBtn{opacity:.9}
+body.fs #weatherWidget{cursor:grab}
+body.fs #weatherWidget.dragging{cursor:grabbing}
+body[data-theme="dark"] #weatherWidget{background:rgba(22,26,40,.55);border:1px solid rgba(255,255,255,.22);color:#fff}
+body[data-theme="light"] #weatherWidget{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.09);color:#1b1b22}
+.ww-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ww-city{font-size:17px;font-weight:600;line-height:1.2}
+.ww-cond{font-size:13px;opacity:.75;margin-top:2px}
+.ww-close{width:36px;height:36px;margin:-6px -8px 0 0;border-radius:99px;display:flex;align-items:center;justify-content:center;opacity:.85;flex:none;background:rgba(140,140,160,.22)}
+.ww-close:hover,.ww-close:active{opacity:1;background:rgba(140,140,160,.38)}
+.ww-close svg{width:19px;height:19px;pointer-events:none}
+.ww-main{display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px}
+.ww-temp{font-size:52px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.ww-icon{width:54px;height:54px;flex:none}
+.ww-icon svg{width:100%;height:100%}
+.ww-tools{display:flex;gap:6px;margin-top:10px;position:relative}
+.ww-search{flex:1;min-width:0;border-radius:99px;padding:8px 13px;font-size:13px;outline:none;border:1px solid rgba(140,140,160,.4);background:rgba(140,140,160,.16);color:inherit}
+.ww-search::placeholder{color:currentColor;opacity:.55}
+.ww-unit{flex:none;height:34px;min-width:38px;padding:0 9px;border-radius:99px;border:1px solid rgba(140,140,160,.4);background:rgba(140,140,160,.16);font-size:12px;font-weight:600}
+.ww-results{position:absolute;left:0;right:0;top:calc(100% + 6px);border-radius:16px;overflow:hidden;z-index:8;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+body[data-theme="dark"] .ww-results{background:rgba(18,22,36,.97);border:1px solid rgba(255,255,255,.18)}
+body[data-theme="light"] .ww-results{background:#fff;border:1px solid rgba(0,0,0,.1)}
+.ww-results button{display:block;width:100%;text-align:left;padding:10px 14px;font-size:13.5px}
+.ww-results button:hover{background:rgba(140,140,160,.2)}
+.ww-results small{opacity:.55}
+.ww-msg{font-size:12px;opacity:.8;margin-top:8px;line-height:1.45}
+.ww-msg:empty{display:none}
+
+/* ---------- Flip ---------- */
+.flip-housing{background:linear-gradient(180deg,#2b2927,#171615 60%,#100f0f);border:1px solid rgba(255,225,190,.14);border-radius:26px;padding:clamp(14px,3vw,34px) clamp(14px,3.4vw,40px) clamp(10px,2vw,20px);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(255,170,80,.12),inset 0 1px 0 rgba(255,235,205,.16);max-width:96vw}
+.flip-row{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.2vw,26px)}
+.flip-group{display:flex;gap:clamp(4px,1vw,10px);background:rgba(0,0,0,.5);border-radius:16px;padding:clamp(4px,1vw,9px);box-shadow:inset 0 3px 14px rgba(0,0,0,.85)}
+.flip-sep{display:flex;flex-direction:column;gap:clamp(14px,3.4vw,34px)}
+.flip-sep i{width:clamp(6px,1.1vw,11px);height:clamp(6px,1.1vw,11px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a7f72,#3c362f);display:block}
+.flip-digit{--dw:min(10.6vw,17.5dvh,116px);position:relative;perspective:calc(var(--dw)*6.5);width:var(--dw);height:calc(var(--dw)*1.42);flex:none;font-weight:700;color:#f7f2e9;contain:layout style}
+.flip-digit .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:linear-gradient(180deg,#333130,#201f1e);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-digit .half span{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--dw)*.98);line-height:1;font-variant-numeric:tabular-nums}
+.flip-digit .top{top:0;border-radius:12px 12px 3px 3px}
+.flip-digit .top span{top:0}
+.flip-digit .bottom{bottom:0;border-radius:3px 3px 12px 12px;background:linear-gradient(180deg,#282625,#191818)}
+.flip-digit .bottom span{bottom:0}
+/* Flaps are pixel-identical to the static halves they cover (same gradient,
+   radius and glyph position, NO extra border), so handing back at the end of
+   a flip changes nothing on screen — no pop, no seam jump. The motion is
+   driven by the Web Animations API in setFlipDigit (transform + shade
+   opacity only, fixed geometry, no class toggle, no forced reflow, no
+   overshoot at landing) and finishes in ~0.56s, well before the next second,
+   so a flip is never restarted mid-flight. */
+.flip-digit .flap-top{z-index:3;transform-origin:50% 100%;will-change:transform}
+.flip-digit .flap-bottom{z-index:3;transform-origin:50% 0;transform:rotateX(90deg);will-change:transform}
+.flip-digit .shade{position:absolute;inset:0;background:#000;opacity:0;z-index:2;pointer-events:none;will-change:opacity}
+/* Constant centre seam + soft shadow: identical before, during and after
+   every flip, so the middle never drops. */
+.flip-digit::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:rgba(0,0,0,.65);z-index:4;box-shadow:0 2px 3px rgba(0,0,0,.35),0 -1px 1px rgba(255,255,255,.06)}
+.flip-labels{display:flex;justify-content:center;gap:clamp(8px,2.2vw,26px);margin-top:clamp(8px,1.6vw,16px)}
+.flip-labels span{width:calc(min(10.6vw,17.5dvh,116px)*2 + clamp(4px,1vw,10px) + clamp(8px,2vw,18px));text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(243,237,228,.5);padding-left:.34em}
+
+/* Flip view */
+body[data-design="flip"] .date-line{margin-top:clamp(20px,4dvh,40px);font-size:12.5px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;text-align:center}
+
+/* Flip colour themes: same plain round dots as World Clock, nothing else.
+   Copper (default) is the classic charcoal housing on the warm background. */
+body[data-flip-theme="midnight"]{--f-h1:#1a3057;--f-h2:#101f3d;--f-h3:#0a152c;--f-p1:#223c6b;--f-p2:#16294d;--f-p3:#1c335c;--f-p4:#101f3d;--f-digit:#eaf1ff;--f-accent:#5b9bff;--f-label:rgba(200,220,255,.55);--f-border:rgba(140,180,255,.2)}
+body[data-flip-theme="ocean"]{--f-h1:#0d4f63;--f-h2:#08384a;--f-h3:#052633;--f-p1:#11657d;--f-p2:#0a4257;--f-p3:#0e5468;--f-p4:#07303f;--f-digit:#e8fbff;--f-accent:#22b8cf;--f-label:rgba(190,240,250,.55);--f-border:rgba(120,220,235,.25)}
+body[data-flip-theme="sunset"]{--f-h1:#6e2743;--f-h2:#4a1830;--f-h3:#2e0e1f;--f-p1:#7f3050;--f-p2:#571d38;--f-p3:#6b2743;--f-p4:#3d1428;--f-digit:#fff0e6;--f-accent:#ff8a5c;--f-label:rgba(255,215,195,.55);--f-border:rgba(255,170,140,.25)}
+body[data-flip-theme="forest"]{--f-h1:#0e4f36;--f-h2:#093826;--f-h3:#052416;--f-p1:#136243;--f-p2:#0b402c;--f-p3:#105237;--f-p4:#072c1e;--f-digit:#ecfdf3;--f-accent:#34d399;--f-label:rgba(200,245,215,.55);--f-border:rgba(140,230,180,.25)}
+body[data-flip-theme="purple"]{--f-h1:#41227a;--f-h2:#2c1657;--f-h3:#1a0d38;--f-p1:#4f2b91;--f-p2:#351b6b;--f-p3:#43247d;--f-p4:#22104a;--f-digit:#f3efff;--f-accent:#a78bfa;--f-label:rgba(225,215,255,.55);--f-border:rgba(190,165,255,.28)}
+body[data-flip-theme="mono"]{--f-h1:#33363e;--f-h2:#23262d;--f-h3:#15171c;--f-p1:#3e424c;--f-p2:#2a2e36;--f-p3:#363a44;--f-p4:#1b1e24;--f-digit:#f1f5f9;--f-accent:#9aa3b2;--f-label:rgba(210,222,238,.55);--f-border:rgba(200,205,215,.22)}
+body[data-flip-theme="rose"]{--f-h1:#7a1745;--f-h2:#57102f;--f-h3:#380a1f;--f-p1:#8f1d53;--f-p2:#671338;--f-p3:#7d1847;--f-p4:#470d26;--f-digit:#fff0f6;--f-accent:#f472b6;--f-label:rgba(255,205,230,.55);--f-border:rgba(255,170,210,.25)}
+body[data-flip-theme="crimson"]{--f-h1:#7a1622;--f-h2:#571018;--f-h3:#380a10;--f-p1:#8f1b2a;--f-p2:#67131f;--f-p3:#7d1724;--f-p4:#470d15;--f-digit:#fff1f1;--f-accent:#f87171;--f-label:rgba(255,205,205,.55);--f-border:rgba(255,170,170,.25)}
+body[data-flip-theme="amber"]{--f-h1:#7a520a;--f-h2:#573b07;--f-h3:#382604;--f-p1:#8f6110;--f-p2:#68470a;--f-p3:#7d540c;--f-p4:#472f05;--f-digit:#fff8e6;--f-accent:#fbbf24;--f-label:rgba(255,235,190,.6);--f-border:rgba(255,215,140,.28)}
+body[data-flip-theme="lime"]{--f-h1:#406b10;--f-h2:#2c4c0b;--f-h3:#1c3206;--f-p1:#4c7f15;--f-p2:#355a0e;--f-p3:#426c12;--f-p4:#243d08;--f-digit:#f6fde8;--f-accent:#a3e635;--f-label:rgba(225,250,195,.55);--f-border:rgba(200,240,150,.25)}
+body[data-flip-theme="sky"]{--f-h1:#0a6491;--f-h2:#06476b;--f-h3:#042e47;--f-p1:#0d76ab;--f-p2:#08537d;--f-p3:#0b6594;--f-p4:#053a59;--f-digit:#ecf8ff;--f-accent:#38bdf8;--f-label:rgba(200,235,255,.55);--f-border:rgba(150,220,255,.28)}
+body[data-flip-theme="indigo"]{--f-h1:#35318c;--f-h2:#242161;--f-h3:#16143f;--f-p1:#403ba3;--f-p2:#2b2776;--f-p3:#38338d;--f-p4:#1c1a52;--f-digit:#eef0ff;--f-accent:#818cf8;--f-label:rgba(215,217,255,.55);--f-border:rgba(180,182,255,.28)}
+body[data-flip-theme="copper"]{--f-h1:#2b2927;--f-h2:#171615;--f-h3:#100f0f;--f-p1:#333130;--f-p2:#201f1e;--f-p3:#282625;--f-p4:#191818;--f-digit:#f7f2e9;--f-accent:#e07f2e;--f-label:rgba(243,237,228,.55);--f-border:rgba(255,225,190,.14)}
+body[data-flip-theme="olive"]{--f-h1:#505a20;--f-h2:#394016;--f-h3:#242a0d;--f-p1:#5d6927;--f-p2:#454e1c;--f-p3:#525d22;--f-p4:#2e3512;--f-digit:#f8faea;--f-accent:#b5bd6b;--f-label:rgba(235,242,200,.55);--f-border:rgba(220,230,170,.25)}
+body[data-design="flip"] .flip-housing{background:linear-gradient(180deg,var(--f-h1),var(--f-h2) 60%,var(--f-h3));border-color:var(--f-border)}
+body[data-design="flip"] .flip-digit{color:var(--f-digit)}
+body[data-design="flip"] .flip-digit .half{background:linear-gradient(180deg,var(--f-p1),var(--f-p2))}
+body[data-design="flip"] .flip-digit .bottom{background:linear-gradient(180deg,var(--f-p3),var(--f-p4))}
+body[data-design="flip"] .flip-sep i{background:radial-gradient(circle at 35% 30%,var(--f-accent),rgba(0,0,0,.45))}
+body[data-design="flip"] .flip-labels span{color:var(--f-label)}
+body[data-design="flip"] .date-line{opacity:.8}
+body[data-design="flip"] .date-line b{color:var(--f-accent)}
+body[data-design="flip"][data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.12)}
+body[data-design="flip"][data-theme="light"] header{background:rgba(255,255,255,.5);backdrop-filter:blur(14px);border-bottom-color:rgba(0,0,0,.08)}
+body[data-design="flip"][data-theme="light"] .flip-housing{box-shadow:0 34px 70px rgba(60,45,30,.35),inset 0 1px 0 rgba(255,235,205,.2)}
+body[data-design="flip"][data-flip-theme="midnight"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#0d2a63 0%,#071a44 52%,#030d28 100%);color:#eaf1ff}
+body[data-design="flip"][data-flip-theme="midnight"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#e2ecfa 55%,#c7dbf4 100%);color:#12264a}
+body[data-design="flip"][data-flip-theme="ocean"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#064e63 0%,#04304a 52%,#021a2e 100%);color:#e6f7fa}
+body[data-design="flip"][data-flip-theme="ocean"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#d9f2f5 55%,#b3e2ea 100%);color:#0b3542}
+body[data-design="flip"][data-flip-theme="sunset"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b2440 0%,#3d1630 52%,#1c0a1e 100%);color:#ffece2}
+body[data-design="flip"][data-flip-theme="sunset"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffaf4 0%,#ffe7d6 55%,#ffd3b8 100%);color:#4a2413}
+body[data-design="flip"][data-flip-theme="forest"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#0c4a34 0%,#06301f 52%,#021a10 100%);color:#e6f7ec}
+body[data-design="flip"][data-flip-theme="forest"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#dff5e6 55%,#b9e6c8 100%);color:#0f3a26}
+body[data-design="flip"][data-flip-theme="purple"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#3b1d6e 0%,#241046 52%,#100626 100%);color:#f0eaff}
+body[data-design="flip"][data-flip-theme="purple"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#ece4fb 55%,#d5c6f5 100%);color:#2c1850}
+body[data-design="flip"][data-flip-theme="mono"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2c2f36 0%,#17191e 52%,#0a0b0e 100%);color:#eef0f4}
+body[data-design="flip"][data-flip-theme="mono"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#eeeef0 55%,#d8d9de 100%);color:#22242a}
+body[data-design="flip"][data-flip-theme="rose"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6d143c 0%,#450c28 52%,#220614 100%);color:#ffe9f3}
+body[data-design="flip"][data-flip-theme="rose"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff7fa 0%,#fde3ee 55%,#f8c3da 100%);color:#571233}
+body[data-design="flip"][data-flip-theme="crimson"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6e1420 0%,#450c14 52%,#22060a 100%);color:#ffecec}
+body[data-design="flip"][data-flip-theme="crimson"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff8f8 0%,#fde0e0 55%,#f6bcbc 100%);color:#571212}
+body[data-design="flip"][data-flip-theme="amber"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b4708 0%,#452e05 52%,#221603 100%);color:#fff6e0}
+body[data-design="flip"][data-flip-theme="amber"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffdf4 0%,#fdeec4 55%,#f7dc94 100%);color:#543d05}
+body[data-design="flip"][data-flip-theme="lime"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#365c0d 0%,#223b08 52%,#101d04 100%);color:#f2fbe4}
+body[data-design="flip"][data-flip-theme="lime"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfff5 0%,#ecf8d2 55%,#d6efa6 100%);color:#31490b}
+body[data-design="flip"][data-flip-theme="sky"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#075985 0%,#043a5c 52%,#021e30 100%);color:#e6f6ff}
+body[data-design="flip"][data-flip-theme="sky"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f5fbff 0%,#d8f0fd 55%,#aeddf8 100%);color:#0b3d5c}
+body[data-design="flip"][data-flip-theme="indigo"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2e2a7a 0%,#1d1a52 52%,#0e0c2c 100%);color:#eceaff}
+body[data-design="flip"][data-flip-theme="indigo"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f8f8ff 0%,#e2e2fb 55%,#c2c3f4 100%);color:#262262}
+body[data-design="flip"][data-flip-theme="copper"][data-theme="dark"]{background:radial-gradient(75% 58% at 50% 46%,#3a2f26 0%,#211d1a 42%,#121110 78%,#0c0b0a 100%);color:#f3ede4}
+body[data-design="flip"][data-flip-theme="copper"][data-theme="light"]{background:radial-gradient(80% 62% at 50% 42%,#fdf8ef 0%,#f3ead9 55%,#e7dbc4 100%);color:#2b2118}
+body[data-design="flip"][data-flip-theme="olive"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#454d1c 0%,#2c3212 52%,#151908 100%);color:#f4f6e2}
+body[data-design="flip"][data-flip-theme="olive"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfef5 0%,#eff2d4 55%,#dde3ae 100%);color:#3a4215}
+/* Plain round colour dots, thin white ring on selection (same as World).
+   The Flip row spans the housing width; the Analog row spans its clock. */
+.palette-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.flip-controls{margin-top:clamp(14px,2.6dvh,24px);width:min(96vw,calc(min(10.6vw,17.5dvh,116px)*6 + clamp(4px,1vw,10px)*3 + clamp(4px,1vw,9px)*6 + clamp(8px,2.2vw,26px)*2 + clamp(6px,1.1vw,11px)*2 + clamp(14px,3.4vw,40px)*2))}
+body.fs .flip-controls{display:none}
+.analog-palette{margin-top:18px;width:min(520px,92vw)}
+body.fs .analog-palette{display:none}
+
+/* Digital view */
+body[data-design="digital"][data-theme="light"]{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f5f5f7 70%,#ececf0 100%);color:#16121f}
+body[data-design="digital"][data-theme="light"] header{background:rgba(251,251,253,.75);backdrop-filter:blur(16px);border-bottom-color:#e3e3e8}
+body[data-design="digital"][data-theme="dark"]{background:radial-gradient(120% 90% at 50% 38%,#1c1c22 0%,#101014 62%,#08080a 100%);color:#f5f5f7}
+body[data-design="digital"][data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.1)}
+.apple-time{font-size:min(17.5vw,32dvh,250px);font-weight:200;letter-spacing:-.025em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.apple-ampm{font-size:.16em;font-weight:500;letter-spacing:.08em;margin-left:.35em;vertical-align:.9em;opacity:.55}
+body[data-design="digital"] .date-line{opacity:.55;margin-top:14px;font-size:clamp(14px,2vw,19px)}
+
+/* Mechanical view — realistic gold skeleton + pendulum (design image) */
+body[data-mech-theme="gold"]{--m-hi:#f7e2a0;--m-mid:#d4a94e;--m-lo:#8a5f1d;--m-deep:#4a3208;--m-glow:rgba(212,169,78,.20)}
+body[data-mech-theme="white"]{--m-hi:#ffffff;--m-mid:#d9dde3;--m-lo:#98a0ac;--m-deep:#565d68;--m-glow:rgba(220,228,240,.16)}
+body[data-mech-theme="grey"]{--m-hi:#d5d8dd;--m-mid:#9aa0a8;--m-lo:#5c626b;--m-deep:#2e3238;--m-glow:rgba(170,178,190,.15)}
+body[data-mech-theme="black"]{--m-hi:#8b929c;--m-mid:#33363c;--m-lo:#141519;--m-deep:#000000;--m-glow:rgba(140,150,165,.13)}
+body[data-mech-theme="red"]{--m-hi:#ffb3ab;--m-mid:#e5484d;--m-lo:#8f1d22;--m-deep:#4d0a0e;--m-glow:rgba(229,72,77,.18)}
+body[data-mech-theme="orange"]{--m-hi:#ffd2a1;--m-mid:#f58220;--m-lo:#9a4a08;--m-deep:#552604;--m-glow:rgba(245,130,32,.18)}
+body[data-mech-theme="amber"]{--m-hi:#ffe3a3;--m-mid:#f5a623;--m-lo:#96600a;--m-deep:#543604;--m-glow:rgba(245,166,35,.18)}
+body[data-mech-theme="yellow"]{--m-hi:#fff3b0;--m-mid:#f7ce2e;--m-lo:#a8840c;--m-deep:#5c4705;--m-glow:rgba(247,206,46,.18)}
+body[data-mech-theme="green"]{--m-hi:#c8f0c0;--m-mid:#69b455;--m-lo:#38662a;--m-deep:#1d3a15;--m-glow:rgba(105,180,85,.18)}
+body[data-mech-theme="teal"]{--m-hi:#a8ece2;--m-mid:#1aa79a;--m-lo:#0b5f57;--m-deep:#05332f;--m-glow:rgba(26,167,154,.18)}
+body[data-mech-theme="sky"]{--m-hi:#cdeffd;--m-mid:#56b8e8;--m-lo:#1f6f9e;--m-deep:#0f3d59;--m-glow:rgba(86,184,232,.18)}
+body[data-mech-theme="blue"]{--m-hi:#b9ccff;--m-mid:#3b6fe0;--m-lo:#1d3f8f;--m-deep:#102452;--m-glow:rgba(59,111,224,.20)}
+body[data-mech-theme="purple"]{--m-hi:#ddc8ff;--m-mid:#8b5cf6;--m-lo:#4c2a96;--m-deep:#2a1657;--m-glow:rgba(139,92,246,.20)}
+body[data-mech-theme="pink"]{--m-hi:#ffd3e6;--m-mid:#f78fb8;--m-lo:#b34a7c;--m-deep:#662544;--m-glow:rgba(247,143,184,.18)}
+body[data-design="mechanical"][data-theme="dark"]{background:radial-gradient(56% 50% at 50% 42%,var(--m-glow) 0%,rgba(0,0,0,0) 62%),radial-gradient(90% 80% at 50% 40%,#141210 0%,#050505 58%,#000 100%);color:#f5f5f7}
+body[data-design="mechanical"][data-theme="light"]{background:radial-gradient(56% 50% at 50% 42%,var(--m-glow) 0%,rgba(255,255,255,0) 62%),radial-gradient(90% 80% at 50% 38%,#fffdf8 0%,#f7efe0 58%,#eee0c8 100%);color:#2b2118}
+body[data-design="mechanical"] header{background:transparent;border-bottom-color:transparent;backdrop-filter:none}
+body[data-design="mechanical"] nav{height:64px;padding:0 clamp(14px,3vw,48px)}
+body[data-design="mechanical"] .logo{display:flex;padding:0}
+body[data-design="mechanical"] .logo svg{width:26px;height:26px;opacity:.85}
+body[data-design="mechanical"] .nav-btn{font-size:15px;font-weight:400;padding:8px 13px;border-radius:0;opacity:.55}
+body[data-design="mechanical"] .nav-btn:hover{opacity:.9}
+body[data-design="mechanical"] .nav-btn[aria-pressed="true"]{opacity:1;font-weight:500;box-shadow:inset 0 -1.5px 0 currentColor}
+body[data-design="mechanical"] #formatBtn{display:none}
+body[data-design="mechanical"] #themeBtn{width:auto;height:34px;padding:0 13px;gap:11px;border:1px solid rgba(140,140,150,.45);border-radius:99px;opacity:1}
+body[data-design="mechanical"] #themeBtn .sun,body[data-design="mechanical"] #themeBtn .moon{display:block;width:15px;height:15px}
+body[data-design="mechanical"][data-theme="dark"] #themeBtn .sun{opacity:.45}
+body[data-design="mechanical"][data-theme="light"] #themeBtn .moon{opacity:.4}
+body[data-design="mechanical"] main{padding-top:64px}
+.mech-svg{height:min(74dvh,calc(94vw*1.367));width:auto;max-width:96vw;filter:drop-shadow(0 30px 50px rgba(0,0,0,.75))}
+body[data-design="mechanical"][data-theme="light"] .mech-svg{filter:drop-shadow(0 26px 42px rgba(110,74,18,.35))}
+body.fs .mech-svg{height:min(94dvh,calc(96vw*1.367))}
+.mech-dots{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,16px);max-width:96vw;margin-top:clamp(12px,2.6dvh,26px);padding-bottom:4px}
+body.fs .mech-dots{display:none}
+.mdot{position:relative;width:clamp(14px,4.6vw,27px);height:clamp(14px,4.6vw,27px);border-radius:50%;flex:none;border:1.5px solid transparent;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+.mdot::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.mdot[data-mech-theme-btn="black"]{border-color:rgba(255,255,255,.4)}
+.mdot[aria-pressed="true"]{box-shadow:0 0 0 2.5px #000,0 0 0 4px #fff,0 1px 6px rgba(0,0,0,.45)}
+body[data-design="mechanical"][data-theme="light"] .mdot[aria-pressed="true"]{box-shadow:0 0 0 2.5px #f7efe0,0 0 0 4px #33302a,0 1px 6px rgba(0,0,0,.3)}
+/* SVG metal parts (retinted by the colour dots) */
+.st-hi{stop-color:var(--m-hi)}.st-mid{stop-color:var(--m-mid)}.st-lo{stop-color:var(--m-lo)}.st-deep{stop-color:var(--m-deep)}
+.st-glow{stop-color:var(--m-mid);stop-opacity:.22}.st-glow0{stop-color:var(--m-mid);stop-opacity:0}
+.m-metal{fill:url(#mMetal)}.m-steel{fill:url(#steel)}.m-plate{fill:url(#steelPlate)}
+.m-metal-stroke{stroke:url(#mMetal)}.m-steel-stroke{stroke:url(#steel)}
+.m-deep-stroke{stroke:var(--m-deep)}.m-lo{fill:var(--m-lo)}.m-mid{fill:var(--m-mid)}
+.mech-hand{filter:drop-shadow(0 3px 3px rgba(0,0,0,.65))}
+/* Mechanical movement: pure CSS keyframes, independent of JS timers, so every
+   part is visibly moving the moment the Mechanical view opens. Each moving
+   group sits inside an outer <g> translated to its pivot and carries an
+   invisible circle centred on that pivot, so fill-box centre == pivot.
+   Deliberately NOT gated behind prefers-reduced-motion (the movement is the
+   point of this clock); the pause button beside the colour dots stops it. */
+.gear-spin,.mech-swing,.mech-balance,.mech-hair,.mech-pallet,.mech-pawl,.mech-escape{transform-box:fill-box;transform-origin:center;will-change:transform}
+.gear-spin{animation:mechSpin 20s linear infinite}
+.mech-escape{animation:mechSpin 30s steps(30) infinite} /* one tooth (12deg) per second, then lock */
+.mech-swing{animation:mechSwing 1s ease-in-out infinite alternate} /* pendulum + anchor: 2s period */
+.mech-balance{animation:mechBalance 1s ease-in-out infinite alternate}
+.mech-hair{animation:mechHair 1s ease-in-out infinite alternate}
+.mech-pallet{animation:mechPallet 2s ease-in-out infinite}
+.mech-pawl{animation:mechPawl .55s ease-in-out infinite alternate}
+@keyframes mechSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes mechSwing{from{transform:rotate(-8.5deg)}to{transform:rotate(8.5deg)}}
+@keyframes mechBalance{from{transform:rotate(55deg)}to{transform:rotate(-55deg)}}
+@keyframes mechHair{from{transform:rotate(20deg) scale(.91)}to{transform:rotate(-20deg) scale(1.09)}}
+@keyframes mechPallet{0%,42%{transform:rotate(-7deg)}50%,92%{transform:rotate(7deg)}100%{transform:rotate(-7deg)}}
+@keyframes mechPawl{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+body.mech-paused .gear-spin,body.mech-paused .mech-swing,body.mech-paused .mech-balance,body.mech-paused .mech-hair,body.mech-paused .mech-pallet,body.mech-paused .mech-pawl,body.mech-paused .mech-escape{animation-play-state:paused}
+.mech-pause{position:relative;width:clamp(14px,4.6vw,27px);height:clamp(14px,4.6vw,27px);border-radius:50%;flex:none;padding:0;display:grid;place-items:center;background:transparent;border:1.5px solid rgba(150,150,160,.55);color:inherit;opacity:.75}
+.mech-pause::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.mech-pause:hover{opacity:1}
+.mech-pause svg{width:55%;height:55%;display:block}
+.mech-pause .ic-play{display:none}
+body.mech-paused .mech-pause .ic-pause{display:none}
+body.mech-paused .mech-pause .ic-play{display:block}
+@media (max-width:640px){
+  body[data-design="mechanical"] nav{padding:0 12px}
+  body[data-design="mechanical"] .nav-btn{font-size:13.5px;padding:7px 9px}
+  body[data-design="mechanical"] .logo svg{width:22px;height:22px}
+  body[data-design="mechanical"] #themeBtn{padding:0 10px;gap:8px}
+}
+
+/* Analog view: colour themes exactly like World Clock (same dots below) */
+body[data-analog-theme="midnight"]{--a-accent:#5b9bff;--a-face:#eef4ff;--a-ink:#12264a;--a-glow:rgba(91,155,255,0.35);--a-ring:rgba(91,155,255,0.45);--a-text-d:#eaf1ff;--a-text-l:#12264a;--a-card-d:rgba(38,72,133,.36);--a-border-d:rgba(160,195,255,.26);--a-search-d:rgba(38,72,133,.36);--a-results-d:rgba(10,26,60,.96);--a-border-l:rgba(18,38,74,0.18)}
+body[data-analog-theme="ocean"]{--a-accent:#22b8cf;--a-face:#e6f7fa;--a-ink:#0b3542;--a-glow:rgba(34,184,207,0.35);--a-ring:rgba(34,184,207,0.45);--a-text-d:#e6f7fa;--a-text-l:#0b3542;--a-card-d:rgba(6,58,74,.55);--a-border-d:rgba(120,220,235,.25);--a-search-d:rgba(6,58,74,.55);--a-results-d:rgba(4,38,52,.96);--a-border-l:rgba(11,53,66,0.18)}
+body[data-analog-theme="sunset"]{--a-accent:#ff8a5c;--a-face:#fff1e8;--a-ink:#4a2413;--a-glow:rgba(255,138,92,0.35);--a-ring:rgba(255,138,92,0.45);--a-text-d:#ffece2;--a-text-l:#4a2413;--a-card-d:rgba(74,30,46,.55);--a-border-d:rgba(255,170,140,.25);--a-search-d:rgba(74,30,46,.55);--a-results-d:rgba(48,18,34,.96);--a-border-l:rgba(74,36,19,0.18)}
+body[data-analog-theme="forest"]{--a-accent:#34d399;--a-face:#e9f9f0;--a-ink:#0f3a26;--a-glow:rgba(52,211,153,0.35);--a-ring:rgba(52,211,153,0.45);--a-text-d:#e6f7ec;--a-text-l:#0f3a26;--a-card-d:rgba(10,62,42,.55);--a-border-d:rgba(140,230,180,.25);--a-search-d:rgba(10,62,42,.55);--a-results-d:rgba(6,40,26,.96);--a-border-l:rgba(15,58,38,0.18)}
+body[data-analog-theme="purple"]{--a-accent:#a78bfa;--a-face:#f2ecff;--a-ink:#2c1850;--a-glow:rgba(167,139,250,0.35);--a-ring:rgba(167,139,250,0.45);--a-text-d:#f0eaff;--a-text-l:#2c1850;--a-card-d:rgba(52,30,96,.55);--a-border-d:rgba(190,165,255,.28);--a-search-d:rgba(52,30,96,.55);--a-results-d:rgba(34,18,66,.96);--a-border-l:rgba(44,24,80,0.18)}
+body[data-analog-theme="mono"]{--a-accent:#9aa3b2;--a-face:#f4f5f7;--a-ink:#22242a;--a-glow:rgba(154,163,178,0.35);--a-ring:rgba(154,163,178,0.45);--a-text-d:#eef0f4;--a-text-l:#22242a;--a-card-d:rgba(44,47,54,.6);--a-border-d:rgba(200,205,215,.22);--a-search-d:rgba(44,47,54,.6);--a-results-d:rgba(28,30,36,.96);--a-border-l:rgba(34,36,42,0.18)}
+body[data-analog-theme="rose"]{--a-accent:#f472b6;--a-face:#fff0f6;--a-ink:#571233;--a-glow:rgba(244,114,182,0.35);--a-ring:rgba(244,114,182,0.45);--a-text-d:#ffe9f3;--a-text-l:#571233;--a-card-d:rgba(96,20,54,.55);--a-border-d:rgba(255,170,210,.25);--a-search-d:rgba(96,20,54,.55);--a-results-d:rgba(62,12,36,.96);--a-border-l:rgba(87,18,51,0.18)}
+body[data-analog-theme="crimson"]{--a-accent:#f87171;--a-face:#fff0f0;--a-ink:#571212;--a-glow:rgba(248,113,113,0.35);--a-ring:rgba(248,113,113,0.45);--a-text-d:#ffecec;--a-text-l:#571212;--a-card-d:rgba(96,20,30,.55);--a-border-d:rgba(255,170,170,.25);--a-search-d:rgba(96,20,30,.55);--a-results-d:rgba(62,12,20,.96);--a-border-l:rgba(87,18,18,0.18)}
+body[data-analog-theme="amber"]{--a-accent:#fbbf24;--a-face:#fff7e0;--a-ink:#543d05;--a-glow:rgba(251,191,36,0.35);--a-ring:rgba(251,191,36,0.45);--a-text-d:#fff6e0;--a-text-l:#543d05;--a-card-d:rgba(96,66,10,.55);--a-border-d:rgba(255,215,140,.28);--a-search-d:rgba(96,66,10,.55);--a-results-d:rgba(62,42,6,.96);--a-border-l:rgba(84,61,5,0.18)}
+body[data-analog-theme="lime"]{--a-accent:#a3e635;--a-face:#f4fbe6;--a-ink:#31490b;--a-glow:rgba(163,230,53,0.35);--a-ring:rgba(163,230,53,0.45);--a-text-d:#f2fbe4;--a-text-l:#31490b;--a-card-d:rgba(52,84,14,.55);--a-border-d:rgba(200,240,150,.25);--a-search-d:rgba(52,84,14,.55);--a-results-d:rgba(34,56,8,.96);--a-border-l:rgba(49,73,11,0.18)}
+body[data-analog-theme="sky"]{--a-accent:#38bdf8;--a-face:#eaf6ff;--a-ink:#0b3d5c;--a-glow:rgba(56,189,248,0.35);--a-ring:rgba(56,189,248,0.45);--a-text-d:#e6f6ff;--a-text-l:#0b3d5c;--a-card-d:rgba(8,80,120,.55);--a-border-d:rgba(150,220,255,.28);--a-search-d:rgba(8,80,120,.55);--a-results-d:rgba(5,52,80,.96);--a-border-l:rgba(11,61,92,0.18)}
+body[data-analog-theme="indigo"]{--a-accent:#818cf8;--a-face:#eeefff;--a-ink:#262262;--a-glow:rgba(129,140,248,0.35);--a-ring:rgba(129,140,248,0.45);--a-text-d:#eceaff;--a-text-l:#262262;--a-card-d:rgba(46,42,116,.55);--a-border-d:rgba(180,182,255,.28);--a-search-d:rgba(46,42,116,.55);--a-results-d:rgba(30,28,78,.96);--a-border-l:rgba(38,34,98,0.18)}
+body[data-analog-theme="copper"]{--a-accent:#e09a5f;--a-face:#fdf0e2;--a-ink:#4e2c12;--a-glow:rgba(224,154,95,0.35);--a-ring:rgba(224,154,95,0.45);--a-text-d:#fdeedd;--a-text-l:#4e2c12;--a-card-d:rgba(92,52,24,.55);--a-border-d:rgba(240,190,150,.25);--a-search-d:rgba(92,52,24,.55);--a-results-d:rgba(60,34,16,.96);--a-border-l:rgba(78,44,18,0.18)}
+body[data-analog-theme="olive"]{--a-accent:#b5bd6b;--a-face:#f6f8e6;--a-ink:#3a4215;--a-glow:rgba(181,189,107,0.35);--a-ring:rgba(181,189,107,0.45);--a-text-d:#f4f6e2;--a-text-l:#3a4215;--a-card-d:rgba(70,78,28,.55);--a-border-d:rgba(220,230,170,.25);--a-search-d:rgba(70,78,28,.55);--a-results-d:rgba(46,52,18,.96);--a-border-l:rgba(58,66,21,0.18)}
+body[data-design="analog"][data-theme="dark"]{--a-card:var(--a-card-d);--a-border:var(--a-border-d);--a-search:var(--a-search-d);--a-results:var(--a-results-d);color:var(--a-text-d)}
+body[data-design="analog"][data-theme="light"]{--a-card:rgba(255,255,255,.62);--a-border:var(--a-border-l);--a-search:rgba(255,255,255,.82);--a-results:#fff;color:var(--a-text-l)}
+body[data-design="analog"][data-theme="dark"] header{background:rgba(0,0,0,.25);backdrop-filter:blur(14px);border-bottom-color:var(--a-border)}
+body[data-design="analog"][data-theme="light"] header{background:rgba(255,255,255,.6);backdrop-filter:blur(14px);border-bottom-color:var(--a-border)}
+body[data-design="analog"][data-theme="light"] .stars{display:none}
+body[data-design="analog"][data-analog-theme="midnight"][data-theme="dark"]{background:radial-gradient(90% 75% at 50% 40%,#14305f 0%,#0a1e42 48%,#050f26 100%)}
+body[data-design="analog"][data-analog-theme="midnight"][data-theme="light"]{background:radial-gradient(90% 75% at 50% 38%,#ffffff 0%,#e3edfb 55%,#c9dcf5 100%)}
+body[data-design="analog"][data-analog-theme="ocean"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#064e63 0%,#04304a 52%,#021a2e 100%)}
+body[data-design="analog"][data-analog-theme="ocean"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#d9f2f5 55%,#b3e2ea 100%)}
+body[data-design="analog"][data-analog-theme="sunset"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b2440 0%,#3d1630 52%,#1c0a1e 100%)}
+body[data-design="analog"][data-analog-theme="sunset"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffaf4 0%,#ffe7d6 55%,#ffd3b8 100%)}
+body[data-design="analog"][data-analog-theme="forest"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#0c4a34 0%,#06301f 52%,#021a10 100%)}
+body[data-design="analog"][data-analog-theme="forest"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#dff5e6 55%,#b9e6c8 100%)}
+body[data-design="analog"][data-analog-theme="purple"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#3b1d6e 0%,#241046 52%,#100626 100%)}
+body[data-design="analog"][data-analog-theme="purple"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#ece4fb 55%,#d5c6f5 100%)}
+body[data-design="analog"][data-analog-theme="mono"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2c2f36 0%,#17191e 52%,#0a0b0e 100%)}
+body[data-design="analog"][data-analog-theme="mono"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#eeeef0 55%,#d8d9de 100%)}
+body[data-design="analog"][data-analog-theme="rose"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6d143c 0%,#450c28 52%,#220614 100%)}
+body[data-design="analog"][data-analog-theme="rose"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff7fa 0%,#fde3ee 55%,#f8c3da 100%)}
+body[data-design="analog"][data-analog-theme="crimson"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6e1420 0%,#450c14 52%,#22060a 100%)}
+body[data-design="analog"][data-analog-theme="crimson"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff8f8 0%,#fde0e0 55%,#f6bcbc 100%)}
+body[data-design="analog"][data-analog-theme="amber"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b4708 0%,#452e05 52%,#221603 100%)}
+body[data-design="analog"][data-analog-theme="amber"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffdf4 0%,#fdeec4 55%,#f7dc94 100%)}
+body[data-design="analog"][data-analog-theme="lime"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#365c0d 0%,#223b08 52%,#101d04 100%)}
+body[data-design="analog"][data-analog-theme="lime"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfff5 0%,#ecf8d2 55%,#d6efa6 100%)}
+body[data-design="analog"][data-analog-theme="sky"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#075985 0%,#043a5c 52%,#021e30 100%)}
+body[data-design="analog"][data-analog-theme="sky"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f5fbff 0%,#d8f0fd 55%,#aeddf8 100%)}
+body[data-design="analog"][data-analog-theme="indigo"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2e2a7a 0%,#1d1a52 52%,#0e0c2c 100%)}
+body[data-design="analog"][data-analog-theme="indigo"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f8f8ff 0%,#e2e2fb 55%,#c2c3f4 100%)}
+body[data-design="analog"][data-analog-theme="copper"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#5f3418 0%,#3d2110 52%,#1e1007 100%)}
+body[data-design="analog"][data-analog-theme="copper"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffaf4 0%,#f7e2cd 55%,#ecc39c 100%)}
+body[data-design="analog"][data-analog-theme="olive"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#454d1c 0%,#2c3212 52%,#151908 100%)}
+body[data-design="analog"][data-analog-theme="olive"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfef5 0%,#eff2d4 55%,#dde3ae 100%)}
+body[data-design="analog"] .ana-face{fill:var(--a-face)}
+body[data-design="analog"] .ana-ring{stroke:var(--a-ring)}
+body[data-design="analog"] .ana-inner{stroke:var(--a-border)}
+body[data-design="analog"] .ana-tick{stroke:var(--a-ink)}
+body[data-design="analog"] .ana-num{fill:var(--a-ink)}
+body[data-design="analog"] .ana-hand{fill:var(--a-ink)}
+body[data-design="analog"] .ana-center{fill:var(--a-ink)}
+body[data-design="analog"] .ana-dot{fill:var(--a-accent)}
+body[data-design="analog"] [id$="Second"] line,body[data-design="analog"] [id$="Second"] circle{stroke:var(--a-accent)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1px 1px at 12% 22%,#cfe2ff 50%,transparent 51%),radial-gradient(1px 1px at 82% 16%,#cfe2ff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 68% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 70%,#cfe2ff 50%,transparent 51%),radial-gradient(1px 1px at 90% 62%,#cfe2ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 52%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 12%,#cfe2ff 50%,transparent 51%),radial-gradient(1px 1px at 58% 82%,#cfe2ff 50%,transparent 51%)}
+.analog-svg{width:min(50dvh,78vw,500px);height:auto;filter:drop-shadow(0 0 44px var(--a-glow,rgba(140,185,255,.35))) drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+body[data-design="analog"] .date-line{margin-top:16px;font-size:12px;letter-spacing:.46em;padding-left:.46em;text-transform:uppercase;text-align:center}
+body[data-design="analog"][data-theme="dark"] .date-line{color:var(--a-accent)}
+body[data-design="analog"][data-theme="light"] .date-line{color:var(--a-ink);opacity:.75}
+.analog-panel.has-extras .analog-svg{width:min(40dvh,64vw,400px)}
+.analog-extras{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(14px,3dvh,26px)}
+.analog-extra{position:relative;text-align:center;padding:12px 16px 10px;border-radius:20px;background:var(--a-card);border:1px solid var(--a-border);backdrop-filter:blur(8px)}
+.analog-mini-svg{width:112px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.analog-extra .an{font-size:13px;font-weight:600;margin-top:7px}
+.analog-extra .at{font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}
+.analog-extra .ao{font-size:10.5px;opacity:.6}
+.analog-del{position:absolute;top:5px;right:7px;width:24px;height:24px;border-radius:99px;font-size:12px;opacity:.4;z-index:2}
+.analog-extra .analog-mini-svg{pointer-events:none}
+.analog-del:hover{opacity:1}
+.analog-add{margin-top:16px;padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;min-height:36px;border:1.5px solid var(--a-ring);background:var(--a-card)}
+.analog-add[hidden]{display:none}
+.analog-search-wrap{position:relative;margin-top:12px;width:min(300px,88vw)}
+.analog-search-wrap[hidden]{display:none}
+.analog-search{width:100%;border-radius:99px;padding:10px 16px;font-size:14px;outline:none;border:1px solid var(--a-border);background:var(--a-search);color:inherit}
+.analog-search::placeholder{color:currentColor;opacity:.5}
+.analog-results{position:absolute;left:0;right:0;top:calc(100% + 6px);border-radius:16px;overflow:hidden;z-index:6;background:var(--a-results);border:1px solid var(--a-border);box-shadow:0 18px 44px rgba(0,10,40,.4);text-align:left}
+.analog-results button{display:flex;justify-content:space-between;width:100%;padding:10px 15px;font-size:13.5px}
+.analog-results button:hover{background:rgba(140,140,160,.18)}
+.analog-results small{opacity:.55}
+
+/* ---------- World view (colour themes × dark/light) ---------- */
+body[data-design="world"]{--w-accent:#5b9bff;--w-card:rgba(16,40,88,.5);--w-border:rgba(140,180,255,.2);--w-search:rgba(20,45,95,.55);--w-results:rgba(10,26,60,.96)}
+body[data-design="world"][data-theme="light"]{--w-card:rgba(255,255,255,.72);--w-border:rgba(30,70,140,.14);--w-search:rgba(255,255,255,.8);--w-results:#fff}
+body[data-world-theme="midnight"]{--w-accent:#5b9bff}
+body[data-world-theme="ocean"]{--w-accent:#22b8cf}
+body[data-world-theme="sunset"]{--w-accent:#ff8a5c}
+body[data-world-theme="forest"]{--w-accent:#34d399}
+body[data-world-theme="purple"]{--w-accent:#a78bfa}
+body[data-world-theme="mono"]{--w-accent:#9aa3b2}
+body[data-design="world"][data-theme="dark"]{color:#eaf1ff}
+body[data-design="world"][data-theme="dark"] header{background:rgba(5,15,40,.45);backdrop-filter:blur(14px);border-bottom-color:rgba(180,200,255,.14)}
+body[data-design="world"][data-theme="light"]{color:#12264a}
+body[data-design="world"][data-theme="light"] header{background:rgba(255,255,255,.6);backdrop-filter:blur(14px);border-bottom-color:rgba(30,70,140,.14)}
+body[data-design="world"][data-world-theme="midnight"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#0d2a63 0%,#071a44 52%,#030d28 100%)}
+body[data-design="world"][data-world-theme="ocean"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#064e63 0%,#04304a 52%,#021a2e 100%)}
+body[data-design="world"][data-world-theme="sunset"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b2440 0%,#3d1630 52%,#1c0a1e 100%);color:#ffece2}
+body[data-design="world"][data-world-theme="forest"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#0c4a34 0%,#06301f 52%,#021a10 100%);color:#e6f7ec}
+body[data-design="world"][data-world-theme="purple"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#3b1d6e 0%,#241046 52%,#100626 100%);color:#f0eaff}
+body[data-design="world"][data-world-theme="mono"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2c2f36 0%,#17191e 52%,#0a0b0e 100%);color:#eef0f4}
+body[data-design="world"][data-world-theme="midnight"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#e2ecfa 55%,#c7dbf4 100%)}
+body[data-design="world"][data-world-theme="ocean"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#d9f2f5 55%,#b3e2ea 100%);color:#0b3542}
+body[data-design="world"][data-world-theme="sunset"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffaf4 0%,#ffe7d6 55%,#ffd3b8 100%);color:#4a2413}
+body[data-design="world"][data-world-theme="forest"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#dff5e6 55%,#b9e6c8 100%);color:#0f3a26}
+body[data-design="world"][data-world-theme="purple"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#ece4fb 55%,#d5c6f5 100%);color:#2c1850}
+body[data-design="world"][data-world-theme="mono"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#ffffff 0%,#eeeef0 55%,#d8d9de 100%);color:#22242a}
+.world-palette{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;margin-bottom:14px}
+.wdot{width:clamp(17px,3vw,24px);height:clamp(17px,3vw,24px);border-radius:50%;flex:none;border:1.5px solid transparent;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.wdot[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 5px rgba(0,0,0,.28)}
+body[data-design="world"][data-theme="dark"][data-world-theme="ocean"]{--w-card:rgba(6,58,74,.55);--w-search:rgba(6,58,74,.55);--w-border:rgba(120,220,235,.25);--w-results:rgba(4,38,52,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="sunset"]{--w-card:rgba(74,30,46,.55);--w-search:rgba(74,30,46,.55);--w-border:rgba(255,170,140,.25);--w-results:rgba(48,18,34,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="forest"]{--w-card:rgba(10,62,42,.55);--w-search:rgba(10,62,42,.55);--w-border:rgba(140,230,180,.25);--w-results:rgba(6,40,26,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="purple"]{--w-card:rgba(52,30,96,.55);--w-search:rgba(52,30,96,.55);--w-border:rgba(190,165,255,.28);--w-results:rgba(34,18,66,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="mono"]{--w-card:rgba(44,47,54,.6);--w-search:rgba(44,47,54,.6);--w-border:rgba(200,205,215,.22);--w-results:rgba(28,30,36,.96)}
+
+body[data-world-theme="rose"]{--w-accent:#f472b6}
+body[data-world-theme="crimson"]{--w-accent:#f87171}
+body[data-world-theme="amber"]{--w-accent:#fbbf24}
+body[data-world-theme="lime"]{--w-accent:#a3e635}
+body[data-world-theme="sky"]{--w-accent:#38bdf8}
+body[data-world-theme="indigo"]{--w-accent:#818cf8}
+body[data-world-theme="copper"]{--w-accent:#e09a5f}
+body[data-world-theme="olive"]{--w-accent:#b5bd6b}
+body[data-design="world"][data-world-theme="rose"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6d143c 0%,#450c28 52%,#220614 100%);color:#ffe9f3}
+body[data-design="world"][data-world-theme="crimson"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6e1420 0%,#450c14 52%,#22060a 100%);color:#ffecec}
+body[data-design="world"][data-world-theme="amber"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#6b4708 0%,#452e05 52%,#221603 100%);color:#fff6e0}
+body[data-design="world"][data-world-theme="lime"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#365c0d 0%,#223b08 52%,#101d04 100%);color:#f2fbe4}
+body[data-design="world"][data-world-theme="sky"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#075985 0%,#043a5c 52%,#021e30 100%);color:#e6f6ff}
+body[data-design="world"][data-world-theme="indigo"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#2e2a7a 0%,#1d1a52 52%,#0e0c2c 100%);color:#eceaff}
+body[data-design="world"][data-world-theme="copper"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#5f3418 0%,#3d2110 52%,#1e1007 100%);color:#fdeedd}
+body[data-design="world"][data-world-theme="olive"][data-theme="dark"]{background:radial-gradient(90% 80% at 30% 35%,#454d1c 0%,#2c3212 52%,#151908 100%);color:#f4f6e2}
+body[data-design="world"][data-world-theme="rose"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff7fa 0%,#fde3ee 55%,#f8c3da 100%);color:#571233}
+body[data-design="world"][data-world-theme="crimson"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fff8f8 0%,#fde0e0 55%,#f6bcbc 100%);color:#571212}
+body[data-design="world"][data-world-theme="amber"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffdf4 0%,#fdeec4 55%,#f7dc94 100%);color:#543d05}
+body[data-design="world"][data-world-theme="lime"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfff5 0%,#ecf8d2 55%,#d6efa6 100%);color:#31490b}
+body[data-design="world"][data-world-theme="sky"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f5fbff 0%,#d8f0fd 55%,#aeddf8 100%);color:#0b3d5c}
+body[data-design="world"][data-world-theme="indigo"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#f8f8ff 0%,#e2e2fb 55%,#c2c3f4 100%);color:#262262}
+body[data-design="world"][data-world-theme="copper"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fffaf4 0%,#f7e2cd 55%,#ecc39c 100%);color:#4e2c12}
+body[data-design="world"][data-world-theme="olive"][data-theme="light"]{background:radial-gradient(90% 80% at 30% 35%,#fdfef5 0%,#eff2d4 55%,#dde3ae 100%);color:#3a4215}
+body[data-design="world"][data-theme="dark"][data-world-theme="rose"]{--w-card:rgba(96,20,54,.55);--w-search:rgba(96,20,54,.55);--w-border:rgba(255,170,210,.25);--w-results:rgba(62,12,36,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="crimson"]{--w-card:rgba(96,20,30,.55);--w-search:rgba(96,20,30,.55);--w-border:rgba(255,170,170,.25);--w-results:rgba(62,12,20,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="amber"]{--w-card:rgba(96,66,10,.55);--w-search:rgba(96,66,10,.55);--w-border:rgba(255,215,140,.28);--w-results:rgba(62,42,6,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="lime"]{--w-card:rgba(52,84,14,.55);--w-search:rgba(52,84,14,.55);--w-border:rgba(200,240,150,.25);--w-results:rgba(34,56,8,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="sky"]{--w-card:rgba(8,80,120,.55);--w-search:rgba(8,80,120,.55);--w-border:rgba(150,220,255,.28);--w-results:rgba(5,52,80,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="indigo"]{--w-card:rgba(46,42,116,.55);--w-search:rgba(46,42,116,.55);--w-border:rgba(180,182,255,.28);--w-results:rgba(30,28,78,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="copper"]{--w-card:rgba(92,52,24,.55);--w-search:rgba(92,52,24,.55);--w-border:rgba(240,190,150,.25);--w-results:rgba(60,34,16,.96)}
+body[data-design="world"][data-theme="dark"][data-world-theme="olive"]{--w-card:rgba(70,78,28,.55);--w-search:rgba(70,78,28,.55);--w-border:rgba(220,230,170,.25);--w-results:rgba(46,52,18,.96)}
+body[data-design="world"] [id$="Second"] line,body[data-design="world"] [id$="Second"] circle{stroke:var(--w-accent)}
+body[data-design="world"] .world-svg>circle:last-child,body[data-design="world"] .wmini>circle:last-child{fill:var(--w-accent)}
+.world-wrap{display:flex;gap:clamp(20px,4vw,60px);align-items:center;justify-content:center;width:100%;max-width:1280px;flex-wrap:wrap}
+.world-local{display:flex;flex-direction:column;align-items:center;flex:none}
+.world-local-meta{display:flex;flex-direction:column;align-items:center}
+.world-svg{width:min(42dvh,72vw,420px);height:auto;filter:drop-shadow(0 24px 44px rgba(0,10,40,.45))}
+.world-local-date{margin-top:14px;font-size:11px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;opacity:.65}
+.world-local-time{font-size:clamp(44px,6vw,68px);font-weight:200;line-height:1.1;font-variant-numeric:tabular-nums}
+.world-local-time small{font-size:.42em;opacity:.6;margin-left:.18em}
+.world-local-tz{font-size:13.5px;opacity:.75}
+.world-side{flex:1;min-width:300px;max-width:720px}
+.world-search-wrap{position:relative;margin-bottom:14px}
+.world-search{width:100%;border-radius:99px;padding:11px 18px;font-size:14px;outline:none;border:1px solid}
+.world-search{background:var(--w-search);border-color:var(--w-border);color:inherit}
+.world-search::placeholder{color:currentColor;opacity:.5}
+.world-results{position:absolute;left:0;right:0;top:calc(100% + 6px);border-radius:18px;overflow:hidden;z-index:6;box-shadow:0 20px 50px rgba(0,10,40,.35)}
+.world-results{background:var(--w-results);border:1px solid var(--w-border)}
+.world-results button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:11px 16px;font-size:14px}
+.world-results button:hover{background:rgba(120,165,255,.16)}
+.world-results small{opacity:.55}
+.world-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wcard{border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;position:relative;border:1px solid var(--w-border);background:var(--w-card);cursor:pointer;text-align:left}
+body[data-theme="light"] .wcard{box-shadow:0 10px 28px rgba(30,40,80,.1)}
+.wcard.selected{box-shadow:0 0 0 2px var(--w-accent)}
+.wcard .wtemp{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:600;margin-top:7px;font-variant-numeric:tabular-nums}
+.wcard .wtemp svg{width:21px;height:21px;flex:none}
+.wcard .wtemp small{font-size:11px;font-weight:450;opacity:.6}
+.wcard .wn{font-size:16px;font-weight:600}
+.wcard .wc{font-size:12px;opacity:.6}
+.wcard .wt{font-size:32px;font-weight:250;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:6px}
+.wcard .wt small{font-size:.45em;opacity:.55;margin-left:.15em}
+.wcard .wd{font-size:12.5px;opacity:.8;margin-top:4px}
+.wcard .wo{font-size:11.5px;opacity:.55}
+.wcard .wdiff{position:absolute;top:12px;right:38px;font-size:11.5px;opacity:.75;display:flex;align-items:center;gap:4px}
+.wcard .wdiff svg{width:13px;height:13px}
+.wcard .wdel{position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:99px;font-size:13px;opacity:.35}
+.wcard .wdel:hover{opacity:1}
+.wcard .wmini{width:76px;height:76px;flex:none;align-self:center}
+.world-empty{font-size:13.5px;opacity:.65;text-align:center;padding:22px 0}
+
+/* ---------- Focus view ---------- */
+body[data-design="focus"][data-theme="light"]{background:radial-gradient(110% 90% at 50% 30%,#ffffff 0%,#f4f5f8 62%,#e6e9f2 100%);color:#1b1b22}
+body[data-design="focus"][data-theme="light"] header{background:rgba(251,251,253,.75);backdrop-filter:blur(16px);border-bottom-color:#e3e3e8}
+body[data-design="focus"][data-theme="dark"]{background:radial-gradient(110% 90% at 50% 30%,#1e1e26 0%,#121218 62%,#0a0a0e 100%);color:#f2f2f7}
+body[data-design="focus"][data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.09)}
+.focus-date{font-size:14.5px;opacity:.55}
+.focus-time{font-size:min(15vw,24dvh,190px);font-weight:200;letter-spacing:-.02em;line-height:1.08;font-variant-numeric:tabular-nums;white-space:nowrap}
+.focus-time small{font-size:.16em;font-weight:500;letter-spacing:.08em;margin-left:.3em;vertical-align:1.1em;opacity:.5}
+.focus-greet{font-size:14.5px;opacity:.55;margin-bottom:clamp(18px,3.4dvh,34px)}
+.focus-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;max-width:980px}
+.fcard{flex:1 1 250px;max-width:318px;border-radius:26px;padding:18px 20px 20px;border:1px solid;text-align:center}
+body[data-theme="light"] .fcard{background:rgba(255,255,255,.88);border-color:rgba(0,0,0,.05);box-shadow:0 18px 44px rgba(40,45,80,.1)}
+body[data-theme="dark"] .fcard{background:rgba(34,34,44,.72);border-color:rgba(255,255,255,.08);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.fcard-head{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:550;text-align:left}
+.fcard-head i{width:7px;height:7px;border-radius:50%;display:block}
+.ring-wrap{position:relative;width:132px;height:132px;margin:14px auto 4px}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke-width:7;opacity:.14}
+.ring-fg{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.ring-btn{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:#1b1b22;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+body[data-theme="dark"] .ring-btn{background:#f2f2f7;color:#14141c}
+.ring-btn svg{width:19px;height:19px;transform:none}
+.fbig{font-size:42px;font-weight:250;font-variant-numeric:tabular-nums;line-height:1.15}
+.fsub{font-size:12.5px;opacity:.55}
+.fdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.fdots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.18;display:block}
+.fdots i.on{opacity:.9;background:#ff7a3c}
+.fbtns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.pill{padding:8px 16px;border-radius:99px;font-size:13px;font-weight:550;border:1px solid;min-height:36px}
+body[data-theme="light"] .pill{background:#f0f1f5;border-color:transparent;color:#2a2a33}
+body[data-theme="dark"] .pill{background:rgba(255,255,255,.09);border-color:transparent;color:#ececf2}
+.pill.on{background:#dbeafe;color:#1d4ed8}
+body[data-theme="dark"] .pill.on{background:rgba(80,140,255,.28);color:#bcd4ff}
+.pill.primary{background:#1b1b22;color:#fff}
+body[data-theme="dark"] .pill.primary{background:#f2f2f7;color:#14141c}
+.finput{border-radius:12px;padding:8px 10px;font-size:15px;border:1px solid;text-align:center;outline:none}
+body[data-theme="light"] .finput{background:#f5f5f8;border-color:#e2e2e8;color:#1b1b22}
+body[data-theme="dark"] .finput{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#f2f2f7}
+.alarm-time{font-size:46px;font-weight:250;font-variant-numeric:tabular-nums;margin-top:16px}
+.switch{position:relative;width:52px;height:30px;border-radius:99px;background:rgba(127,127,140,.35);transition:background .25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:left .25s}
+.switch[aria-checked="true"]{background:#0aa5c4}
+.switch[aria-checked="true"]::after{left:25px}
+.alarm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:11px 14px;border-radius:16px}
+body[data-theme="light"] .alarm-row{background:#f0f1f5}
+body[data-theme="dark"] .alarm-row{background:rgba(255,255,255,.07)}
+.alarm-row span{font-size:13.5px;font-weight:550}
+.stopwatch{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sw-panel{display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.sw-panel.open{display:flex}
+.sw-time{font-size:34px;font-weight:250;font-variant-numeric:tabular-nums;min-width:150px;text-align:center}
+.sw-laps{font-size:12.5px;opacity:.65;max-height:76px;overflow-y:auto;text-align:center;line-height:1.7}
+.focus-note{margin-top:14px;font-size:11.5px;opacity:.45;text-align:center}
+
+/* ---------- NightStand: ONE colour only — deep red / maroon on pure black.
+   No gradient, no colour options, nothing else lit. Date and hint are the
+   same maroon, dimmer; fullscreen is black edge to edge. ---------- */
+body[data-design="nightstand"]{background:#000;color:#a31621}
+body[data-design="nightstand"] main{background:#000}
+body[data-design="nightstand"] header{opacity:.32;background:transparent;border-bottom-color:transparent;backdrop-filter:none}
+body[data-design="nightstand"] header:hover{opacity:.9}
+[data-design-panel="nightstand"]{cursor:pointer;background:#000}
+.night-time{font-size:min(21vw,36dvh,290px);font-weight:250;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a31621;text-shadow:0 0 34px rgba(163,22,33,.38)}
+.night-ampm{font-size:.15em;font-weight:500;letter-spacing:.1em;margin-left:.4em;vertical-align:1em;color:#a31621}
+body[data-design="nightstand"] .date-line{color:#6d0f18;margin-top:12px;font-size:clamp(13px,1.8vw,17px)}
+.night-hint{margin-top:clamp(22px,5dvh,44px);font-size:11px;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;color:#57101a}
+body[data-design="nightstand"] .design-switcher{background:#000;border:1px solid rgba(163,22,33,.4);color:#a31621;backdrop-filter:none}
+body[data-design="nightstand"] .design-switcher button[aria-pressed="true"]{background:rgba(163,22,33,.22)}
+body.fs[data-design="nightstand"]{background:#000}
+body.fs[data-design="nightstand"] .exit-fs{color:#7d1220;background:rgba(125,18,32,.16)}
+
+/* ---------- City badge + design switcher (switch from anywhere) ---------- */
+.city-badge{position:fixed;bottom:calc(62px + var(--bottom-pad));left:50%;transform:translateX(-50%);z-index:26;display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:600;backdrop-filter:blur(12px);opacity:.92}
+.city-badge[hidden]{display:none}
+body[data-theme="dark"] .city-badge{background:rgba(28,28,38,.6);color:#fff;border:1px solid rgba(255,255,255,.16)}
+body[data-theme="light"] .city-badge{background:rgba(255,255,255,.75);color:#22242a;border:1px solid rgba(0,0,0,.1)}
+.city-badge small{font-weight:450;opacity:.65}
+.design-switcher{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--bottom-pad));z-index:25;display:none;align-items:center;gap:1px;padding:5px 7px;border-radius:99px;opacity:.16;transition:opacity .5s;max-width:96vw;overflow-x:auto;scrollbar-width:none}
+.design-switcher::-webkit-scrollbar{display:none}
+body[data-design="nightstand"]:not(.fs) .design-switcher{display:flex}
+body[data-theme="dark"] .design-switcher{background:rgba(24,24,32,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);color:#fff}
+body[data-theme="light"] .design-switcher{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);backdrop-filter:blur(12px);color:#22242a}
+.design-switcher.awake,.design-switcher:hover,.design-switcher:focus-within{opacity:1}
+.design-switcher button{font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:7px 8px;border-radius:99px;opacity:.55;white-space:nowrap;min-height:30px}
+.design-switcher button:hover{opacity:.95}
+.design-switcher button[aria-pressed="true"]{opacity:1;background:rgba(140,140,160,.38)}
+
+/* ---------- Alarm banner ---------- */
+.alarm-banner{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:14px;padding:14px 20px;border-radius:22px;background:rgba(24,24,32,.94);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:94vw;flex-wrap:wrap;justify-content:center}
+.alarm-banner.show{display:flex;animation:fade .35s ease}
+.alarm-banner b{font-size:17px;font-weight:600}
+.alarm-banner .pill{background:rgba(255,255,255,.14);color:#fff}
+.alarm-banner .pill.primary{background:#ff7a3c;color:#fff}
+
+@media (max-width:900px){.logo{display:none}.nav-scroll{justify-content:flex-start}}
+@media (max-width:640px){
+  .nav-btn{font-size:12px;padding:7px 8px}
+  .tool-btn{width:31px}
+  .analog-mini-svg{width:92px}
+  .flip-labels span{letter-spacing:.16em}
+  .world-grid{grid-template-columns:1fr}
+  .focus-time{font-size:min(19vw,20dvh,190px)}
+  .design-switcher{padding:4px 5px}
+  .design-switcher button{font-size:9.5px;padding:6px 5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .design,.alarm-banner.show{animation:none}
+  .ring-fg{transition:none}
+}
+</style>
+</head>
+<body data-design="flip" data-theme="dark" data-flip-theme="copper" data-analog-theme="midnight" data-mech-theme="gold">
+<header>
+  <nav aria-label="Clock designs">
+    <a class="tool-btn" id="homeBtn" href="https://idoitforfree.com" aria-label="Home — idoitforfree.com" title="Home — idoitforfree.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+    <button type="button" class="tool-btn" id="themeBtn" aria-label="Toggle dark or light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="43"/><path d="M50 27v24l16 10" stroke-linecap="round"/></svg></span>
+    <span class="nav-scroll" id="navScroll">
+      <button type="button" class="nav-btn" data-design-btn="flip" aria-pressed="true">Flip</button>
+      <button type="button" class="nav-btn" data-design-btn="digital" aria-pressed="false">Digital</button>
+      <button type="button" class="nav-btn" data-design-btn="mechanical" aria-pressed="false">Mechanical</button>
+      <button type="button" class="nav-btn" data-design-btn="analog" aria-pressed="false">Analog</button>
+      <button type="button" class="nav-btn" data-design-btn="world" aria-pressed="false">World</button>
+      <button type="button" class="nav-btn" data-design-btn="focus" aria-pressed="false">Focus</button>
+      <button type="button" class="nav-btn" data-design-btn="nightstand" aria-pressed="false">NightStand</button>
+    </span>
+    <span class="tools">
+      <button type="button" class="tool-btn" id="weatherToggleBtn" aria-label="Show weather" title="Show weather" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 .4-8.97A6 6 0 0 0 6.2 10.6 4 4 0 0 0 7 18z"/><circle cx="17.5" cy="5.5" r="2.4"/></svg></button>
+      <button type="button" class="tool-btn" id="formatBtn" aria-label="Toggle 12 or 24 hour">12h</button>
+      <button type="button" class="tool-btn" id="fsBtn" aria-label="Fullscreen clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </span>
+  </nav>
+</header>
+<div class="alarm-banner" id="alarmBanner" role="alert">
+  <b id="alarmBannerText">Alarm</b>
+  <button type="button" class="pill" id="alarmSnooze">Snooze 5 min</button>
+  <button type="button" class="pill primary" id="alarmStop">Stop</button>
+</div>
+
+<button type="button" class="city-badge" id="cityBadge" hidden aria-label="Return to local time"><span id="cityBadgeName"></span><small>✕ local</small></button>
+
+<aside id="weatherWidget" hidden aria-label="Weather — drag to move" title="Drag to move" tabindex="0">
+  <div class="ww-top">
+    <div><div class="ww-city" id="wwCity">My location</div><div class="ww-cond" id="wwCond">Loading live weather…</div></div>
+    <button type="button" class="ww-close" id="wwClose" aria-label="Hide weather" title="Hide weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.6A9.8 9.8 0 0 1 12 4.5c7 0 11 7.5 11 7.5a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 1 12s4 7.5 11 7.5c1.4 0 2.7-.3 3.9-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+  </div>
+  <div class="ww-main"><div class="ww-temp" id="wwTemp">--°</div><div class="ww-icon" id="wwIcon" aria-hidden="true"></div></div>
+  <div class="ww-tools">
+    <input class="ww-search" id="wwSearch" type="search" placeholder="Search city…" aria-label="Search city for weather" autocomplete="off">
+    <button type="button" class="ww-unit" id="wwUnit" aria-label="Toggle Celsius or Fahrenheit">°C</button>
+    <div class="ww-results" id="wwResults" hidden></div>
+  </div>
+  <p class="ww-msg" id="wwMsg"></p>
+</aside>
+<button type="button" id="fsWeatherBtn" aria-label="Hide weather" title="Hide weather" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 .4-8.97A6 6 0 0 0 6.2 10.6 4 4 0 0 0 7 18z"/><circle cx="17.5" cy="5.5" r="2.4"/></svg></button>
+
+<main id="stage">
+  <p class="sr-only" aria-live="polite" id="srTime"></p>
+  <button type="button" class="exit-fs" id="exitFs" aria-label="Exit fullscreen">✕</button>
+
+  <!-- Flip -->
+  <section class="design active" data-design-panel="flip" aria-label="Black flip clock">
+    <div class="flip-housing">
+      <div class="flip-row" id="flipRow"></div>
+      <div class="flip-labels"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+    </div>
+    <div class="date-line" id="flipDate"></div>
+    <div class="flip-controls palette-row" id="flipDots" aria-label="Flip clock colour theme"></div>
+  </section>
+
+  <!-- Digital -->
+  <section class="design" data-design-panel="digital" aria-label="Apple Minimal digital clock">
+    <div class="apple-time"><span id="appleTime">--:--:--</span><span class="apple-ampm" id="appleAmpm"></span></div>
+    <div class="date-line" id="appleDate"></div>
+  </section>
+
+  <!-- Mechanical -->
+  <section class="design" data-design-panel="mechanical" aria-label="Mechanical skeleton clock">
+    <svg class="mech-svg" id="mechSvg" viewBox="0 0 600 820" role="img" aria-label="Mechanical skeleton clock with swinging pendulum"></svg>
+    <div class="mech-dots" id="mechDots" aria-label="Mechanical clock colour"></div>
+    <div class="sr-only" id="mechTime">--:--:--</div>
+    <div class="sr-only" id="mechDate"></div>
+  </section>
+
+  <!-- Analog -->
+  <section class="design analog-panel" data-design-panel="analog" id="analogPanel" aria-label="Analog clock, current location">
+    <div class="stars" aria-hidden="true"></div>
+    <div id="analogMount"></div>
+    <div class="date-line" id="analogDate"></div>
+    <div class="analog-palette palette-row" id="analogDots" aria-label="Analog clock colour theme"></div>
+    <div class="analog-extras" id="analogExtras"></div>
+    <button type="button" class="analog-add" id="analogAdd">+ Add clock</button>
+    <div class="analog-search-wrap" id="analogSearchWrap" hidden>
+      <input class="analog-search" id="analogSearch" type="search" placeholder="Search city to add…" aria-label="Search city to add analog clock" autocomplete="off">
+      <div class="analog-results" id="analogResults" hidden></div>
+    </div>
+  </section>
+
+  <!-- World -->
+  <section class="design" data-design-panel="world" aria-label="World clock">
+    <div class="world-wrap">
+      <div class="world-local">
+        <div id="worldMount"></div>
+        <div class="world-local-meta">
+          <div class="world-local-date" id="worldLocalDate"></div>
+          <div class="world-local-time"><span id="worldLocalTime">--:--</span><small id="worldLocalSec"></small></div>
+          <div class="world-local-tz" id="worldLocalTz"></div>
+        </div>
+      </div>
+      <div class="world-side">
+        <div class="world-palette" aria-label="World clock colour theme">
+          <button type="button" class="wdot" data-world-theme-btn="midnight" style="background:#2b5fc7" aria-label="Midnight theme" aria-pressed="true"></button>
+          <button type="button" class="wdot" data-world-theme-btn="ocean" style="background:#14b8cf" aria-label="Ocean theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="sunset" style="background:#ff8a5c" aria-label="Sunset theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="forest" style="background:#22b573" aria-label="Forest theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="purple" style="background:#8b5cf6" aria-label="Purple theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="mono" style="background:#8a919e" aria-label="Mono theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="rose" style="background:#f472b6" aria-label="Rose theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="crimson" style="background:#ef4444" aria-label="Crimson theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="amber" style="background:#f59e0b" aria-label="Amber theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="lime" style="background:#84cc16" aria-label="Lime theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="sky" style="background:#38bdf8" aria-label="Sky theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="indigo" style="background:#6366f1" aria-label="Indigo theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="copper" style="background:#c2703d" aria-label="Copper theme" aria-pressed="false"></button>
+          <button type="button" class="wdot" data-world-theme-btn="olive" style="background:#8a9440" aria-label="Olive theme" aria-pressed="false"></button>
+        </div>
+        <div class="world-search-wrap">
+          <input class="world-search" id="worldSearch" type="search" placeholder="Search city to add…" aria-label="Search city to add" autocomplete="off">
+          <div class="world-results" id="worldResults" hidden></div>
+        </div>
+        <div class="world-grid" id="worldGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus -->
+  <section class="design" data-design-panel="focus" aria-label="Focus: Pomodoro, timer and alarm">
+    <div class="focus-date" id="focusDate"></div>
+    <div class="focus-time"><span id="focusTime">--:--</span><small id="focusAmpm"></small></div>
+    <div class="focus-greet" id="focusGreet"></div>
+    <div class="focus-cards">
+      <div class="fcard">
+        <div class="fcard-head"><i style="background:#ff7a3c"></i>Pomodoro</div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 132 132"><circle class="ring-bg" cx="66" cy="66" r="58" stroke="#ff7a3c"/><circle class="ring-fg" id="pomoRing" cx="66" cy="66" r="58" stroke="#ff7a3c"/></svg>
+          <button type="button" class="ring-btn" id="pomoBtn" aria-label="Start or pause Pomodoro"></button>
+        </div>
+        <div class="fbig" id="pomoTime">25:00</div>
+        <div class="fsub" id="pomoLabel">Focus session</div>
+        <div class="fdots" id="pomoDots"><i></i><i></i><i></i><i></i></div>
+        <div class="fbtns">
+          <button type="button" class="pill" id="pomoReset">Reset</button>
+          <button type="button" class="pill" id="pomoSkip">Skip</button>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><i style="background:#3b82f6"></i>Timer</div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 132 132"><circle class="ring-bg" cx="66" cy="66" r="58" stroke="#3b82f6"/><circle class="ring-fg" id="timerRing" cx="66" cy="66" r="58" stroke="#3b82f6"/></svg>
+          <button type="button" class="ring-btn" id="timerBtn" aria-label="Start or pause timer"></button>
+        </div>
+        <div class="fbig" id="timerTime">10:00</div>
+        <div class="fbtns" id="timerPresets">
+          <button type="button" class="pill" data-min="5">5m</button>
+          <button type="button" class="pill on" data-min="10">10m</button>
+          <button type="button" class="pill" data-min="25">25m</button>
+          <input class="finput" id="timerCustom" type="number" min="1" max="720" placeholder="min" aria-label="Custom timer minutes" style="width:72px">
+        </div>
+        <div class="fbtns"><button type="button" class="pill" id="timerReset">Reset</button></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><i style="background:#22c55e"></i>Alarm</div>
+        <div class="alarm-time" id="alarmDisplay">7:00</div>
+        <div class="fsub" id="alarmSub">Wake up</div>
+        <div class="fbtns">
+          <input class="finput" id="alarmInput" type="time" value="07:00" aria-label="Alarm time">
+        </div>
+        <div class="alarm-row"><span>Daily</span><button type="button" class="switch" id="alarmSwitch" role="switch" aria-checked="false" aria-label="Enable alarm"></button></div>
+        <div class="fbtns"><button type="button" class="pill" id="alarmTest">Test sound</button></div>
+      </div>
+    </div>
+    <div class="stopwatch">
+      <button type="button" class="pill" id="swToggle" aria-expanded="false">Stopwatch</button>
+      <div class="sw-panel" id="swPanel">
+        <div class="sw-time" id="swTime">00:00.0</div>
+        <button type="button" class="pill primary" id="swBtn">Start</button>
+        <button type="button" class="pill" id="swLap">Lap</button>
+        <button type="button" class="pill" id="swReset">Reset</button>
+        <div class="sw-laps" id="swLaps"></div>
+      </div>
+    </div>
+    <p class="focus-note">Alarm &amp; timer ring while this page stays open.</p>
+  </section>
+
+  <!-- NightStand -->
+  <section class="design" data-design-panel="nightstand" aria-label="NightStand clock">
+    <div class="night-time" id="nightTimeWrap"><span id="nightTime">--:--</span><span class="night-ampm" id="nightAmpm"></span></div>
+    <div class="date-line" id="nightDate"></div>
+    <p class="night-hint" id="nightHint">Tap for fullscreen</p>
+  </section>
+</main>
+
+<nav class="design-switcher" id="designSwitcher" aria-label="Switch clock design">
+  <button type="button" data-switch-btn="flip" aria-pressed="true">Flip</button>
+  <button type="button" data-switch-btn="digital" aria-pressed="false">Digital</button>
+  <button type="button" data-switch-btn="mechanical" aria-pressed="false">Mech</button>
+  <button type="button" data-switch-btn="analog" aria-pressed="false">Analog</button>
+  <button type="button" data-switch-btn="world" aria-pressed="false">World</button>
+  <button type="button" data-switch-btn="focus" aria-pressed="false">Focus</button>
+  <button type="button" data-switch-btn="nightstand" aria-pressed="false">Night</button>
+</nav>
+
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem("online-clock:"+k);return v===null?d:v}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem("online-clock:"+k,v)}catch(e){}}
+};
+var state={
+  design:"flip", /* Flip is always first on load */
+  theme:store.get("theme","dark")==="light"?"light":"dark",
+  format:store.get("format","12")==="24"?24:12
+};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pad(n){return (n<10?"0":"")+n}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+</script>
+<script>
+"use strict";
+/* ---------- Flip digits (shared builder) ---------- */
+function buildFlip(row){
+  var digits=[];
+  for(var g=0;g<3;g++){
+    if(g>0){var sep=document.createElement("span");sep.className="flip-sep";sep.innerHTML="<i></i><i></i>";row.appendChild(sep)}
+    var grp=document.createElement("div");grp.className="flip-group";
+    for(var i=0;i<2;i++){
+      var d=document.createElement("div");d.className="flip-digit";d.dataset.val="";
+      d.innerHTML='<div class="half top"><span>-</span></div><div class="half bottom"><span>-</span></div>'+
+                  '<div class="half top flap-top"><span>-</span><i class="shade"></i></div>'+
+                  '<div class="half bottom flap-bottom"><span>-</span><i class="shade"></i></div>';
+      d._top=d.children[0].firstChild;d._bottom=d.children[1].firstChild;
+      d._flapTopEl=d.children[2];d._flapBottomEl=d.children[3];
+      d._flapTop=d._flapTopEl.firstChild;d._flapBottom=d._flapBottomEl.firstChild;
+      d._shadeTop=d._flapTopEl.children[1];d._shadeBottom=d._flapBottomEl.children[1];
+      grp.appendChild(d);digits.push(d);
+    }
+    row.appendChild(grp);
+  }
+  return digits;
+}
+var flipDigits=buildFlip($("#flipRow"));
+function flipSnap(el,val){
+  if(el._anims){el._anims.forEach(function(a){try{a.cancel()}catch(e){}});el._anims=null}
+  el._flipping=false;
+  el._top.textContent=el._bottom.textContent=el._flapTop.textContent=el._flapBottom.textContent=val;
+}
+function setFlipDigit(el,val,animate){
+  if(el.dataset.val===val)return; /* never restart a flip already heading here */
+  var old=el.dataset.val;
+  if(!animate||!old||!el.animate){el.dataset.val=val;flipSnap(el,val);return}
+  if(el._flipping)flipSnap(el,old); /* settle any previous flip first */
+  el.dataset.val=val;
+  /* Pre-render every half before motion starts: static top already shows the
+     new digit (revealed as the top flap falls), static bottom keeps the old
+     digit until the bottom flap has landed on it. No text swaps mid-flight. */
+  el._top.textContent=val;el._bottom.textContent=old;
+  el._flapTop.textContent=old;el._flapBottom.textContent=val;
+  var HALF=280; /* 0.56s total: always finished long before the next second */
+  var token=(el._flipToken=(el._flipToken||0)+1);
+  el._flipping=true;
+  /* Top flap accelerates as it falls; the bottom flap starts at that speed
+     and eases gently to rest — continuous velocity at the handoff and no
+     overshoot/bounce snap at landing. Transform + opacity only. */
+  var fall="cubic-bezier(.45,0,.85,.45)",land="cubic-bezier(.15,.55,.25,1)";
+  var anims=[
+    el._flapTopEl.animate([{transform:"rotateX(0deg)"},{transform:"rotateX(-90deg)"}],
+      {duration:HALF,easing:fall,fill:"forwards"}),
+    el._shadeTop.animate([{opacity:0},{opacity:.42}],
+      {duration:HALF,easing:fall,fill:"forwards"}),
+    el._flapBottomEl.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0deg)"}],
+      {duration:HALF,delay:HALF,easing:land,fill:"both"}),
+    el._shadeBottom.animate([{opacity:.42},{opacity:0}],
+      {duration:HALF,delay:HALF,easing:land,fill:"both"})
+  ];
+  el._anims=anims;
+  anims[2].onfinish=function(){
+    /* Landed flap is pixel-identical to the static bottom, and the top flap
+       (back at rest, showing the new digit) is identical to the static top,
+       so cancelling the animations here changes nothing on screen. */
+    if(el._flipToken===token)flipSnap(el,val);
+  };
+}
+
+/* ---------- Mechanical: realistic skeleton movement + pendulum ---------- */
+function gearPath(r,teeth,depth,pointy){
+  var p="",step=Math.PI*2/teeth;
+  for(var i=0;i<teeth;i++){
+    var a=i*step;
+    var pts=pointy
+      ? [[a,r-depth],[a+step*.34,r-depth],[a+step*.62,r],[a+step*.72,r-depth]]
+      : [[a,r-depth],[a+step*.30,r-depth],[a+step*.42,r],[a+step*.58,r],[a+step*.70,r-depth]];
+    for(var j=0;j<pts.length;j++){
+      var x=(Math.cos(pts[j][0])*pts[j][1]).toFixed(1),y=(Math.sin(pts[j][0])*pts[j][1]).toFixed(1);
+      p+=(i===0&&j===0?"M":"L")+x+" "+y;
+    }
+  }
+  return p+"Z";
+}
+function holePath(r){return "M"+(-r)+" 0A"+r+" "+r+" 0 1 0 "+r+" 0A"+r+" "+r+" 0 1 0 "+(-r)+" 0Z"}
+function jewel(x,y,r){
+  return '<g transform="translate('+x+' '+y+')"><circle r="'+r+'" class="m-metal"/><circle r="'+(r*.62).toFixed(1)+'" fill="url(#ruby)"/>'+
+    '<circle cx="'+(-r*.22).toFixed(1)+'" cy="'+(-r*.26).toFixed(1)+'" r="'+(r*.2).toFixed(1)+'" fill="rgba(255,255,255,.75)"/></g>';
+}
+function screw(x,y,r,ang){
+  return '<g transform="translate('+x+' '+y+') rotate('+ang+')"><circle r="'+r+'" fill="url(#steel)" stroke="#0a0b0c" stroke-width="1"/>'+
+    '<line x1="'+(-r*.72)+'" y1="0" x2="'+(r*.72)+'" y2="0" stroke="#101214" stroke-width="'+Math.max(1.4,r*.3)+'"/>'+
+    '<path d="M'+(-r*.6)+' '+(-r*.55)+'A'+(r*.82)+' '+(r*.82)+' 0 0 1 '+(r*.45)+' '+(-r*.68)+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></g>';
+}
+function gear(cx,cy,r,teeth,kind,speed,phase,spokes,barrel){
+  var fillCls=kind==="metal"?"m-metal":"m-steel";
+  var strokeCls=kind==="metal"?"m-metal-stroke":"m-steel-stroke";
+  /* CSS-driven spin: duration from deg/sec speed, negative delay for phase,
+     reverse direction for counter-rotating neighbours. Outer <g> positions
+     the pivot; inner .gear-spin rotates about its fill-box centre, pinned
+     to the pivot by the invisible anchor circle. */
+  var dur=360/Math.abs(speed),delay=-phase/speed;if(delay>0)delay-=dur;
+  var s='<g transform="translate('+cx+' '+cy+')"><g class="gear-spin" style="animation-duration:'+dur.toFixed(2)+'s;animation-delay:'+delay.toFixed(2)+'s'+(speed<0?';animation-direction:reverse':'')+'">';
+  s+='<circle r="'+r+'" fill="rgba(0,0,0,0)" pointer-events="none"/>';
+  s+='<path d="'+gearPath(r,teeth,Math.max(3,r*.11))+holePath((r*.76).toFixed(1))+'" fill-rule="evenodd" class="'+fillCls+' m-deep-stroke" stroke-width="1"/>';
+  s+='<circle r="'+(r*.70).toFixed(1)+'" fill="none" class="'+strokeCls+'" stroke-width="'+Math.max(2.5,r*.10).toFixed(1)+'"/>';
+  s+='<circle r="'+(r*.70).toFixed(1)+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" transform="translate(0 -1.2)"/>';
+  var w=Math.max(2.6,r*.082);
+  for(var i=0;i<spokes;i++){
+    s+='<path d="M'+(-w).toFixed(1)+' 0L'+w.toFixed(1)+' 0L'+(w*.5).toFixed(1)+' '+(-r*.70).toFixed(1)+'L'+(-w*.5).toFixed(1)+' '+(-r*.70).toFixed(1)+'Z" class="'+fillCls+'" transform="rotate('+(i/spokes*360).toFixed(1)+')"/>';
+  }
+  if(barrel){
+    /* mainspring barrel: drum + coiled spring, turning with the wheel */
+    s+='<circle r="'+(r*.64).toFixed(1)+'" fill="#141519" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>';
+    var sp="";for(var k=0;k<=150;k++){var a=k/150*Math.PI*11,rr=4+k/150*(r*.55);sp+=(k===0?"M":"L")+(Math.cos(a)*rr).toFixed(1)+" "+(Math.sin(a)*rr).toFixed(1)}
+    s+='<path d="'+sp+'" fill="none" class="'+strokeCls+'" stroke-width="2.6" opacity=".9"/>';
+    s+='<rect x="-6" y="-6" width="12" height="12" rx="2" fill="url(#steel)" stroke="rgba(0,0,0,.65)" transform="rotate(24)"/>';
+  }
+  /* one ruby marker on the rim so every wheel's rotation is unmistakable */
+  s+='<circle cx="0" cy="'+(-r*.70).toFixed(1)+'" r="'+Math.max(2.4,r*.055).toFixed(1)+'" fill="url(#ruby)" stroke="rgba(0,0,0,.5)" stroke-width=".7"/>';
+  /* coaxial pinion (turns with the wheel) with its own marker dot */
+  var pr=Math.max(9,r*.30);
+  s+='<path d="'+gearPath(pr,10,Math.max(2,r*.05))+'" class="'+(kind==="metal"?"m-steel":"m-metal")+'" stroke="rgba(0,0,0,.55)" stroke-width=".8"/>';
+  s+='<circle cx="'+(pr*.55).toFixed(1)+'" cy="0" r="'+Math.max(1.6,r*.035).toFixed(1)+'" fill="rgba(0,0,0,.75)"/>';
+  s+='<circle r="'+Math.max(5,r*.15).toFixed(1)+'" fill="url(#steel)" stroke="rgba(0,0,0,.6)"/>';
+  s+='<circle r="'+Math.max(2.6,r*.075).toFixed(1)+'" fill="url(#ruby)"/>';
+  s+='<circle cx="'+(-r*.03).toFixed(1)+'" cy="'+(-r*.035).toFixed(1)+'" r="'+Math.max(1,r*.028).toFixed(1)+'" fill="rgba(255,255,255,.8)"/>';
+  return s+"</g></g>";
+}
+(function(){
+  var CX=300,CY=292;
+  var s='<defs>'+
+    '<linearGradient id="mMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="st-hi"/><stop offset=".38" class="st-mid"/><stop offset=".68" class="st-lo"/><stop offset="1" class="st-hi"/></linearGradient>'+
+    '<radialGradient id="mBob" cx=".36" cy=".30" r=".95"><stop offset="0" class="st-hi"/><stop offset=".55" class="st-mid"/><stop offset="1" class="st-lo"/></radialGradient>'+
+    '<radialGradient id="mGlow" cx=".5" cy=".5" r=".5"><stop offset="0" class="st-glow"/><stop offset="1" class="st-glow0"/></radialGradient>'+
+    '<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a7078"/><stop offset=".4" stop-color="#33373e"/><stop offset=".72" stop-color="#17191d"/><stop offset="1" stop-color="#4a4f57"/></linearGradient>'+
+    '<radialGradient id="steelPlate" cx=".4" cy=".32" r=".95"><stop offset="0" stop-color="#34383f"/><stop offset=".55" stop-color="#1e2024"/><stop offset="1" stop-color="#0e0f11"/></radialGradient>'+
+    '<radialGradient id="mainPlate" cx=".46" cy=".4" r=".85"><stop offset="0" stop-color="#2e3034"/><stop offset=".6" stop-color="#1a1b1e"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>'+
+    '<radialGradient id="ruby" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#ff8a96"/><stop offset=".45" stop-color="#c40f35"/><stop offset="1" stop-color="#5e0218"/></radialGradient>'+
+    '<radialGradient id="glass" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="rgba(255,255,255,.13)"/><stop offset=".45" stop-color="rgba(255,255,255,.03)"/><stop offset=".8" stop-color="rgba(0,0,0,.12)"/><stop offset="1" stop-color="rgba(0,0,0,.42)"/></radialGradient>'+
+    '<filter id="mechShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".6"/></filter>'+
+    '</defs>';
+  /* soft glow behind the case */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="292" fill="url(#mGlow)"/>';
+  /* pendulum (drawn first so the rod disappears behind the case).
+     Outer <g> = pivot at the clock centre; inner .mech-swing swings via CSS.
+     Coordinates are relative to the pivot; the invisible r=475 anchor circle
+     (bob bottom) centres the fill-box exactly on the pivot. */
+  s+='<g transform="translate('+CX+' '+CY+')"><g class="mech-swing">'+
+     '<circle r="475" fill="rgba(0,0,0,0)" pointer-events="none"/>'+
+     '<line x1="0" y1="0" x2="0" y2="384" stroke="#8f959e" stroke-width="3.5"/>'+
+     '<line x1="-1.2" y1="0" x2="-1.2" y2="384" stroke="rgba(255,255,255,.5)" stroke-width="1"/>'+
+     '<rect x="-11" y="372" width="22" height="16" rx="3" class="m-metal m-deep-stroke"/>'+
+     '<circle cx="0" cy="430" r="45" fill="url(#mBob)" class="m-deep-stroke" stroke-width="1.5"/>'+
+     '<circle cx="0" cy="430" r="34" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2"/>'+
+     '<ellipse cx="-15" cy="408" rx="17" ry="10" fill="rgba(255,255,255,.35)" transform="rotate(-28 -15 408)"/></g></g>';
+  /* case + dark transparent dial */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="268" fill="#060607"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="232" fill="url(#mainPlate)"/>';
+  /* skeleton cut-outs in the main plate */
+  [[202,206,50],[402,212,54],[206,388,52],[398,384,56]].forEach(function(c){
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#070708" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>';
+  });
+  [214,192,168].forEach(function(r){
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.022)" stroke-width="7"/>';
+  });
+  /* gear train: every wheel turns, neighbours counter-rotate, speed ~920/r
+     (inversely proportional to size) so even the big centre wheel is
+     clearly moving within a second. Top wheel carries the mainspring barrel. */
+  s+=gear(166,300,36,24,"metal",26,20,4);
+  s+=gear(436,300,38,26,"steel",-24,40,4);
+  s+=gear(198,166,25,18,"metal",-37,10,4);
+  s+=gear(404,166,25,18,"steel",37,70,4);
+  s+=gear(402,398,28,20,"metal",33,25,4);
+  s+=gear(164,384,26,18,"steel",-35,45,4);
+  s+=gear(352,240,18,12,"steel",-68,0,3);
+  s+=gear(248,346,16,12,"metal",75,50,3);
+  s+=gear(218,378,46,30,"metal",-20,15,5);
+  s+=gear(300,188,54,36,"metal",-17,30,5,true);
+  s+=gear(CX,CY,88,48,"metal",10.5,0,5);
+  /* escape wheel at the bottom: steps forward one tooth per beat (1s) */
+  s+='<g transform="translate(300 428)"><g class="mech-escape"><circle r="48" fill="rgba(0,0,0,0)" pointer-events="none"/>';
+  s+='<path d="'+gearPath(42,30,8,true)+holePath(29)+'" fill-rule="evenodd" class="m-metal m-deep-stroke" stroke-width="1"/>';
+  s+='<circle r="27" fill="none" class="m-metal-stroke" stroke-width="4.5"/>';
+  for(var i=0;i<4;i++)s+='<path d="M-3 0L3 0L1.6 -27L-1.6 -27Z" class="m-metal" transform="rotate('+(i*90+22)+')"/>';
+  s+='<circle cx="0" cy="-27" r="3" fill="url(#ruby)" stroke="rgba(0,0,0,.5)" stroke-width=".7"/>';
+  s+='<path d="'+gearPath(11,10,2.4)+'" class="m-steel" stroke="rgba(0,0,0,.55)" stroke-width=".8"/>';
+  s+='<circle cx="6" cy="0" r="1.8" fill="rgba(0,0,0,.75)"/>';
+  s+='<circle r="7.5" fill="url(#steel)" stroke="rgba(0,0,0,.6)"/></g></g>';
+  /* dark bridges with screws + ruby jewels */
+  s+='<g filter="url(#mechShadow)">';
+  s+='<path d="M160 252C166 208 198 182 232 178C250 176 258 190 248 204C238 218 224 224 218 242C210 266 216 294 230 310C240 322 234 338 216 342C186 348 156 308 160 252Z" class="m-plate" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>';
+  s+='<path d="M440 252C434 208 402 182 368 178C350 176 342 190 352 204C362 218 376 224 382 242C390 266 384 294 370 310C360 322 366 338 384 342C414 348 444 308 440 252Z" class="m-plate" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>';
+  s+='<path d="M204 408C220 394 248 398 256 416C262 432 250 450 230 452C208 454 194 426 204 408Z" class="m-plate" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>';
+  s+='<path d="M396 408C380 394 352 398 344 416C338 432 350 450 370 452C392 454 406 426 396 408Z" class="m-plate" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>';
+  s+='<path d="M262 126C282 114 318 114 338 126C348 132 344 144 332 146L268 146C256 144 252 132 262 126Z" class="m-plate" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>';
+  [[196,252,17],[404,252,17],[228,424,13],[372,424,13]].forEach(function(c){
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#08090a" stroke="rgba(255,255,255,.12)"/>';
+  });
+  s+="</g>";
+  s+=screw(184,206,7,32)+screw(416,206,7,-48)+screw(182,322,7,74)+screw(418,322,7,12)+
+     screw(218,440,6.5,-24)+screw(382,440,6.5,58)+screw(300,132,6,96);
+  s+=jewel(232,214,8)+jewel(368,214,8)+jewel(206,330,7.5)+jewel(394,330,7.5)+
+     jewel(228,446,6)+jewel(372,446,6);
+  /* ratchet click pawl riding the barrel teeth (flexes as teeth pass) */
+  s+='<g transform="translate(362 142)"><g class="mech-pawl"><circle r="32" fill="rgba(0,0,0,0)" pointer-events="none"/><path d="M2 -3L-25 9L-19 13L4 4Z" class="m-steel" stroke="rgba(0,0,0,.6)" stroke-width=".8"/>'+
+     '<circle r="5.5" fill="url(#steel)" stroke="#0a0b0c"/><line x1="-3.6" y1="1.8" x2="3.6" y2="-1.8" stroke="#101214" stroke-width="1.6"/></g></g>';
+  /* balance wheel: outer rim + timing screws, oscillating around the escape wheel */
+  s+='<g transform="translate(300 428)"><g class="mech-balance"><circle r="62" fill="rgba(0,0,0,0)" pointer-events="none"/>';
+  s+='<circle r="56" fill="none" class="m-metal-stroke" stroke-width="7"/>';
+  s+='<circle r="56" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1.2" transform="translate(0 -2.4)"/>';
+  s+='<circle r="50.5" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>';
+  for(var bI=0;bI<3;bI++)s+='<path d="M-3.2 0L3.2 0L1.7 -52L-1.7 -52Z" class="m-metal" transform="rotate('+(bI*120+18)+')"/>';
+  for(var tI=0;tI<12;tI++){
+    var ta=tI/12*Math.PI*2;
+    s+='<circle cx="'+(Math.cos(ta)*56).toFixed(1)+'" cy="'+(Math.sin(ta)*56).toFixed(1)+'" r="3.4" fill="url(#steel)" stroke="rgba(0,0,0,.65)" stroke-width=".8"/>';
+  }
+  s+='<circle cx="0" cy="-56" r="4.6" fill="url(#ruby)" stroke="rgba(0,0,0,.55)"/>';
+  s+='<circle r="9" fill="url(#steel)" stroke="rgba(0,0,0,.6)"/></g></g>';
+  /* pallet fork above the escape wheel, rocking with each beat */
+  s+='<g transform="translate(300 380)"><g class="mech-pallet"><circle r="40" fill="rgba(0,0,0,0)" pointer-events="none"/>';
+  s+='<path d="M-27 25Q-21 1 0 0Q21 1 27 25" fill="none" class="m-steel-stroke" stroke-width="5.5" stroke-linecap="round"/>';
+  s+='<line x1="0" y1="0" x2="0" y2="-19" class="m-steel-stroke" stroke-width="4.5" stroke-linecap="round"/>';
+  s+='<path d="M-5 -19L0 -13L5 -19" fill="none" class="m-steel-stroke" stroke-width="3.4" stroke-linecap="round"/>';
+  s+='<rect x="-32" y="20" width="10" height="6.5" rx="1.6" fill="url(#ruby)" stroke="rgba(0,0,0,.5)" transform="rotate(38 -27 23)"/>';
+  s+='<rect x="22" y="20" width="10" height="6.5" rx="1.6" fill="url(#ruby)" stroke="rgba(0,0,0,.5)" transform="rotate(-38 27 23)"/>';
+  s+='<circle r="6" fill="url(#steel)" stroke="rgba(0,0,0,.6)"/><circle r="2.8" fill="url(#ruby)"/></g></g>';
+  /* hairspring at the balance staff: breathes and turns with the balance */
+  var hs="";for(var k=0;k<=150;k++){var a=k/150*Math.PI*10.5,rr=3.5+k/150*17.5;hs+=(k===0?"M":"L")+(Math.cos(a)*rr).toFixed(1)+" "+(Math.sin(a)*rr).toFixed(1)}
+  s+='<g transform="translate(300 428)"><g class="mech-hair"><circle r="24" fill="rgba(0,0,0,0)" pointer-events="none"/><path d="'+hs+'" fill="none" stroke="#8aa3c4" stroke-width="1.7"/>'+
+     '<circle cx="21" cy="0" r="2.6" fill="#8aa3c4"/></g></g>';
+  s+=jewel(300,428,7.5);
+  /* minute track */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="258" fill="none" class="m-metal-stroke" stroke-width="1.4" opacity=".65"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="244" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>';
+  for(var mI=0;mI<60;mI++){
+    var a=mI/60*Math.PI*2,big=mI%5===0,r1=big?246:250;
+    s+='<line x1="'+(CX+Math.cos(a)*r1).toFixed(1)+'" y1="'+(CY+Math.sin(a)*r1).toFixed(1)+'" x2="'+(CX+Math.cos(a)*256).toFixed(1)+'" y2="'+(CY+Math.sin(a)*256).toFixed(1)+'" class="m-metal-stroke" stroke-width="'+(big?2.2:1.1)+'" opacity="'+(big?.95:.55)+'"/>';
+  }
+  /* slim baton hour markers: double at 12, longer at 3 / 6 / 9 */
+  for(var h=0;h<12;h++){
+    var deg=h*30;
+    if(h===0){
+      s+='<g transform="rotate(0 '+CX+' '+CY+')"><rect x="'+(CX-8.5)+'" y="'+(CY-242)+'" width="5" height="46" class="m-metal m-deep-stroke" stroke-width=".7"/>'+
+         '<rect x="'+(CX+3.5)+'" y="'+(CY-242)+'" width="5" height="46" class="m-metal m-deep-stroke" stroke-width=".7"/></g>';
+    }else{
+      var len=(h%3===0)?44:34,wid=(h%3===0)?5.4:4.4;
+      s+='<rect x="'+(CX-wid/2)+'" y="'+(CY-240)+'" width="'+wid+'" height="'+len+'" class="m-metal m-deep-stroke" stroke-width=".7" transform="rotate('+deg+' '+CX+' '+CY+')"/>';
+    }
+  }
+  /* suspension tab at 6 o'clock, where the pendulum leaves the case */
+  s+='<path d="M290 514L310 514L307 564L293 564Z" class="m-metal m-deep-stroke" stroke-width="1"/>';
+  /* anchor rocking on the tab in time with the pendulum */
+  s+='<g transform="translate(300 534)"><g class="mech-swing"><circle r="32" fill="rgba(0,0,0,0)" pointer-events="none"/><path d="M-25 -7Q0 11 25 -7" fill="none" class="m-metal-stroke" stroke-width="4.6" stroke-linecap="round"/>'+
+     '<path d="M-25 -7L-19 3M25 -7L19 3" fill="none" class="m-metal-stroke" stroke-width="4" stroke-linecap="round"/>'+
+     '<line x1="0" y1="2" x2="0" y2="-15" class="m-metal-stroke" stroke-width="4" stroke-linecap="round"/>'+
+     '<circle r="5" fill="url(#steel)" stroke="rgba(0,0,0,.6)"/><circle r="2.3" fill="url(#ruby)"/></g></g>';
+  /* elegant tapered hands (two facets) */
+  function hand(id,len,wid,tail){
+    return '<g id="'+id+'" class="mech-hand">'+
+      '<path d="M'+CX+' '+(CY-len)+'L'+(CX-wid)+' '+(CY+4)+'L'+(CX-wid*.42)+' '+(CY+tail)+'L'+CX+' '+(CY+tail)+'Z" class="m-metal"/>'+
+      '<path d="M'+CX+' '+(CY-len)+'L'+(CX+wid)+' '+(CY+4)+'L'+(CX+wid*.42)+' '+(CY+tail)+'L'+CX+' '+(CY+tail)+'Z" class="m-lo"/></g>';
+  }
+  s+=hand("mechHour",142,8.5,30);
+  s+=hand("mechMinute",202,6.5,34);
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="13" fill="url(#mBob)" class="m-deep-stroke" stroke-width="1.2"/>';
+  /* second hand + its rotating centre cap dot, sweeping over the cap */
+  s+='<g id="mechSecond" class="mech-hand"><line x1="'+CX+'" y1="'+(CY+54)+'" x2="'+CX+'" y2="'+(CY-232)+'" class="m-metal-stroke" stroke-width="2.2"/>'+
+     '<circle cx="'+CX+'" cy="'+(CY+42)+'" r="9" fill="none" class="m-metal-stroke" stroke-width="3"/>'+
+     '<circle cx="'+CX+'" cy="'+(CY-8.5)+'" r="2.4" fill="url(#ruby)" stroke="rgba(0,0,0,.5)" stroke-width=".7"/></g>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="5" class="m-lo"/><circle cx="'+(CX-4)+'" cy="'+(CY-4.5)+'" r="3" fill="rgba(255,255,255,.55)"/>';
+  /* glass + polished rim on top */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="262" fill="url(#glass)"/>';
+  s+='<ellipse cx="212" cy="128" rx="118" ry="42" fill="rgba(255,255,255,.028)" transform="rotate(-32 212 128)"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="265" fill="none" class="m-metal-stroke" stroke-width="6.5"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="261.5" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="1.4"/>';
+  s+='<path d="M'+(CX-188)+' '+(CY-188)+'A266 266 0 0 1 '+(CX+120)+' '+(CY-237)+'" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.4" stroke-linecap="round"/>';
+  $("#mechSvg").innerHTML=s;
+})();
+
+/* ---------- Analog builder (Analog view, World main + minis) ---------- */
+function analogSVG(prefix,cls,numerals,secondColor){
+  var s='<svg class="'+cls+'" viewBox="0 0 400 400" role="img" aria-label="Analog clock">';
+  s+='<circle class="ana-face" cx="200" cy="200" r="196" fill="#fbfbfd"/><circle class="ana-ring" cx="200" cy="200" r="196" fill="none" stroke="#d7e2f2" stroke-width="3"/><circle class="ana-inner" cx="200" cy="200" r="186" fill="none" stroke="#e8edf5" stroke-width="1.5"/>';
+  for(var i=0;i<60;i++){
+    var a=i/60*Math.PI*2,big=i%5===0,r1=big?158:172;
+    if(numerals&&i%15===0)continue;
+    s+='<line class="ana-tick" x1="'+(200+Math.cos(a)*r1).toFixed(1)+'" y1="'+(200+Math.sin(a)*r1).toFixed(1)+'" x2="'+(200+Math.cos(a)*180).toFixed(1)+'" y2="'+(200+Math.sin(a)*180).toFixed(1)+'" stroke="#1d1d2b" stroke-width="'+(big?3:1.2)+'"/>';
+  }
+  if(numerals){
+    [[12,200,66],[3,336,200],[6,200,338],[9,64,200]].forEach(function(n){
+      s+='<text class="ana-num" x="'+n[1]+'" y="'+n[2]+'" text-anchor="middle" dominant-baseline="central" font-size="42" font-weight="300" fill="#1d1d2b">'+n[0]+'</text>';
+    });
+  }
+  s+='<g id="'+prefix+'Hour"><path class="ana-hand" d="M200 218 L194 200 L200 104 L206 200 Z" fill="#14141f"/></g>';
+  s+='<g id="'+prefix+'Minute"><path class="ana-hand" d="M200 222 L195.5 200 L200 54 L204.5 200 Z" fill="#14141f"/></g>';
+  s+='<g id="'+prefix+'Second"><line x1="200" y1="238" x2="200" y2="48" stroke="'+secondColor+'" stroke-width="2.6"/><circle cx="200" cy="228" r="6.5" fill="none" stroke="'+secondColor+'" stroke-width="2.4"/></g>';
+  s+='<circle class="ana-center" cx="200" cy="200" r="8.5" fill="#14141f"/><circle class="ana-dot" cx="200" cy="200" r="3.6" fill="'+secondColor+'"/></svg>';
+  return s;
+}
+$("#analogMount").innerHTML=analogSVG("ana","analog-svg",true,"#ff2d2d");
+$("#worldMount").innerHTML=analogSVG("wld","world-svg",false,"#2563eb");
+
+function tzOffsetLabel(tz,now){
+  try{
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"longOffset"}).formatToParts(now);
+    for(var i=0;i<parts.length;i++)if(parts[i].type==="timeZoneName")return parts[i].value.replace("GMT","UTC");
+  }catch(e){}
+  return "";
+}
+</script>
+<script>
+"use strict";
+/* ---------- Colour themes: Flip + Analog, same dots as World Clock ---------- */
+var THEME_DOTS=[["midnight","#2b5fc7","Midnight"],["ocean","#14b8cf","Ocean"],["sunset","#ff8a5c","Sunset"],["forest","#22b573","Forest"],["purple","#8b5cf6","Purple"],["mono","#8a919e","Mono"],["rose","#f472b6","Rose"],["crimson","#ef4444","Crimson"],["amber","#f59e0b","Amber"],["lime","#84cc16","Lime"],["sky","#38bdf8","Sky"],["indigo","#6366f1","Indigo"],["copper","#c2703d","Copper"],["olive","#8a9440","Olive"]];
+function themePick(key,fallback){
+  var v=store.get(key,fallback);
+  return THEME_DOTS.some(function(t){return t[0]===v})?v:fallback;
+}
+function buildThemeDots(elId,attr,label,onPick){
+  var el=document.getElementById(elId);
+  el.innerHTML=THEME_DOTS.map(function(t){
+    return '<button type="button" class="wdot" '+attr+'="'+t[0]+'" style="background:'+t[1]+'" aria-label="'+t[2]+' '+label+' theme" aria-pressed="false"></button>';
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll(".wdot"),function(b){
+    b.addEventListener("click",function(){onPick(b.getAttribute(attr))});
+  });
+}
+function markThemeDots(elId,attr,current){
+  Array.prototype.forEach.call(document.querySelectorAll("#"+elId+" .wdot"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute(attr)===current?"true":"false");
+  });
+}
+/* Flip: classic look by default (copper), colour dots only */
+var flipTheme=themePick("flipTheme","copper");
+function applyFlipTheme(){
+  document.body.dataset.flipTheme=flipTheme;
+  store.set("flipTheme",flipTheme);
+  markThemeDots("flipDots","data-flip-theme-btn",flipTheme);
+}
+buildThemeDots("flipDots","data-flip-theme-btn","flip",function(v){flipTheme=v;applyFlipTheme()});
+applyFlipTheme();
+/* Analog: midnight by default, colour dots only */
+var analogTheme=themePick("analogTheme","midnight");
+function applyAnalogTheme(){
+  document.body.dataset.analogTheme=analogTheme;
+  store.set("analogTheme",analogTheme);
+  markThemeDots("analogDots","data-analog-theme-btn",analogTheme);
+}
+buildThemeDots("analogDots","data-analog-theme-btn","analog",function(v){analogTheme=v;applyAnalogTheme()});
+applyAnalogTheme();
+/* Mechanical: 14 plain colour dots, gold by default, remembered */
+var MECH_DOTS=[["white","#ffffff","White"],["grey","#a7adb5","Grey"],["black","#0a0a0b","Black"],["red","#e5484d","Red"],["orange","#f58220","Orange"],["amber","#f5a623","Amber"],["yellow","#f7ce2e","Yellow"],["green","#8fce7d","Green"],["teal","#1aa79a","Teal"],["sky","#56b8e8","Sky"],["blue","#2f5fe0","Blue"],["purple","#7c4dff","Purple"],["pink","#f78fb8","Pink"],["gold","linear-gradient(135deg,#f7e2a0,#c9963c 55%,#8a5f1d)","Gold"]];
+var mechTheme=store.get("mechTheme","gold");
+if(!MECH_DOTS.some(function(t){return t[0]===mechTheme}))mechTheme="gold";
+function applyMechTheme(){
+  document.body.dataset.mechTheme=mechTheme;
+  store.set("mechTheme",mechTheme);
+  Array.prototype.forEach.call(document.querySelectorAll("#mechDots .mdot"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-mech-theme-btn")===mechTheme?"true":"false");
+  });
+}
+$("#mechDots").innerHTML=MECH_DOTS.map(function(t){
+  return '<button type="button" class="mdot" data-mech-theme-btn="'+t[0]+'" style="background:'+t[1]+'" aria-label="'+t[2]+' mechanical colour" aria-pressed="false"></button>';
+}).join("")+
+  '<button type="button" class="mech-pause" id="mechPauseBtn" aria-label="Pause mechanical movement" aria-pressed="false">'+
+  '<svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>'+
+  '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z"/></svg></button>';
+Array.prototype.forEach.call(document.querySelectorAll("#mechDots .mdot"),function(b){
+  b.addEventListener("click",function(){mechTheme=b.getAttribute("data-mech-theme-btn");applyMechTheme()});
+});
+/* Movement plays by default; this only pauses the decorative mechanism,
+   the hands keep showing the correct time. */
+$("#mechPauseBtn").addEventListener("click",function(){
+  var paused=document.body.classList.toggle("mech-paused");
+  this.setAttribute("aria-pressed",paused?"true":"false");
+  this.setAttribute("aria-label",paused?"Play mechanical movement":"Pause mechanical movement");
+});
+applyMechTheme();
+</script>
+<script>
+"use strict";
+/* ---------- Weather widget (all clocks except NightStand, Open-Meteo, no key) ----------
+   Small glass widget the user can add or hide on each page and drag
+   anywhere on screen; shown/hidden is remembered per page, the dragged
+   position is remembered globally, the city is selectable and shared. */
+var wx={unit:store.get("wxUnit","c")==="f"?"f":"c",place:null,data:null,loaded:false,loading:false,req:0,lastFetch:0,started:false};
+function wxLocalTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}}
+function wxTzCityName(tz){var p=(tz||"").split("/").pop();return p?p.replace(/_/g," "):"My location"}
+function wxValidPlace(p){return !!(p&&typeof p.name==="string"&&p.lat!=null&&p.lon!=null)}
+try{var savedPlace=JSON.parse(store.get("wxPlace2","null"));if(wxValidPlace(savedPlace))wx.place=savedPlace}catch(e){}
+if(!wx.place)wx.place={name:wxTzCityName(wxLocalTz()),region:"",lat:null,lon:null,tz:wxLocalTz()};
+function wxIcon(kind){
+  var sun='<circle cx="17" cy="16" r="6" fill="#ffd66b"/><g stroke="#ffd66b" stroke-width="2.4" stroke-linecap="round"><path d="M17 3v3M17 26v3M4 16h3M27 16h3M7.8 6.8l2.1 2.1M24.1 23.1l2.1 2.1M26.2 6.8l-2.1 2.1M9.9 23.1l-2.1 2.1"/></g>';
+  var cloud='<path d="M11 30a7 7 0 0 1-.6-13.95A10 10 0 0 1 30 13.5 8.5 8.5 0 0 1 33.5 30z" fill="#eef4fb"/>';
+  var inner="";
+  if(kind==="clear")inner=sun;
+  else if(kind==="cloud")inner=cloud;
+  else if(kind==="partly")inner=sun+cloud;
+  else if(kind==="rain")inner=cloud+'<g stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"><path d="M14 34l-2 5M22 34l-2 5M30 34l-2 5"/></g>';
+  else if(kind==="snow")inner='<g stroke="#bcd8f5" stroke-width="2.2" stroke-linecap="round"><path d="M22 4v36M6.4 13l31.2 18M37.6 13L6.4 31"/><path d="M22 4l-4.5 5M22 4l4.5 5M22 40l-4.5-5M22 40l4.5-5M6.4 13l6.8.6M6.4 13l1.8 6.6M37.6 31l-6.8-.6M37.6 31l-1.8-6.6M37.6 13l-6.8.6M37.6 13l-1.8 6.6M6.4 31l6.8-.6M6.4 31l1.8-6.6"/></g>';
+  else if(kind==="storm")inner=cloud+'<path d="M23 31l-6 9h5l-3 7 9-11h-5l3-5z" fill="#ffd66b"/>';
+  else if(kind==="fog")inner=cloud+'<g stroke="#dbe7f2" stroke-width="2.6" stroke-linecap="round"><path d="M10 36h24M14 41h18"/></g>';
+  else inner=cloud;
+  return '<svg viewBox="0 0 44 44" fill="none" aria-hidden="true">'+inner+"</svg>";
+}
+function wxKind(code){
+  if(code===0)return["clear","Clear"];
+  if(code===1||code===2)return["partly","Partly cloudy"];
+  if(code===3)return["cloud","Cloudy"];
+  if(code===45||code===48)return["fog","Fog"];
+  if(code>=51&&code<=57)return["rain","Drizzle"];
+  if(code>=61&&code<=67)return["rain","Rain"];
+  if(code>=71&&code<=77)return["snow","Snowfall"];
+  if(code>=80&&code<=82)return["rain","Showers"];
+  if(code===85||code===86)return["snow","Snow showers"];
+  if(code>=95)return["storm","Thunderstorm"];
+  return["cloud","Cloudy"];
+}
+function wxTemp(c){return Math.round(wx.unit==="f"?c*9/5+32:c)+"°"}
+function geocodeCity(q,cb){
+  fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=6&language=en&format=json")
+    .then(function(r){return r.json()}).then(function(d){cb((d&&d.results)||[])})
+    .catch(function(){cb([])});
+}
+function renderWeatherWidget(){
+  $("#wwCity").textContent=wx.place.name;
+  $("#wwUnit").textContent=wx.unit==="f"?"°F":"°C";
+  if(!wx.data)return;
+  var cur=wx.data.current,kind=wxKind(cur.weather_code);
+  $("#wwCond").textContent=kind[1];
+  $("#wwTemp").textContent=wxTemp(cur.temperature_2m);
+  $("#wwIcon").innerHTML=wxIcon(kind[0]);
+  $("#wwMsg").textContent="";
+  if(typeof wxRestorePos==="function")wxRestorePos();
+}
+function fetchWeather(place){
+  wx.place=place;
+  if(wxValidPlace(place))store.set("wxPlace2",JSON.stringify(place));
+  renderWeatherWidget();
+  if(place.lat==null){$("#wwCond").textContent="Search a city for its weather";return}
+  var token=++wx.req;wx.loading=true;
+  $("#wwCond").textContent="Loading live weather…";
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+
+    "&current=temperature_2m,weather_code,is_day&timezone=auto")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(data){
+      if(token!==wx.req)return;
+      wx.data=data;wx.loaded=true;wx.loading=false;wx.lastFetch=Date.now();
+      renderWeatherWidget();
+    }).catch(function(){
+      if(token!==wx.req)return;
+      wx.loading=false;
+      $("#wwCond").textContent="Weather unavailable";
+      $("#wwMsg").textContent="Couldn't load live weather. Check connection, or search a city.";
+    });
+}
+function ensureWeatherWidget(){
+  if(wx.started){
+    if(wx.loaded&&Date.now()-wx.lastFetch>15*60000)fetchWeather(wx.place);
+    return;
+  }
+  wx.started=true;
+  if(wxValidPlace(wx.place)){fetchWeather(wx.place);return}
+  /* First use: the user's local timezone city, never a forced default */
+  var tz=wxLocalTz(),name=wxTzCityName(tz);
+  renderWeatherWidget();
+  if(!tz||tz.indexOf("/")<0){$("#wwCond").textContent="Search a city for its weather";return}
+  geocodeCity(name,function(res){
+    var pick=null;
+    for(var i=0;i<res.length;i++)if(res[i].timezone===tz){pick=res[i];break}
+    if(!pick)pick=res[0];
+    if(pick)fetchWeather({name:name,region:pick.admin1||pick.country||"",lat:pick.latitude,lon:pick.longitude,tz:tz});
+    else $("#wwCond").textContent="Search a city for its weather";
+  });
+}
+/* Add / hide per page, remembered (NightStand never gets the widget) */
+var WX_PAGES=["flip","digital","mechanical","analog","world","focus"];
+function weatherShown(design){return store.get("wxShow-"+design,"0")==="1"}
+/* Dragged position, remembered globally as a fraction of the free travel
+   across the viewport, so it survives page switches, resize and rotate
+   and always lands back on screen. */
+var wxPos=null;
+try{var savedPos=JSON.parse(store.get("wxPos","null"));
+  if(savedPos&&isFinite(savedPos.fx)&&isFinite(savedPos.fy))wxPos=savedPos}catch(e){}
+function wxViewport(){
+  var vv=window.visualViewport;
+  return{w:vv?vv.width:window.innerWidth,h:vv?vv.height:window.innerHeight};
+}
+function wxClamp(x,y){
+  var el=$("#weatherWidget"),vp=wxViewport(),m=6;
+  var maxX=Math.max(m,vp.w-el.offsetWidth-m),maxY=Math.max(m,vp.h-el.offsetHeight-m);
+  return{x:Math.min(Math.max(x,m),maxX),y:Math.min(Math.max(y,m),maxY),maxX:maxX,maxY:maxY};
+}
+function wxPlace(x,y,save){
+  var el=$("#weatherWidget"),p=wxClamp(x,y),vp=wxViewport();
+  el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.right="auto";
+  /* City results open upward when the widget sits near the bottom edge */
+  el.classList.toggle("ww-up",p.y+el.offsetHeight+190>vp.h);
+  if(save){
+    wxPos={fx:p.maxX>6?(p.x-6)/(p.maxX-6):0,fy:p.maxY>6?(p.y-6)/(p.maxY-6):0};
+    store.set("wxPos",JSON.stringify(wxPos));
+  }
+  return p;
+}
+function wxRestorePos(){
+  var el=$("#weatherWidget");
+  if(el.hidden)return;
+  if(wxPos){
+    var vp=wxViewport();
+    var maxX=Math.max(6,vp.w-el.offsetWidth-6),maxY=Math.max(6,vp.h-el.offsetHeight-6);
+    wxPlace(6+wxPos.fx*(maxX-6),6+wxPos.fy*(maxY-6),false);
+  }else if(el.style.left){
+    var r=el.getBoundingClientRect();wxPlace(r.left,r.top,false);
+  }
+}
+function syncWeatherWidget(){
+  var on=WX_PAGES.indexOf(state.design)>-1&&weatherShown(state.design);
+  var tb=$("#weatherToggleBtn"),fb=$("#fsWeatherBtn");
+  tb.setAttribute("aria-pressed",on?"true":"false");
+  tb.setAttribute("aria-label",on?"Hide weather":"Show weather");
+  tb.title=on?"Hide weather":"Show weather";
+  if(fb){
+    fb.setAttribute("aria-pressed",on?"true":"false");
+    fb.setAttribute("aria-label",on?"Hide weather":"Show weather");
+    fb.title=on?"Hide weather":"Show weather";
+  }
+  /* Arm the faint fullscreen toggle while weather is on; if it is hidden
+     during fullscreen, keep it armed so it can be unhidden there. Turning
+     weather off outside fullscreen disarms it (clock-only fullscreen). */
+  if(on)document.body.classList.add("wx-fs-armed");
+  else if(!document.body.classList.contains("fs"))document.body.classList.remove("wx-fs-armed");
+  $("#weatherWidget").hidden=!on;
+  if(on){wxRestorePos();ensureWeatherWidget()}
+}
+function toggleWeather(){
+  if(WX_PAGES.indexOf(state.design)<0)return;
+  store.set("wxShow-"+state.design,weatherShown(state.design)?"0":"1");
+  syncWeatherWidget();
+}
+/* Drag anywhere (mouse + touch via pointer events). The search box, the
+   °C/°F and close buttons and the city results stay tappable: a drag
+   never starts from them, and a real drag swallows the click after it. */
+(function(){
+  var el=$("#weatherWidget"),drag=null,suppressClick=false;
+  el.addEventListener("pointerdown",function(e){
+    if(e.isPrimary===false)return;
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    if(e.target.closest("input,button,.ww-results"))return;
+    var r=el.getBoundingClientRect();
+    drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,origX:r.left,origY:r.top,moved:false};
+    try{el.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  el.addEventListener("pointermove",function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+    drag.moved=true;
+    el.classList.add("dragging");
+    e.preventDefault();
+    wxPlace(drag.origX+dx,drag.origY+dy,false);
+  });
+  function endDrag(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var moved=drag.moved;drag=null;
+    el.classList.remove("dragging");
+    if(moved){
+      var r=el.getBoundingClientRect();wxPlace(r.left,r.top,true);
+      suppressClick=true;setTimeout(function(){suppressClick=false},350);
+    }
+  }
+  el.addEventListener("pointerup",endDrag);
+  el.addEventListener("pointercancel",endDrag);
+  el.addEventListener("click",function(e){
+    if(suppressClick){e.preventDefault();e.stopPropagation()}
+  },true);
+  /* Keyboard: arrow keys nudge the focused widget (Shift = bigger steps) */
+  el.addEventListener("keydown",function(e){
+    var step=e.shiftKey?40:10,dx=0,dy=0;
+    if(e.key==="ArrowLeft")dx=-step;else if(e.key==="ArrowRight")dx=step;
+    else if(e.key==="ArrowUp")dy=-step;else if(e.key==="ArrowDown")dy=step;
+    else return;
+    if(e.target.closest("input"))return;
+    e.preventDefault();
+    var r=el.getBoundingClientRect();wxPlace(r.left+dx,r.top+dy,true);
+  });
+  window.addEventListener("resize",wxRestorePos);
+  window.addEventListener("orientationchange",function(){setTimeout(wxRestorePos,60)});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",wxRestorePos);
+})();
+$("#weatherToggleBtn").addEventListener("click",toggleWeather);
+$("#fsWeatherBtn").addEventListener("click",function(e){e.stopPropagation();toggleWeather()});
+$("#wwClose").addEventListener("click",function(){
+  store.set("wxShow-"+state.design,"0");
+  syncWeatherWidget();
+});
+$("#wwUnit").addEventListener("click",function(){
+  wx.unit=wx.unit==="c"?"f":"c";store.set("wxUnit",wx.unit);
+  renderWeatherWidget();
+  if(typeof renderWorldTemps==="function")renderWorldTemps();
+});
+var wwSearchTimer=null;
+$("#wwSearch").addEventListener("input",function(){
+  var q=this.value.trim(),box=$("#wwResults");
+  clearTimeout(wwSearchTimer);
+  if(q.length<2){box.hidden=true;return}
+  wwSearchTimer=setTimeout(function(){
+    geocodeCity(q,function(res){
+      if(!res.length){box.innerHTML="<button type='button' disabled>No city found</button>";box.hidden=false;return}
+      box.innerHTML=res.map(function(r,i){
+        return '<button type="button" data-i="'+i+'">'+esc(r.name)+' <small>'+esc([r.admin1,r.country].filter(Boolean).join(", "))+"</small></button>";
+      }).join("");
+      box.hidden=false;
+      Array.prototype.forEach.call(box.querySelectorAll("button[data-i]"),function(b){
+        b.addEventListener("click",function(){
+          var r=res[parseInt(b.dataset.i,10)];
+          box.hidden=true;$("#wwSearch").value="";
+          wx.started=true;
+          fetchWeather({name:r.name,region:r.admin1||r.country||"",lat:r.latitude,lon:r.longitude,tz:r.timezone||""});
+        });
+      });
+    });
+  },300);
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".ww-tools"))$("#wwResults").hidden=true;
+  var wr=$("#worldResults");if(wr&&!e.target.closest(".world-search-wrap"))wr.hidden=true;
+  var ar=$("#analogResults");if(ar&&!e.target.closest(".analog-search-wrap"))ar.hidden=true;
+});
+setInterval(function(){
+  if(wx.started&&wx.loaded&&Date.now()-wx.lastFetch>15*60000&&!$("#weatherWidget").hidden)fetchWeather(wx.place);
+},60000);
+renderWeatherWidget();
+</script>
+<script>
+"use strict";
+/* ---------- World clock ---------- */
+var WORLD_CITIES=[
+["New York","United States","America/New_York"],["Los Angeles","United States","America/Los_Angeles"],
+["Chicago","United States","America/Chicago"],["Denver","United States","America/Denver"],
+["Toronto","Canada","America/Toronto"],["Vancouver","Canada","America/Vancouver"],
+["Mexico City","Mexico","America/Mexico_City"],["São Paulo","Brazil","America/Sao_Paulo"],
+["Buenos Aires","Argentina","America/Argentina/Buenos_Aires"],["Santiago","Chile","America/Santiago"],
+["London","United Kingdom","Europe/London"],["Paris","France","Europe/Paris"],
+["Berlin","Germany","Europe/Berlin"],["Madrid","Spain","Europe/Madrid"],
+["Rome","Italy","Europe/Rome"],["Amsterdam","Netherlands","Europe/Amsterdam"],
+["Zurich","Switzerland","Europe/Zurich"],["Stockholm","Sweden","Europe/Stockholm"],
+["Istanbul","Türkiye","Europe/Istanbul"],["Moscow","Russia","Europe/Moscow"],
+["Cairo","Egypt","Africa/Cairo"],["Lagos","Nigeria","Africa/Lagos"],
+["Johannesburg","South Africa","Africa/Johannesburg"],["Nairobi","Kenya","Africa/Nairobi"],
+["Dubai","UAE","Asia/Dubai"],["Karachi","Pakistan","Asia/Karachi"],
+["Mumbai","India","Asia/Kolkata"],["Delhi","India","Asia/Kolkata"],
+["Dhaka","Bangladesh","Asia/Dhaka"],["Bangkok","Thailand","Asia/Bangkok"],
+["Singapore","Singapore","Asia/Singapore"],["Kuala Lumpur","Malaysia","Asia/Kuala_Lumpur"],
+["Jakarta","Indonesia","Asia/Jakarta"],["Manila","Philippines","Asia/Manila"],
+["Hong Kong","China","Asia/Hong_Kong"],["Shanghai","China","Asia/Shanghai"],
+["Beijing","China","Asia/Shanghai"],["Taipei","Taiwan","Asia/Taipei"],
+["Seoul","South Korea","Asia/Seoul"],["Tokyo","Japan","Asia/Tokyo"],
+["Perth","Australia","Australia/Perth"],["Sydney","Australia","Australia/Sydney"],
+["Melbourne","Australia","Australia/Melbourne"],["Auckland","New Zealand","Pacific/Auckland"],
+["Honolulu","United States","Pacific/Honolulu"],["Anchorage","United States","America/Anchorage"],
+["Reykjavik","Iceland","Atlantic/Reykjavik"],["Athens","Greece","Europe/Athens"]
+];
+var CITY_COORDS={"New York":[40.71,-74.01],"Los Angeles":[34.05,-118.24],"Chicago":[41.88,-87.63],"Denver":[39.74,-104.99],"Toronto":[43.65,-79.38],"Vancouver":[49.28,-123.12],"Mexico City":[19.43,-99.13],"São Paulo":[-23.55,-46.63],"Buenos Aires":[-34.6,-58.38],"Santiago":[-33.45,-70.67],"London":[51.51,-0.13],"Paris":[48.86,2.35],"Berlin":[52.52,13.41],"Madrid":[40.42,-3.7],"Rome":[41.9,12.5],"Amsterdam":[52.37,4.9],"Zurich":[47.38,8.54],"Stockholm":[59.33,18.07],"Istanbul":[41.01,28.98],"Moscow":[55.76,37.62],"Cairo":[30.04,31.24],"Lagos":[6.52,3.37],"Johannesburg":[-26.2,28.05],"Nairobi":[-1.29,36.82],"Dubai":[25.2,55.27],"Karachi":[24.86,67],"Mumbai":[19.08,72.88],"Delhi":[28.61,77.21],"Dhaka":[23.81,90.41],"Bangkok":[13.76,100.5],"Singapore":[1.35,103.82],"Kuala Lumpur":[3.14,101.69],"Jakarta":[-6.21,106.85],"Manila":[14.6,120.98],"Hong Kong":[22.32,114.17],"Shanghai":[31.23,121.47],"Beijing":[39.9,116.4],"Taipei":[25.03,121.57],"Seoul":[37.57,126.98],"Tokyo":[35.68,139.69],"Perth":[-31.95,115.86],"Sydney":[-33.87,151.21],"Melbourne":[-37.81,144.96],"Auckland":[-36.85,174.76],"Honolulu":[21.31,-157.86],"Anchorage":[61.22,-149.9],"Reykjavik":[64.15,-21.94],"Athens":[37.98,23.73]};
+var WORLD_THEMES=["midnight","ocean","sunset","forest","purple","mono","rose","crimson","amber","lime","sky","indigo","copper","olive"];
+var worldTheme=WORLD_THEMES.indexOf(store.get("worldTheme","midnight"))>-1?store.get("worldTheme","midnight"):"midnight";
+function applyWorldTheme(){
+  document.body.dataset.worldTheme=worldTheme;
+  $$("[data-world-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.worldThemeBtn===worldTheme?"true":"false")});
+  store.set("worldTheme",worldTheme);
+}
+$$("[data-world-theme-btn]").forEach(function(b){
+  b.addEventListener("click",function(){worldTheme=b.dataset.worldThemeBtn;applyWorldTheme()});
+});
+/* Main-clock city: tapping a World card shows that city on every design */
+var viewCity=null,viewDiffMin=0,viewDiffAt=0;
+function displayDate(now){
+  if(!viewCity)return now;
+  if(now.getTime()-viewDiffAt>60000){
+    viewDiffMin=tzOffsetMinutes(viewCity[2],now)+now.getTimezoneOffset();
+    viewDiffAt=now.getTime();
+  }
+  return new Date(now.getTime()+viewDiffMin*60000);
+}
+function setViewCity(name){
+  viewCity=name?cityByName(name):null;
+  viewDiffAt=0;
+  var badge=$("#cityBadge");
+  badge.hidden=!viewCity;
+  if(viewCity)$("#cityBadgeName").textContent="● "+viewCity[0];
+  renderWorld();updateWorld(new Date());tick(true);
+}
+$("#cityBadge").addEventListener("click",function(){setViewCity(null)});
+/* Live temperature per city (Open-Meteo, batched, cached 15 min) */
+var worldWx={},worldWxLoading=false;
+function renderWorldTemps(){
+  worldList.forEach(function(name,i){
+    var el=document.getElementById("wtemp"+i);if(!el)return;
+    var w=worldWx[name];
+    if(w&&w.temp!=null){
+      var kind=wxKind(w.code);
+      el.innerHTML=wxIcon(kind[0])+"<span>"+wxTemp(w.temp)+"</span><small>"+esc(kind[1])+"</small>";
+    }else el.innerHTML="<span>—</span>";
+  });
+}
+function ensureWorldWeather(){
+  var nowMs=Date.now();
+  var need=worldList.filter(function(n){
+    return CITY_COORDS[n]&&(!worldWx[n]||nowMs-worldWx[n].at>15*60000);
+  });
+  if(!need.length||worldWxLoading)return;
+  worldWxLoading=true;
+  var lats=need.map(function(n){return CITY_COORDS[n][0]}).join(",");
+  var lons=need.map(function(n){return CITY_COORDS[n][1]}).join(",");
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+lats+"&longitude="+lons+"&current=temperature_2m,weather_code")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(data){
+      var arr=Array.isArray(data)?data:[data];
+      need.forEach(function(n,i){
+        var cur=arr[i]&&arr[i].current;
+        worldWx[n]=cur?{temp:cur.temperature_2m,code:cur.weather_code,at:Date.now()}:{temp:null,at:Date.now()};
+      });
+      worldWxLoading=false;renderWorldTemps();
+    })
+    .catch(function(){
+      need.forEach(function(n){if(!worldWx[n])worldWx[n]={temp:null,at:Date.now()}});
+      worldWxLoading=false;renderWorldTemps();
+    });
+}
+var worldList=["New York","London","Dubai","Mumbai","Tokyo","Sydney"];
+try{
+  var savedWorld=JSON.parse(store.get("worldCities","null"));
+  if(Array.isArray(savedWorld))worldList=savedWorld.filter(function(n){
+    return WORLD_CITIES.some(function(c){return c[0]===n});
+  });
+}catch(e){}
+function cityByName(n){for(var i=0;i<WORLD_CITIES.length;i++)if(WORLD_CITIES[i][0]===n)return WORLD_CITIES[i];return null}
+function tzParts(tz,now){
+  var p={};
+  new Intl.DateTimeFormat("en-US",{timeZone:tz,hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit",weekday:"short",month:"short",day:"numeric"})
+    .formatToParts(now).forEach(function(x){p[x.type]=x.value});
+  p.hour=parseInt(p.hour,10)%24;p.minute=parseInt(p.minute,10);p.second=parseInt(p.second,10);
+  return p;
+}
+function tzOffsetMinutes(tz,now){
+  var s=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"longOffset"}).formatToParts(now);
+  for(var i=0;i<s.length;i++)if(s[i].type==="timeZoneName"){
+    var m=s[i].value.match(/GMT([+-])(\d+)(?::(\d+))?/);
+    if(!m)return 0;
+    return (m[1]==="-"?-1:1)*(parseInt(m[2],10)*60+parseInt(m[3]||"0",10));
+  }
+  return 0;
+}
+function layoutWorldFs(){
+  /* Size the fullscreen world grid so EVERY added city fits on one screen:
+     pick columns from the screen shape, then scale card type to the cell. */
+  var grid=$("#worldGrid");if(!grid)return;
+  var n=Math.max(1,worldList.length);
+  var w=window.innerWidth||1,h=window.innerHeight||1;
+  var cols=Math.ceil(Math.sqrt(n*(w/h)*0.92));
+  cols=Math.max(1,Math.min(n,cols));
+  var rows=Math.ceil(n/cols);
+  var cellW=(w*0.95)/cols,cellH=(h*0.72)/rows;
+  var scale=Math.min(cellW/(w<640?265:350),cellH/168,1.3);
+  grid.style.setProperty("--wfs-cols",cols);
+  grid.style.setProperty("--wfs-scale",Math.max(0.42,scale).toFixed(3));
+}
+window.addEventListener("resize",layoutWorldFs);
+function renderWorld(){
+  var grid=$("#worldGrid");
+  if(!worldList.length){grid.innerHTML='<div class="world-empty">Search a city above to add it.</div>';layoutWorldFs();return}
+  grid.innerHTML=worldList.map(function(name,i){
+    var c=cityByName(name);
+    var sel=viewCity&&viewCity[0]===name;
+    return '<div class="wcard'+(sel?" selected":"")+'" data-city="'+esc(name)+'" tabindex="0" role="button" aria-pressed="'+(sel?"true":"false")+'" aria-label="Show '+esc(name)+' time on the main clock">'+
+      '<div><div class="wn">'+esc(c[0])+(sel?' <span aria-hidden="true">●</span>':"")+'</div><div class="wc">'+esc(c[1])+'</div>'+
+      '<div class="wt"><span id="wt'+i+'">--:--</span><small id="wts'+i+'"></small></div>'+
+      '<div class="wd" id="wd'+i+'"></div><div class="wo" id="wo'+i+'"></div>'+
+      '<div class="wtemp" id="wtemp'+i+'"><span>—</span></div></div>'+
+      '<div class="wdiff" id="wdiff'+i+'"></div>'+
+      '<button type="button" class="wdel" data-del="'+esc(name)+'" aria-label="Remove '+esc(name)+'">✕</button>'+
+      analogSVG("wm"+i,"wmini",false,"#2563eb")+
+    "</div>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      if(viewCity&&viewCity[0]===b.dataset.del){viewCity=null;$("#cityBadge").hidden=true}
+      worldList=worldList.filter(function(n){return n!==b.dataset.del});
+      store.set("worldCities",JSON.stringify(worldList));
+      renderWorld();updateWorld(new Date());tick(true);
+    });
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll(".wcard"),function(card){
+    function pick(){
+      /* Tap again on the selected city to return to local */
+      setViewCity(viewCity&&viewCity[0]===card.dataset.city?null:card.dataset.city);
+    }
+    card.addEventListener("click",pick);
+    card.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}
+    });
+  });
+  renderWorldTemps();
+  layoutWorldFs();
+  if(state.design==="world")ensureWorldWeather();
+}
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="#f5b53f" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function updateWorld(now){
+  var localTz="";try{localTz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  var disp=displayDate(now);
+  $("#worldLocalDate").textContent=disp.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}).toUpperCase();
+  var h24=disp.getHours(),h=state.format===12?(h24%12||12):h24;
+  $("#worldLocalTime").textContent=(state.format===12?h:pad(h))+":"+pad(disp.getMinutes());
+  $("#worldLocalSec").textContent=pad(disp.getSeconds())+(state.format===12?" "+(h24<12?"AM":"PM"):"");
+  if(viewCity){
+    $("#worldLocalTz").textContent=viewCity[0]+" · "+tzOffsetLabel(viewCity[2],now);
+  }else{
+    var localName=localTz.split("/").pop().replace(/_/g," ");
+    $("#worldLocalTz").textContent=(localName?localName+" · ":"")+tzOffsetLabel(localTz||undefined,now);
+  }
+  var localOff=-now.getTimezoneOffset();
+  worldList.forEach(function(name,i){
+    var c=cityByName(name);if(!c)return;
+    try{
+      var p=tzParts(c[2],now);
+      var hh=state.format===12?(p.hour%12||12):p.hour;
+      var tEl=document.getElementById("wt"+i);if(!tEl)return;
+      tEl.textContent=(state.format===12?hh:pad(hh))+":"+pad(p.minute);
+      document.getElementById("wts"+i).textContent=pad(p.second)+(state.format===12?" "+(p.hour<12?"AM":"PM"):"");
+      document.getElementById("wd"+i).textContent=p.weekday+", "+p.month+" "+p.day;
+      document.getElementById("wo"+i).textContent=tzOffsetLabel(c[2],now);
+      var diff=tzOffsetMinutes(c[2],now)-localOff;
+      var sign=diff===0?"±0h":(diff>0?"+":"−")+Math.floor(Math.abs(diff)/60)+"h"+(Math.abs(diff)%60?":"+pad(Math.abs(diff)%60):"");
+      document.getElementById("wdiff"+i).innerHTML=(p.hour>=6&&p.hour<19?SUN:MOON)+"<span>"+sign+"</span>";
+      rotate("wm"+i+"Hour",((p.hour%12)+p.minute/60)*30,200,200);
+      rotate("wm"+i+"Minute",(p.minute+p.second/60)*6,200,200);
+      rotate("wm"+i+"Second",p.second*6,200,200);
+    }catch(e){}
+  });
+}
+$("#worldSearch").addEventListener("input",function(){
+  var q=this.value.trim().toLowerCase(),box=$("#worldResults");
+  if(q.length<1){box.hidden=true;return}
+  var hits=WORLD_CITIES.filter(function(c){
+    return (c[0]+" "+c[1]).toLowerCase().indexOf(q)>-1&&worldList.indexOf(c[0])<0;
+  }).slice(0,7);
+  box.innerHTML=hits.length?hits.map(function(c){
+    return '<button type="button" data-add="'+esc(c[0])+'"><span>'+esc(c[0])+"</span><small>"+esc(c[1])+"</small></button>";
+  }).join(""):'<button type="button" disabled>No city found</button>';
+  box.hidden=false;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-add]"),function(b){
+    b.addEventListener("click",function(){
+      worldList.push(b.dataset.add);
+      store.set("worldCities",JSON.stringify(worldList));
+      box.hidden=true;$("#worldSearch").value="";
+      renderWorld();updateWorld(new Date());
+    });
+  });
+});
+applyWorldTheme();
+renderWorld();
+/* ---------- Analog extras: main = current location only, + up to 3 cities ---------- */
+var analogCities=[];
+try{
+  var savedAnalog=JSON.parse(store.get("analogCities","[]"));
+  if(Array.isArray(savedAnalog))analogCities=savedAnalog.filter(function(n,i){
+    return cityByName(n)&&savedAnalog.indexOf(n)===i;
+  }).slice(0,3);
+}catch(e){}
+var analogOffsets=[];
+function saveAnalogCities(){store.set("analogCities",JSON.stringify(analogCities))}
+function renderAnalogExtras(){
+  var box=$("#analogExtras");
+  $("#analogPanel").classList.toggle("has-extras",analogCities.length>0);
+  box.innerHTML=analogCities.map(function(name,i){
+    var c=cityByName(name);
+    return '<div class="analog-extra">'+
+      '<button type="button" class="analog-del" data-analog-del="'+esc(name)+'" aria-label="Remove '+esc(name)+' clock">✕</button>'+
+      analogSVG("ax"+i,"analog-mini-svg",false,"#ff2d2d")+
+      '<div class="an">'+esc(c[0])+'</div><div class="at" id="axTime'+i+'">--:--</div>'+
+      '<div class="ao" id="axOff'+i+'"></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-analog-del]"),function(b){
+    b.addEventListener("click",function(){
+      analogCities=analogCities.filter(function(n){return n!==b.dataset.analogDel});
+      saveAnalogCities();renderAnalogExtras();
+    });
+  });
+  $("#analogAdd").hidden=analogCities.length>=3;
+  if(analogCities.length>=3)$("#analogSearchWrap").hidden=true;
+  updateAnalogExtras(new Date());
+}
+function rotateAnalog(id,deg){
+  var el=document.getElementById(id);
+  if(el)el.setAttribute("transform","rotate("+deg.toFixed(2)+" 200 200)");
+}
+function updateAnalogExtras(now){
+  analogOffsets=analogCities.map(function(name){
+    var c=cityByName(name);
+    return c?tzOffsetMinutes(c[2],now):0;
+  });
+  analogCities.forEach(function(name,i){
+    var c=cityByName(name);if(!c)return;
+    try{
+      var p=tzParts(c[2],now);
+      var hh=state.format===12?(p.hour%12||12):p.hour;
+      var t=document.getElementById("axTime"+i);
+      if(t)t.textContent=(state.format===12?hh:pad(hh))+":"+pad(p.minute)+(state.format===12?" "+(p.hour<12?"AM":"PM"):"");
+      var o=document.getElementById("axOff"+i);
+      if(o)o.textContent=p.weekday+" · "+tzOffsetLabel(c[2],now);
+    }catch(e){}
+  });
+  frameAnalogExtras(now);
+}
+function frameAnalogExtras(realNow){
+  analogCities.forEach(function(name,i){
+    var shifted=new Date(realNow.getTime()+(analogOffsets[i]+realNow.getTimezoneOffset())*60000);
+    var sec=shifted.getSeconds()+shifted.getMilliseconds()/1000,
+        min=shifted.getMinutes()+sec/60,hr=(shifted.getHours()%12)+min/60;
+    rotateAnalog("ax"+i+"Hour",hr*30);
+    rotateAnalog("ax"+i+"Minute",min*6);
+    rotateAnalog("ax"+i+"Second",sec*6);
+  });
+}
+$("#analogAdd").addEventListener("click",function(){
+  var wrap=$("#analogSearchWrap");
+  wrap.hidden=!wrap.hidden;
+  if(!wrap.hidden)$("#analogSearch").focus();
+});
+$("#analogSearch").addEventListener("input",function(){
+  var q=this.value.trim().toLowerCase(),box=$("#analogResults");
+  if(q.length<1){box.hidden=true;return}
+  var hits=WORLD_CITIES.filter(function(c){
+    return (c[0]+" "+c[1]).toLowerCase().indexOf(q)>-1&&analogCities.indexOf(c[0])<0;
+  }).slice(0,7);
+  box.innerHTML=hits.length?hits.map(function(c){
+    return '<button type="button" data-analog-add="'+esc(c[0])+'"><span>'+esc(c[0])+"</span><small>"+esc(c[1])+"</small></button>";
+  }).join(""):'<button type="button" disabled>No city found</button>';
+  box.hidden=false;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-analog-add]"),function(b){
+    b.addEventListener("click",function(){
+      if(analogCities.length<3)analogCities.push(b.dataset.analogAdd);
+      saveAnalogCities();
+      box.hidden=true;$("#analogSearch").value="";$("#analogSearchWrap").hidden=true;
+      renderAnalogExtras();
+    });
+  });
+});
+renderAnalogExtras();
+
+</script>
+<script>
+"use strict";
+/* ---------- Sound (Web Audio, created on user tap) ---------- */
+var audioCtx=null;
+function beep(freq,at,dur){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(0.32,at+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start(at);o.stop(at+dur+0.05);
+}
+function chime(times){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+0.03;
+    for(var i=0;i<(times||3);i++){beep(880,t+i*0.42,0.34);beep(1318,t+i*0.42,0.3)}
+  }catch(e){}
+}
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+var PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+var RING_C=2*Math.PI*58;
+function setRing(id,frac){
+  var el=document.getElementById(id);
+  el.style.strokeDasharray=RING_C;
+  el.style.strokeDashoffset=RING_C*(1-Math.max(0,Math.min(1,frac)));
+}
+function fmtMS(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  if(m>=60)return Math.floor(m/60)+":"+pad(m%60)+":"+pad(s);
+  return pad(m)+":"+pad(s);
+}
+
+/* ---------- Pomodoro 25 / 5 ---------- */
+var pomo={mode:"focus",total:25*60,left:25*60,running:false,endAt:0,done:0};
+function pomoRender(){
+  $("#pomoTime").textContent=fmtMS(pomo.left);
+  $("#pomoLabel").textContent=pomo.mode==="focus"?"Focus session":"Break · relax";
+  $("#pomoBtn").innerHTML=pomo.running?PAUSE:PLAY;
+  setRing("pomoRing",pomo.total?pomo.left/pomo.total:0);
+  var dots=$("#pomoDots").children;
+  for(var i=0;i<dots.length;i++)dots[i].className=i<pomo.done%5&&pomo.done>0||i<pomo.done&&pomo.done<=4?"on":"";
+}
+function pomoNext(){
+  if(pomo.mode==="focus"){pomo.done++;pomo.mode="break";pomo.total=pomo.left=(pomo.done%4===0?15:5)*60}
+  else{pomo.mode="focus";pomo.total=pomo.left=25*60}
+  pomo.running=false;pomoRender();
+}
+$("#pomoBtn").addEventListener("click",function(){
+  if(pomo.running){pomo.left=Math.max(0,(pomo.endAt-Date.now())/1000);pomo.running=false}
+  else{pomo.endAt=Date.now()+pomo.left*1000;pomo.running=true;chime(0)}
+  pomoRender();
+});
+$("#pomoReset").addEventListener("click",function(){
+  pomo={mode:"focus",total:25*60,left:25*60,running:false,endAt:0,done:0};pomoRender();
+});
+$("#pomoSkip").addEventListener("click",pomoNext);
+pomoRender();
+
+/* ---------- Timer ---------- */
+var timer={total:10*60,left:10*60,running:false,endAt:0};
+function timerRender(){
+  $("#timerTime").textContent=fmtMS(timer.left);
+  $("#timerBtn").innerHTML=timer.running?PAUSE:PLAY;
+  setRing("timerRing",timer.total?timer.left/timer.total:0);
+}
+function timerSet(min){
+  timer.total=timer.left=Math.max(1,min)*60;timer.running=false;timerRender();
+}
+Array.prototype.forEach.call($("#timerPresets").querySelectorAll("[data-min]"),function(b){
+  b.addEventListener("click",function(){
+    Array.prototype.forEach.call($("#timerPresets").querySelectorAll("[data-min]"),function(x){x.classList.toggle("on",x===b)});
+    timerSet(parseInt(b.dataset.min,10));
+  });
+});
+$("#timerCustom").addEventListener("change",function(){
+  var v=parseInt(this.value,10);
+  if(v>0){Array.prototype.forEach.call($("#timerPresets").querySelectorAll("[data-min]"),function(x){x.classList.remove("on")});timerSet(Math.min(v,720))}
+});
+$("#timerBtn").addEventListener("click",function(){
+  if(timer.running){timer.left=Math.max(0,(timer.endAt-Date.now())/1000);timer.running=false}
+  else{
+    if(timer.left<=0)timer.left=timer.total;
+    timer.endAt=Date.now()+timer.left*1000;timer.running=true;chime(0);
+  }
+  timerRender();
+});
+$("#timerReset").addEventListener("click",function(){timer.left=timer.total;timer.running=false;timerRender()});
+timerRender();
+
+/* ---------- Alarm ---------- */
+var alarm={
+  time:store.get("alarmTime","07:00"),
+  on:store.get("alarmOn","0")==="1",
+  firedKey:"", ringing:false, snoozeUntil:0, soundTimer:0
+};
+function alarmRender(){
+  var parts=alarm.time.split(":"),h=parseInt(parts[0],10),m=parseInt(parts[1],10);
+  var disp=state.format===12?(h%12||12)+":"+pad(m)+" "+(h<12?"AM":"PM"):pad(h)+":"+pad(m);
+  $("#alarmDisplay").textContent=disp;
+  $("#alarmInput").value=alarm.time;
+  $("#alarmSwitch").setAttribute("aria-checked",alarm.on?"true":"false");
+  $("#alarmSub").textContent=alarm.on?"Wake up · on":"Wake up · off";
+}
+$("#alarmInput").addEventListener("change",function(){
+  if(this.value){alarm.time=this.value;store.set("alarmTime",alarm.time);alarm.firedKey="";alarmRender()}
+});
+$("#alarmSwitch").addEventListener("click",function(){
+  alarm.on=!alarm.on;store.set("alarmOn",alarm.on?"1":"0");
+  if(alarm.on)chime(0); /* unlock audio on tap */
+  alarmRender();
+});
+$("#alarmTest").addEventListener("click",function(){chime(2)});
+function alarmRing(label){
+  alarm.ringing=true;
+  $("#alarmBannerText").textContent=label||"Alarm · Wake up";
+  $("#alarmBanner").classList.add("show");
+  chime(3);
+  clearInterval(alarm.soundTimer);
+  alarm.soundTimer=setInterval(function(){if(alarm.ringing)chime(3)},4200);
+}
+function alarmDismiss(){
+  alarm.ringing=false;alarm.snoozeUntil=0;
+  clearInterval(alarm.soundTimer);
+  $("#alarmBanner").classList.remove("show");
+}
+$("#alarmStop").addEventListener("click",alarmDismiss);
+$("#alarmSnooze").addEventListener("click",function(){
+  alarm.ringing=false;clearInterval(alarm.soundTimer);
+  $("#alarmBanner").classList.remove("show");
+  alarm.snoozeUntil=Date.now()+5*60*1000;
+});
+function checkAlarm(now){
+  if(alarm.snoozeUntil&&now.getTime()>=alarm.snoozeUntil){alarm.snoozeUntil=0;alarmRing("Alarm · Snoozed");return}
+  if(!alarm.on||alarm.ringing)return;
+  var key=now.toDateString()+" "+alarm.time;
+  if(pad(now.getHours())+":"+pad(now.getMinutes())===alarm.time&&alarm.firedKey!==key){
+    alarm.firedKey=key;alarmRing("Alarm · Wake up");
+  }
+}
+alarmRender();
+
+/* ---------- Stopwatch ---------- */
+var sw={running:false,startAt:0,elapsed:0,laps:[]};
+function swRender(){
+  var ms=sw.elapsed+(sw.running?Date.now()-sw.startAt:0);
+  var t=Math.floor(ms/100),s=Math.floor(t/10)%60,m=Math.floor(t/600);
+  $("#swTime").textContent=pad(m)+":"+pad(s)+"."+(t%10);
+  $("#swBtn").textContent=sw.running?"Pause":"Start";
+}
+$("#swToggle").addEventListener("click",function(){
+  var open=$("#swPanel").classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+$("#swBtn").addEventListener("click",function(){
+  if(sw.running){sw.elapsed+=Date.now()-sw.startAt;sw.running=false}
+  else{sw.startAt=Date.now();sw.running=true}
+  swRender();
+});
+$("#swLap").addEventListener("click",function(){
+  if(!sw.elapsed&&!sw.running)return;
+  sw.laps.unshift($("#swTime").textContent);
+  $("#swLaps").innerHTML=sw.laps.slice(0,8).map(function(l,i){
+    return "Lap "+(sw.laps.length-i)+" · "+l;
+  }).join("<br>");
+});
+$("#swReset").addEventListener("click",function(){
+  sw={running:false,startAt:0,elapsed:0,laps:[]};$("#swLaps").innerHTML="";swRender();
+});
+swRender();
+
+/* Focus tools heartbeat */
+setInterval(function(){
+  var nowMs=Date.now();
+  if(pomo.running){
+    pomo.left=(pomo.endAt-nowMs)/1000;
+    if(pomo.left<=0){chime(3);pomoNext()}else pomoRender();
+  }
+  if(timer.running){
+    timer.left=(timer.endAt-nowMs)/1000;
+    if(timer.left<=0){timer.left=0;timer.running=false;timerRender();chime(4);alarmRing("Timer done")}
+    else timerRender();
+  }
+  if(sw.running)swRender();
+},200);
+</script>
+<script>
+"use strict";
+/* ---------- Theme (dark / light, all views) ---------- */
+function applyTheme(){
+  document.body.dataset.theme=state.theme;
+  store.set("theme",state.theme);
+}
+function toggleTheme(){state.theme=state.theme==="dark"?"light":"dark";applyTheme()}
+$("#themeBtn").addEventListener("click",toggleTheme);
+
+/* ---------- Design switching ---------- */
+function setDesign(d){
+  state.design=d;store.set("design",d);
+  document.body.dataset.design=d;
+  $$("[data-design-btn]").forEach(function(b){
+    var on=b.dataset.designBtn===d;
+    b.setAttribute("aria-pressed",on?"true":"false");
+    if(on&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
+  $$("[data-design-panel]").forEach(function(p){p.classList.toggle("active",p.dataset.designPanel===d)});
+  wakeSwitcher();
+  $$("[data-switch-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.switchBtn===d?"true":"false")});
+  if(d==="world"){updateWorld(new Date());ensureWorldWeather()}
+  syncWeatherWidget();
+  tick(true);
+}
+function selectDesign(d){
+  setDesign(d);
+  if(d==="nightstand")enterFullscreen(); /* NightStand runs fullscreen */
+}
+$$("[data-design-btn]").forEach(function(b){b.addEventListener("click",function(){selectDesign(b.dataset.designBtn)})});
+/* Tiny switcher: switch to any clock from fullscreen / NightStand too */
+var switcherTimer=0;
+function wakeSwitcher(){
+  var el=$("#designSwitcher");
+  el.classList.add("awake");
+  clearTimeout(switcherTimer);
+  switcherTimer=setTimeout(function(){el.classList.remove("awake")},4000);
+}
+$$("[data-switch-btn]").forEach(function(b){
+  b.addEventListener("click",function(e){e.stopPropagation();selectDesign(b.dataset.switchBtn);wakeSwitcher()});
+});
+$("#designSwitcher").addEventListener("click",function(e){e.stopPropagation()});
+document.addEventListener("mousemove",function(){if(isFs())wakeExit();else if(state.design==="nightstand")wakeSwitcher()});
+document.addEventListener("touchstart",function(){if(isFs())wakeExit();else if(state.design==="nightstand")wakeSwitcher()},{passive:true});
+
+/* ---------- Format ---------- */
+$("#formatBtn").addEventListener("click",function(){
+  state.format=state.format===12?24:12;
+  $("#formatBtn").textContent=state.format+"h";
+  store.set("format",String(state.format));
+  alarmRender();tick(true);
+});
+
+/* ---------- Fullscreen ---------- */
+var pseudoFs=false,fsWanted=false,exitTimer=0;
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement||pseudoFs||fsWanted)}
+function updateNightHint(){$("#nightHint").textContent=isFs()?"Tap to exit · Esc":"Tap for fullscreen"}
+function wakeExit(){
+  document.body.classList.add("exit-awake");
+  clearTimeout(exitTimer);
+  exitTimer=setTimeout(function(){document.body.classList.remove("exit-awake")},2600);
+}
+function enterFullscreen(){
+  if(isFs()){wakeExit();return}
+  fsWanted=true;
+  document.body.classList.add("fs"); /* hide everything instantly (enabled weather stays) */
+  layoutWorldFs();
+  if(typeof syncWeatherWidget==="function")syncWeatherWidget();
+  wakeExit();updateNightHint();
+  var el=document.documentElement;
+  var req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){pseudoFs=true;return} /* in-page fullscreen fallback */
+  try{
+    var p=req.call(el);
+    if(p&&p.catch)p.catch(function(){pseudoFs=true});
+  }catch(e){pseudoFs=true}
+}
+function exitFullscreen(){
+  fsWanted=false;pseudoFs=false;
+  document.body.classList.remove("fs");
+  document.body.classList.remove("exit-awake");
+  if(typeof syncWeatherWidget==="function")syncWeatherWidget();
+  updateNightHint();
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+  else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();
+}
+function toggleFs(){if(isFs())exitFullscreen();else enterFullscreen()}
+$("#fsBtn").addEventListener("click",toggleFs);
+$("#exitFs").addEventListener("click",function(e){e.stopPropagation();exitFullscreen()});
+function onFsChange(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    fsWanted=true;document.body.classList.add("fs");wakeExit();
+  }else if(!pseudoFs){
+    /* Esc / browser exit: restore everything */
+    fsWanted=false;document.body.classList.remove("fs");document.body.classList.remove("exit-awake");
+  }
+  if(typeof syncWeatherWidget==="function")syncWeatherWidget();
+  updateNightHint();
+}
+document.addEventListener("fullscreenchange",onFsChange);
+document.addEventListener("webkitfullscreenchange",onFsChange);
+document.querySelector('[data-design-panel="nightstand"]').addEventListener("click",function(){
+  if(state.design!=="nightstand")return;
+  toggleFs();
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;
+  if(e.key==="Escape"&&pseudoFs){exitFullscreen();return}
+  var order=["flip","digital","mechanical","analog","world","focus","nightstand"];
+  var idx=parseInt(e.key,10);
+  if(idx>=1&&idx<=7)selectDesign(order[idx-1]);
+  else if(e.key==="f"||e.key==="F")toggleFs();
+  else if(e.key==="t"||e.key==="T")toggleTheme();
+});
+
+/* ---------- Clock engine ---------- */
+var lastSecond=-1,lastMinute=-1;
+function rotate(id,deg,cx,cy){var el=document.getElementById(id);if(el)el.setAttribute("transform","rotate("+deg.toFixed(2)+" "+cx+" "+cy+")")}
+function tick(force){
+  var realNow=new Date();
+  var now=displayDate(realNow);
+  var h24=now.getHours(),m=now.getMinutes(),sec=now.getSeconds();
+  var ampm=h24<12?"AM":"PM";
+  var h=state.format===12?(h24%12||12):h24;
+  var hPad=pad(h),hPlain=state.format===12?String(h):pad(h);
+  checkAlarm(realNow);
+  if(force||sec!==lastSecond){
+    lastSecond=sec;
+    $("#appleTime").textContent=hPlain+":"+pad(m)+":"+pad(sec);
+    $("#appleAmpm").textContent=state.format===12?ampm:"";
+    var digits=(hPad+pad(m)+pad(sec)).split("");
+    flipDigits.forEach(function(el,i){setFlipDigit(el,digits[i],!force&&state.design==="flip")});
+    $("#mechTime").textContent=hPad+" : "+pad(m)+" : "+pad(sec);
+    $("#nightTime").textContent=hPlain+":"+pad(m);
+    $("#nightAmpm").textContent=state.format===12?ampm:"";
+    $("#focusTime").textContent=hPlain+":"+pad(m);
+    $("#focusAmpm").textContent=state.format===12?ampm:"";
+    if(state.design==="analog")updateAnalogExtras(realNow);
+    if(state.design==="world")updateWorld(realNow);
+  }
+  if(force||m!==lastMinute){
+    lastMinute=m;
+    var long=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+    var short=now.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+    $("#appleDate").textContent=long;
+    $("#flipDate").innerHTML=short.replace(/,/g," ·")+(state.format===12?' &nbsp;·&nbsp; <b>● '+ampm+"</b>":"");
+    $("#mechDate").textContent=short;
+    var localShort=realNow.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+    var localTzName="";try{localTzName=(Intl.DateTimeFormat().resolvedOptions().timeZone||"").split("/").pop().replace(/_/g," ")}catch(e){}
+    $("#analogDate").textContent=localShort.replace(/,/g," ,")+(localTzName?" · "+localTzName:"");
+    $("#nightDate").textContent=long;
+    $("#focusDate").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+    $("#focusGreet").textContent=h24<5?"Good night. Rest well.":h24<12?"Good morning. Let's focus.":h24<17?"Good afternoon. Let's focus.":h24<22?"Good evening. Let's focus.":"Good night. Wind down.";
+    $("#srTime").textContent="Current time "+hPlain+":"+pad(m)+" "+(state.format===12?ampm:"")+", "+long;
+  }
+}
+function frame(){
+  var realNow=new Date();
+  var now=displayDate(realNow);
+  var ms=now.getMilliseconds(),sec=now.getSeconds()+ms/1000,
+      min=now.getMinutes()+sec/60,hr=(now.getHours()%12)+min/60;
+  if(state.design==="analog"){
+    /* Main analog always shows current-location time, ignoring any World-city selection */
+    var lSec=realNow.getSeconds()+realNow.getMilliseconds()/1000,
+        lMin=realNow.getMinutes()+lSec/60,lHr=(realNow.getHours()%12)+lMin/60;
+    rotate("anaHour",lHr*30,200,200);rotate("anaMinute",lMin*6,200,200);rotate("anaSecond",lSec*6,200,200);
+    frameAnalogExtras(realNow);
+  }else if(state.design==="world"){
+    rotate("wldHour",hr*30,200,200);rotate("wldMinute",min*6,200,200);rotate("wldSecond",sec*6,200,200);
+  }else if(state.design==="mechanical"){
+    /* Hands only: gears, pendulum, balance, pallet, hairspring, pawl and
+       escape wheel are CSS-keyframe driven (see .gear-spin etc.), so the
+       movement runs even if this loop or the device motion setting would
+       otherwise freeze it. */
+    rotate("mechHour",hr*30,300,292);rotate("mechMinute",min*6,300,292);rotate("mechSecond",sec*6,300,292);
+  }
+  requestAnimationFrame(frame);
+}
+$("#formatBtn").textContent=state.format+"h";
+document.body.dataset.theme=state.theme;
+setDesign(state.design);
+tick(true);
+(function scheduleTick(){
+  /* Wake just after each second boundary so the flip starts on the second
+     and always has a full second to finish — no mid-flight restarts. */
+  setTimeout(function(){tick(false);scheduleTick()},1000-(Date.now()%1000)+12);
+})();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
